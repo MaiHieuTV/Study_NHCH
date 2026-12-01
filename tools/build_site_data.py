@@ -8,7 +8,7 @@ from pathlib import Path
 ROOT = Path(sys.argv[1]) if len(sys.argv) > 1 else Path('.')
 OUT  = ROOT / 'assets' / 'generated-data.json'
 REPORT = ROOT / 'assets' / 'unverified-report.json'
-SUPPORTED = {'.pdf', '.docx', '.txt', '.md', '.json', '.csv'}
+SUPPORTED = {'.pdf', '.docx', '.txt', '.md', '.json', '.csv', '.xlsx'}
 
 NAME_MAP = {
     'triet':'Triết học Mác-Lênin','triet-hoc':'Triết học Mác-Lênin',
@@ -133,6 +133,7 @@ def main():
         use_rich_parser = False
 
     subjects, questions = [], []
+    parse_errors = []
     manual  = load_manual_answers()
     online  = load_online_answers()
 
@@ -169,7 +170,9 @@ def main():
                     q.setdefault('source', str(f.relative_to(ROOT).as_posix()))
                 subq.extend(parsed)
             except Exception as e:
-                print(f'  ERROR {f}: {e}', file=sys.stderr)
+                msg = str(e)
+                parse_errors.append({'subject': d.name, 'source': str(f.relative_to(ROOT).as_posix()), 'error': msg})
+                print(f'  ERROR {f}: {msg}', file=sys.stderr)
 
         # Apply answers: order = online → manual (manual wins)
         apply_online(subq, online)
@@ -200,10 +203,47 @@ def main():
         if q.get('verification', {}).get('status') == 'UNVERIFIED'
     ]
 
+    # Create a subject-local queue containing ONLY questions that still need an answer.
+    for d in dirs:
+        sid = d.name
+        missing = [x for x in report if x['subject'] == sid]
+        (d / 'missing-answers.json').write_text(
+            json.dumps({
+                'subject': sid,
+                'count': len(missing),
+                'status': 'NEEDS_MANUAL_INPUT' if missing else 'COMPLETE',
+                'questions': missing
+            }, ensure_ascii=False, indent=2),
+            encoding='utf-8'
+        )
+
+    # Duplicate detection: same normalized question text inside the same subject.
+    seen = {}
+    duplicates = []
+    for q in questions:
+        key = re.sub(r'\\s+', ' ', q.get('q','')).strip().casefold()
+        if not key:
+            continue
+        prev = seen.get(q['subject']+'|'+key)
+        if prev:
+            duplicates.append({'subject':q['subject'],'question':q['q'],'ids':[prev,q['id']]})
+        else:
+            seen[q['subject']+'|'+key]=q['id']
+
+    (ROOT / 'assets' / 'parse-errors.json').write_text(
+        json.dumps({'count':len(parse_errors),'errors':parse_errors,
+                    'duplicates':duplicates,'duplicate_count':len(duplicates)},
+                   ensure_ascii=False, indent=2), encoding='utf-8')
+
     data = {
         'version': 4,
         'subjects': subjects,
         'questions': questions,
+        'validation': {
+            'parse_errors': len(parse_errors),
+            'duplicates': len(duplicates),
+            'missing_answer_files': [str((d / 'missing-answers.json').relative_to(ROOT).as_posix()) for d in dirs],
+        },
         'verification': {
             'total':      len(questions),
             'verified':   sum(q.get('verified', False) for q in questions),

@@ -330,6 +330,50 @@ def parse_json_questions(path: Path) -> list:
     return out
 
 
+def parse_xlsx(path: Path) -> list:
+    """Read a simple question-bank workbook."""
+    import openpyxl
+    wb = openpyxl.load_workbook(path, read_only=True, data_only=True)
+    ws = wb.active
+    rows = list(ws.iter_rows(values_only=True))
+    if not rows:
+        return []
+    headers = [str(x or '').strip().lower() for x in rows[0]]
+    def idx(*names):
+        for n in names:
+            if n in headers: return headers.index(n)
+        return None
+    qi = idx('question','q','câu hỏi','cau hoi')
+    ai = [idx('a'),idx('b'),idx('c'),idx('d')]
+    oi = idx('options','opts','phương án')
+    ansi = idx('answer','đáp án','dap an','correct')
+    chi = idx('chapter','chương','chuong')
+    ti = idx('type','dạng bài','dang bai')
+    li = idx('level','mức','muc','difficulty')
+    if qi is None:
+        raise ValueError('XLSX thiếu cột question/q/câu hỏi')
+    out=[]
+    for rno,row in enumerate(rows[1:],2):
+        q=str(row[qi] or '').strip()
+        if not q: continue
+        if oi is not None and row[oi]:
+            opts=[x.strip() for x in re.split(r'\s*\|\s*',str(row[oi])) if x.strip()]
+        else:
+            opts=[str(row[i]).strip() for i in ai if i is not None and row[i] is not None and str(row[i]).strip()]
+        raw=str(row[ansi] or '').strip().lower() if ansi is not None else ''
+        answer=raw if len(raw)==1 and raw in 'abcdefgh' else (chr(96+int(raw)) if raw.isdigit() and 1<=int(raw)<=len(opts) else None)
+        out.append({
+            'id': f'{path.stem}-{rno}', '_num': str(rno), 'q': q, 'opts': opts,
+            'answer': answer, 'chapter': str(row[chi] or 'Chưa xác định').strip() if chi is not None else 'Chưa xác định',
+            'type': str(row[ti] or 'Trắc nghiệm').strip() if ti is not None else 'Trắc nghiệm',
+            'level': row[li] if li is not None else None, 'verified': bool(answer),
+            'confidence': 1.0 if answer else 0,
+            'verification': {'status':'self_contained_key' if answer else 'UNVERIFIED',
+                             'confidence':1.0 if answer else 0,'sources':[str(path)],
+                             'method':'xlsx_embedded' if answer else None}
+        })
+    return out
+
 # ─────────────────────────── main entry ───────────────────────────
 
 def parse_file(path: Path) -> list:
@@ -338,6 +382,10 @@ def parse_file(path: Path) -> list:
     """
     ext = path.suffix.lower()
     source_stem = path.stem
+
+    # ── XLSX ──
+    if ext == '.xlsx':
+        return parse_xlsx(path)
 
     # ── JSON: xử lý riêng ──
     if ext == '.json':

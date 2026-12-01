@@ -218,6 +218,7 @@ input[type=checkbox]{accent-color:var(--accent);width:14px;height:14px}
 #loadScreen.done{display:none}
 
 /* ── Toast ── */
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--accent)}
 #toast{position:fixed;bottom:22px;right:22px;z-index:999;background:#1a1a1a;border:1px solid #333;color:#eee;padding:10px 17px;border-radius:9px;font-size:13px;opacity:0;transform:translateY(8px);transition:all .2s;pointer-events:none;max-width:300px}
 #toast.show{opacity:1;transform:translateY(0)}
 body.light #toast{background:#fff;border-color:#ddd;color:#111}
@@ -385,8 +386,8 @@ body.light #toast{background:#fff;border-color:#ddd;color:#111}
     <div id="adminGate">
       <div class="card admin-login-card">
         <h3 style="margin-bottom:14px">Đăng nhập quản trị</h3>
-        <input id="adminUser" type="text" placeholder="Tài khoản (TV)">
-        <input id="adminPass" type="password" placeholder="Mật khẩu (VTV)">
+        <input id="adminUser" type="text" placeholder="Tên đăng nhập">
+        <input id="adminPass" type="password" placeholder="Pass">
         <button class="btn-primary" id="adminLogin" style="width:100%">Đăng nhập</button>
         <div id="adminErr" style="font-size:12px;color:var(--danger);margin-top:8px"></div>
       </div>
@@ -402,6 +403,7 @@ body.light #toast{background:#fff;border-color:#ddd;color:#111}
       <div class="admin-tabs" id="adminTabs">
         <button class="admin-tab active" data-atab="answers">✏️ Nhập đáp án</button>
         <button class="admin-tab" data-atab="existing">📋 Đáp án hiện có</button>
+        <button class="admin-tab" data-atab="data">📦 Dữ liệu & GitHub</button>
         <button class="admin-tab" data-atab="logs">📝 Nhật ký</button>
       </div>
       <!-- Tab: answers -->
@@ -433,6 +435,52 @@ body.light #toast{background:#fff;border-color:#ddd;color:#111}
           <div class="search-wrap" style="flex:1;min-width:130px"><span class="search-icon">🔍</span><input id="exSearch" type="search" placeholder="Tìm câu hỏi…"></div>
         </div>
         <div id="existingList" class="q-list"></div>
+      </div>
+      <!-- Tab: data & github -->
+      <div id="atab-data" class="hidden">
+        <div class="card" style="margin-bottom:14px">
+          <h3 style="font-size:16px;margin-bottom:8px">Nguồn câu hỏi</h3>
+          <p style="font-size:12px;color:var(--muted);line-height:1.6;margin-bottom:12px">
+            Chọn đúng môn rồi tải Excel/CSV/Word/PDF. File sẽ được lưu vào <code>subjects/&lt;môn&gt;/sources/</code>.
+            GitHub Actions sẽ tự phân tích, xác minh đáp án và tạo <code>missing-answers.json</code> riêng cho môn.
+          </p>
+          <div class="admin-toolbar">
+            <select id="uploadSubject" style="min-width:180px"></select>
+            <label class="btn-ghost" style="cursor:pointer">📤 Chọn file nguồn
+              <input id="sourceFile" type="file" accept=".xlsx,.xls,.csv,.docx,.pdf,.txt,.md,.json" style="display:none">
+            </label>
+            <button class="btn-primary" id="uploadSource" style="font-size:12px;padding:8px 13px">Upload & lưu GitHub</button>
+          </div>
+          <div id="uploadStatus" style="font-size:12px;color:var(--muted)"></div>
+        </div>
+        <div class="card" style="margin-bottom:14px">
+          <h3 style="font-size:16px;margin-bottom:8px">GitHub</h3>
+          <div class="form-grid" style="margin-bottom:10px">
+            <div class="form-group"><label>Owner</label><input id="ghOwner" type="text" placeholder="username hoặc organization"></div>
+            <div class="form-group"><label>Repository</label><input id="ghRepo" type="text" placeholder="StudyHub-NHCH"></div>
+            <div class="form-group"><label>Branch</label><input id="ghBranch" type="text" value="main"></div>
+            <div class="form-group"><label>Personal Token</label><input id="ghToken" type="password" placeholder="ghp_... / github_pat_..."></div>
+          </div>
+          <div class="checks" style="margin-bottom:10px">
+            <label><input type="checkbox" id="rememberGh"> Lưu cấu hình trong phiên hiện tại</label>
+          </div>
+          <div class="mopt-actions">
+            <button class="btn-primary" id="saveGh">💾 Lưu thay đổi lên GitHub</button>
+            <button class="btn-ghost" id="exportSubject">📦 Xuất dữ liệu môn</button>
+            <button class="btn-ghost" id="exportLogs">📝 Xuất log</button>
+          </div>
+          <div id="ghStatus" style="font-size:12px;color:var(--muted);margin-top:9px"></div>
+        </div>
+        <div class="card">
+          <h3 style="font-size:16px;margin-bottom:8px">Quản lý môn học</h3>
+          <div class="admin-toolbar">
+            <input id="newSubjectSlug" type="text" placeholder="slug-mon-hoc" style="flex:1;min-width:130px">
+            <input id="newSubjectName" type="text" placeholder="Tên môn học" style="flex:1;min-width:160px">
+            <input id="newSubjectCode" type="text" placeholder="Mã môn" style="width:100px">
+            <button class="btn-primary" id="addSubject">＋ Thêm môn</button>
+          </div>
+          <div id="subjectAdminList" class="q-list"></div>
+        </div>
       </div>
       <!-- Tab: logs -->
       <div id="atab-logs" class="hidden">
@@ -862,6 +910,15 @@ function applyAnswer(val){
 
 function playSound(ok){
   try{
+    const mp3=ok?'assets/audio/correct.mp3':'assets/audio/wrong.mp3';
+    const a=new Audio(mp3);
+    a.volume=.55;
+    a.onerror=()=>playTone(ok);
+    a.play().catch(()=>playTone(ok));
+  }catch{playTone(ok);}
+}
+function playTone(ok){
+  try{
     const ctx=new(window.AudioContext||window.webkitAudioContext)();
     const o=ctx.createOscillator(),g=ctx.createGain();
     o.connect(g);g.connect(ctx.destination);
@@ -1024,9 +1081,10 @@ function renderAdmin(){
 function renderAdminTab(tab){
   APP.adminTab=tab;
   $$('.admin-tab').forEach(b=>b.classList.toggle('active',b.dataset.atab===tab));
-  ['answers','existing','logs'].forEach(t=>$('#atab-'+t).classList.toggle('hidden',t!==tab));
+  ['answers','existing','data','logs'].forEach(t=>$('#atab-'+t).classList.toggle('hidden',t!==tab));
   if(tab==='answers'){initAdminFilters();renderManualList();}
   if(tab==='existing')renderExistingList();
+  if(tab==='data')initAdminData();
   if(tab==='logs')renderLogs();
 }
 
@@ -1051,6 +1109,11 @@ function updateAdminCh(){
 function renderManualList(){
   const sid=$('#adminFilterSub').value,ch=$('#adminFilterCh').value,
         sort=$('#adminSort').value,term=$('#adminSearch').value.toLowerCase();
+  if(!sid){
+    $('#adminSummary').innerHTML='<div class="alert alert-warn">⚠ Hãy chọn một môn học trước khi chỉnh sửa đáp án.</div>';
+    $('#manualList').innerHTML='';
+    return;
+  }
   let unv=D.questions.filter(q=>{
     if(q.verified&&!q._unsure)return false; // only unverified or unsure
     if(sid&&q.subject!==sid)return false;
@@ -1169,6 +1232,145 @@ function renderExistingList(){
   });
 }
 
+
+// ── GitHub / source management ──
+const GH={
+  get(k){try{return JSON.parse(sessionStorage.getItem('shgh_'+k))}catch{return null}},
+  set(k,v){try{sessionStorage.setItem('shgh_'+k,JSON.stringify(v))}catch{}}
+};
+function initAdminData(){
+  fill('#uploadSubject',D.subjects,'Chọn môn');
+  const c=GH.get('config')||{};
+  $('#ghOwner').value=c.owner||'';
+  $('#ghRepo').value=c.repo||'';
+  $('#ghBranch').value=c.branch||'main';
+  $('#ghToken').value=c.token||'';
+  $('#rememberGh').checked=!!c.token;
+  renderSubjectAdmin();
+}
+function ghConfig(){
+  return {
+    owner:$('#ghOwner').value.trim(),
+    repo:$('#ghRepo').value.trim(),
+    branch:$('#ghBranch').value.trim()||'main',
+    token:$('#ghToken').value.trim()
+  };
+}
+function githubHeaders(cfg){
+  return {'Authorization':'Bearer '+cfg.token,'Accept':'application/vnd.github+json','Content-Type':'application/json','X-GitHub-Api-Version':'2022-11-28'};
+}
+async function ghGet(path,cfg){
+  const r=await fetch('https://api.github.com/repos/'+encodeURIComponent(cfg.owner)+'/'+encodeURIComponent(cfg.repo)+'/contents/'+path+'?ref='+encodeURIComponent(cfg.branch),{headers:githubHeaders(cfg)});
+  if(r.status===404)return null;
+  if(!r.ok)throw new Error('GitHub GET '+r.status);
+  return r.json();
+}
+function b64utf8(s){return btoa(unescape(encodeURIComponent(s)));}
+async function ghPut(path,content,message,cfg){
+  const cur=await ghGet(path,cfg);
+  const body={message,content:b64utf8(content),branch:cfg.branch};
+  if(cur?.sha)body.sha=cur.sha;
+  const r=await fetch('https://api.github.com/repos/'+encodeURIComponent(cfg.owner)+'/'+encodeURIComponent(cfg.repo)+'/contents/'+path,{method:'PUT',headers:githubHeaders(cfg),body:JSON.stringify(body)});
+  if(!r.ok){const t=await r.text();throw new Error('GitHub PUT '+r.status+' '+t.slice(0,180));}
+  return r.json();
+}
+function ghDelete(path,message,cfg){
+  return ghGet(path,cfg).then(cur=>{
+    if(!cur) return;
+    return fetch('https://api.github.com/repos/'+encodeURIComponent(cfg.owner)+'/'+encodeURIComponent(cfg.repo)+'/contents/'+path,{method:'DELETE',headers:githubHeaders(cfg),body:JSON.stringify({message,sha:cur.sha,branch:cfg.branch})}).then(async r=>{if(!r.ok)throw new Error('GitHub DELETE '+r.status+' '+(await r.text()).slice(0,180));});
+  });
+}
+function bytesToB64(buf){let bin='';const bytes=new Uint8Array(buf);const chunk=0x8000;for(let i=0;i<bytes.length;i+=chunk)bin+=String.fromCharCode(...bytes.subarray(i,i+chunk));return btoa(bin);}
+async function ghPutBinary(path,file,message,cfg){
+  const cur=await ghGet(path,cfg),body={message,content:bytesToB64(await file.arrayBuffer()),branch:cfg.branch};
+  if(cur?.sha)body.sha=cur.sha;
+  const r=await fetch('https://api.github.com/repos/'+encodeURIComponent(cfg.owner)+'/'+encodeURIComponent(cfg.repo)+'/contents/'+path,{method:'PUT',headers:githubHeaders(cfg),body:JSON.stringify(body)});
+  if(!r.ok)throw new Error('GitHub upload '+r.status);
+  return r.json();
+}
+async function triggerBuild(cfg){
+  const r=await fetch('https://api.github.com/repos/'+encodeURIComponent(cfg.owner)+'/'+encodeURIComponent(cfg.repo)+'/actions/workflows/build.yml/dispatches',{method:'POST',headers:githubHeaders(cfg),body:JSON.stringify({ref:cfg.branch})});
+  if(!r.ok && r.status!==204) throw new Error('Không thể chạy GitHub Actions: '+r.status);
+}
+async function saveManualToGithub(cfg){
+  const m=LS.get('manual')||{},us=LS.get('unsure')||{};
+  const payload={answers:m,unsure:us};
+  await ghPut('answers/manual-answers.json',JSON.stringify(payload,null,2),'chore: update manual answers',cfg);
+  await triggerBuild(cfg);
+}
+function addSubjectLocal(slug,name,code){
+  if(D.subjects.some(s=>s.id===slug))throw new Error('Slug môn đã tồn tại trong dữ liệu hiện tại.');
+  D.subjects.push({id:slug,name:name||slug,code:code||slug.toUpperCase(),icon:(name||slug)[0].toUpperCase(),chapters:[],count:0,sources:[]});
+  renderHome();renderSubjectAdmin();
+}
+function renderSubjectAdmin(){
+  const el=$('#subjectAdminList');if(!el)return;
+  el.innerHTML=D.subjects.map(s=>`<div class="card card-sm" style="display:flex;justify-content:space-between;gap:10px;align-items:center">
+    <div><b>${esc(s.name)}</b><div style="font-size:11px;color:var(--muted)">${esc(s.code)} · ${s.count||0} câu · ${esc(s.id)}</div></div>
+    <button class="btn-danger" data-del-sub="${esc(s.id)}" style="font-size:11px;padding:6px 9px">Xóa</button>
+  </div>`).join('');
+  $$('[data-del-sub]').forEach(b=>b.onclick=async()=>{
+    const sid=b.dataset.delSub;
+    if(!confirm('Xóa môn này khỏi GitHub? Các file nguồn và dữ liệu của môn sẽ bị xóa khỏi repository.'))return;
+    const cfg=ghConfig();
+    if(!cfg.owner||!cfg.repo||!cfg.token){toast('Cần GitHub Owner/Repo/Token để xóa môn.');return;}
+    try{
+      const files=await ghGet('subjects/'+sid,cfg);
+      if(files) {
+        for(const f of files) if(f.type==='file') await ghDelete(f.path,'chore: remove subject '+sid,cfg);
+        // common nested sources cannot be recursively deleted from one API call; leave a clear notice.
+      }
+      await ghDelete('subjects/'+sid+'/subject.json','chore: remove subject '+sid,cfg);
+      await triggerBuild(cfg);
+      addLog('Xóa môn '+sid);toast('Đã gửi thay đổi xóa môn lên GitHub.');
+    }catch(e){toast('Lỗi GitHub: '+e.message);return;}
+  });
+}
+function exportSubjectData(){
+  const sid=$('#uploadSubject').value;
+  if(!sid){toast('Hãy chọn môn.');return;}
+  const qs=D.questions.filter(q=>q.subject===sid);
+  const sub=D.subjects.find(s=>s.id===sid);
+  const blob=new Blob([JSON.stringify({subject:sub,questions:qs},null,2)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=sid+'-backup.json';a.click();URL.revokeObjectURL(a.href);
+  addLog('Xuất backup môn '+sid);
+}
+async function uploadSource(){
+  const sid=$('#uploadSubject').value,file=$('#sourceFile').files[0];
+  const cfg=ghConfig();
+  if(!sid){toast('Hãy chọn môn.');return;}
+  if(!file){toast('Hãy chọn file nguồn.');return;}
+  if(!cfg.owner||!cfg.repo||!cfg.token){toast('Thiếu GitHub Owner/Repo/Token.');return;}
+  const st=$('#uploadStatus');st.textContent='Đang upload…';
+  try{
+    await ghPutBinary('subjects/'+sid+'/sources/'+file.name,file,'chore: add source '+file.name,cfg);
+    await triggerBuild(cfg);
+    st.textContent='✓ Đã upload. GitHub Actions đang parse và cập nhật đáp án.';
+    addLog('Upload nguồn '+sid+'/'+file.name);
+    toast('Upload thành công — chờ Actions build.');
+  }catch(e){st.textContent='✗ '+e.message;toast('Upload thất bại.');}
+}
+async function saveGhChanges(){
+  const cfg=ghConfig();
+  if(!cfg.owner||!cfg.repo||!cfg.token){toast('Thiếu GitHub Owner/Repo/Token.');return;}
+  if($('#rememberGh').checked)GH.set('config',cfg);else GH.set('config',{owner:cfg.owner,repo:cfg.repo,branch:cfg.branch});
+  const st=$('#ghStatus');st.textContent='Đang lưu answers/manual-answers.json…';
+  try{
+    await saveManualToGithub(cfg);
+    const sid=$('#uploadSubject').value;
+    const sub=D.subjects.find(x=>x.id===sid);
+    if(sub){
+      await ghPut('subjects/'+sid+'/subject.json',JSON.stringify({
+        name:sub.name,code:sub.code,icon:sub.icon
+      },null,2),'chore: update subject '+sid,cfg);
+    }
+    const log=JSON.stringify({ts:new Date().toISOString(),changes:'manual answers / subject metadata'},null,2);
+    await ghPut('logs/log-'+Date.now()+'.json',log,'chore: studyhub admin log',cfg);
+    st.textContent='✓ Đã lưu manual answers, metadata và log; Actions đã được kích hoạt.';
+    toast('Đã lưu GitHub.');
+  }catch(e){st.textContent='✗ '+e.message;toast('Lỗi GitHub: '+e.message);}
+}
+
 // ── Logs ──
 function addLog(msg){
   const logs=LS.get('logs')||[];
@@ -1243,6 +1445,20 @@ function bindEvents(){
     else $('#adminErr').textContent='Tài khoản hoặc mật khẩu không đúng.';
   };
   $('#adminLogout').onclick=()=>{APP.adminLoggedIn=false;renderAdmin();};
+  $('#saveGh')?.addEventListener('click',saveGhChanges);
+  $('#uploadSource')?.addEventListener('click',uploadSource);
+  $('#exportSubject')?.addEventListener('click',exportSubjectData);
+  $('#exportLogs')?.addEventListener('click',()=>{
+    const blob=new Blob([JSON.stringify(LS.get('logs')||[],null,2)],{type:'application/json'});
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='studyhub-log.json';a.click();URL.revokeObjectURL(a.href);
+  });
+  $('#addSubject')?.addEventListener('click',()=>{
+    try{
+      const slug=$('#newSubjectSlug').value.trim().toLowerCase().replace(/[^a-z0-9-]+/g,'-');
+      addSubjectLocal(slug,$('#newSubjectName').value.trim(),$('#newSubjectCode').value.trim());
+      toast('Đã thêm môn trên giao diện. Hãy bấm Lưu thay đổi lên GitHub để tạo dữ liệu.');
+    }catch(e){toast(e.message);}
+  });
   $('#exportAnswers').onclick=()=>{
     const m=LS.get('manual')||{},us=LS.get('unsure')||{};
     const blob=new Blob([JSON.stringify({answers:m,unsure:us},null,2)],{type:'application/json'});

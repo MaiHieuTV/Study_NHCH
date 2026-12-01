@@ -1,0 +1,1407 @@
+{
+  "subject": "NLS",
+  "count": 200,
+  "status": "NEEDS_MANUAL_INPUT",
+  "questions": [
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-1",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 1. NHẬP MÔN NĂNG LỰC SỐ VÀ MÔI TRƯỜNG SỐ",
+      "question": "Với tài khoản AI văn phòng do nhà trường hoặc công ty cấp, loại dữ liệu nào được khuyến cáo KHÔNG nên đưa vào xử lý?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-2",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 1. NHẬP MÔN NĂNG LỰC SỐ VÀ MÔI TRƯỜNG SỐ",
+      "question": "Câu lạc bộ học thuật muốn xây hệ thống tự trả lời câu hỏi thường gặp của tân sinh viên: cần một nền tảng kết nối các bước, một thành phần ra quyết định phân loại câu hỏi, và một thành phần soạn nội dung trả lời. Theo cách ba lớp công nghệ AI tạo sinh, AI agent và nền tảng no-code thường kết hợp với nhau, cách phân vai nào là đúng?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-3",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 1. NHẬP MÔN NĂNG LỰC SỐ VÀ MÔI TRƯỜNG SỐ",
+      "question": "Một sinh viên dùng một địa chỉ email duy nhất cho: đăng ký học phần, nhận thư tuyển dụng, đăng ký các bản dùng thử công cụ AI, và đăng nhập diễn đàn game. Khi hộp thư bị lộ trong một vụ rò rỉ dữ liệu của diễn đàn, hệ quả nghiêm trọng nhất về mặt quản lý danh tính là gì?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-4",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 1. NHẬP MÔN NĂNG LỰC SỐ VÀ MÔI TRƯỜNG SỐ",
+      "question": "Một sinh viên ngành Báo chí cần portfolio chủ yếu gồm các bài viết bổ sung hằng tuần, với ngân sách hạn chế. Trước nhiều công cụ dựng portfolio trên thị trường, cách lập luận chọn công cụ nào là đúng?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-5",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 1. NHẬP MÔN NĂNG LỰC SỐ VÀ MÔI TRƯỜNG SỐ",
+      "question": "Một sinh viên dùng tài khoản Facebook cá nhân để nộp bài tập nhóm cho giảng viên và dùng luôn email do trường cấp để đăng ký các diễn đàn giải trí. Rủi ro chính của thói quen dùng chung tài khoản cho mọi vai trò này là gì?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-6",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 1. NHẬP MÔN NĂNG LỰC SỐ VÀ MÔI TRƯỜNG SỐ",
+      "question": "Một sinh viên tạo tài liệu trên laptop nhưng chờ mãi không thấy tài liệu xuất hiện trong ứng dụng lưu trữ đám mây trên điện thoại. Theo kinh nghiệm xử lý sự cố đồng bộ, điều cần kiểm tra trước tiên là gì?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-7",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 1. NHẬP MÔN NĂNG LỰC SỐ VÀ MÔI TRƯỜNG SỐ",
+      "question": "Ban chủ nhiệm một câu lạc bộ định cho AI agent tự động gửi thẳng email trả lời mọi thắc mắc của tân sinh viên để tiết kiệm thời gian. Dựa trên nguyên tắc triển khai an toàn được rút ra từ các dự án tự động hoá trả lời khách hàng bằng AI agent, điều chỉnh nào là cần thiết trước khi triển khai?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-8",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 1. NHẬP MÔN NĂNG LỰC SỐ VÀ MÔI TRƯỜNG SỐ",
+      "question": "Một sinh viên chạy cùng một yêu cầu hai lần và nhận được hai bản trả lời: bản một viết \"khoảng một phần ba\", bản hai viết \"xấp xỉ 33%\"; ngoài ra bản một ghi mốc năm 2024 còn bản hai ghi 2022. Cách xử lý đúng với hai loại khác biệt này là gì?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-9",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 1. NHẬP MÔN NĂNG LỰC SỐ VÀ MÔI TRƯỜNG SỐ",
+      "question": "Một sinh viên ngành Logistics lập kế hoạch phát triển năng lực số mười hai tuần, trong đó mỗi mốc kiểm tra phải gắn với một sản phẩm cụ thể đo được để tự kiểm chứng tiến bộ. Mốc kiểm tra nào cho giai đoạn tuần 4–6 đáp ứng đúng yêu cầu đó?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-10",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 1. NHẬP MÔN NĂNG LỰC SỐ VÀ MÔI TRƯỜNG SỐ",
+      "question": "Điện thoại của một sinh viên bị mất trên xe buýt. Trước đó sinh viên này đã bật sao lưu ảnh từ đầu học kỳ, soạn một tài liệu Google Docs khi máy đang có mạng, ghi vài ý tưởng vào một ứng dụng ghi chú không có tính năng đồng bộ, và nhận nhiều tin nhắn SMS xác nhận đơn hàng. Theo cơ chế đồng bộ đám mây, dữ liệu nào chắc chắn lấy lại được khi đăng nhập trên thiết bị khác?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-11",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 1. NHẬP MÔN NĂNG LỰC SỐ VÀ MÔI TRƯỜNG SỐ",
+      "question": "Khi bàn về danh tính số, hồ sơ số cá nhân được ví như \"bộ đồng phục\" lúc một người xuất hiện trước giảng viên, nhà tuyển dụng hay đối tác trên môi trường trực tuyến. Phép so sánh này nhằm diễn đạt ý nào?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-12",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 1. NHẬP MÔN NĂNG LỰC SỐ VÀ MÔI TRƯỜNG SỐ",
+      "question": "Hướng dẫn thực hành trình bày mỗi bước theo bốn thành phần NHẬP – CHỌN – KIỂM TRA – DẤU HIỆU ĐẠT và dặn người học không chuyển sang bước tiếp theo khi chưa thấy \"dấu hiệu đạt\". Vì sao có lời dặn này?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-13",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 1. NHẬP MÔN NĂNG LỰC SỐ VÀ MÔI TRƯỜNG SỐ",
+      "question": "Một sinh viên năm nhất băn khoăn nên đầu tư thời gian thế nào khi các công cụ AI liên tục ra mắt, đổi tên và thay đổi tính năng. Cách đầu tư hợp lý nhất là gì?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-14",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 1. NHẬP MÔN NĂNG LỰC SỐ VÀ MÔI TRƯỜNG SỐ",
+      "question": "Một sinh viên nhờ AI soạn phần giới thiệu bản thân (bio) cho hồ sơ trực tuyến và phát hiện AI tự thêm chi tiết \"đạt học bổng\" dù bản thân không hề cung cấp thông tin này. Vì sao điều đó xảy ra?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-15",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 1. NHẬP MÔN NĂNG LỰC SỐ VÀ MÔI TRƯỜNG SỐ",
+      "question": "Tại thời điểm 2025–2026, Gemini đã có sẵn trong gói Workspace còn Copilot phải mua thêm. Một sinh viên dựa vào đó lập luận rằng tổ chức nào cũng nên chuyển sang Google Workspace. Điểm thiếu sót của lập luận này là gì?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-16",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 1. NHẬP MÔN NĂNG LỰC SỐ VÀ MÔI TRƯỜNG SỐ",
+      "question": "Năng lực số (digital competence) được định nghĩa là gì?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-17",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 1. NHẬP MÔN NĂNG LỰC SỐ VÀ MÔI TRƯỜNG SỐ",
+      "question": "Một sinh viên đã điền đủ ảnh, headline, phần About và học vấn trên LinkedIn, nhưng người xem thử vẫn không nói được sinh viên đó học ngành gì sau mười giây. Nguyên nhân nhiều khả năng nhất là gì?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-18",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 1. NHẬP MÔN NĂNG LỰC SỐ VÀ MÔI TRƯỜNG SỐ",
+      "question": "Tài liệu tạo trên laptop hiển thị đúng khi mở drive.google.com trên điện thoại, nhưng không xuất hiện trong ứng dụng Drive của máy đó dù mạng ổn định và đã đăng nhập đúng tài khoản. Nguyên nhân còn lại cần kiểm tra là gì?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-19",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 1. NHẬP MÔN NĂNG LỰC SỐ VÀ MÔI TRƯỜNG SỐ",
+      "question": "Danh tính số (digital identity) được định nghĩa là gì?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-20",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 1. NHẬP MÔN NĂNG LỰC SỐ VÀ MÔI TRƯỜNG SỐ",
+      "question": "Một sinh viên tải bộ số liệu khảo sát từ một diễn đàn, đưa nguyên vào báo cáo mà không kiểm tra ai thu thập và thu thập thế nào; sau đó bị hội đồng bác kết quả. Nếu Trang 6 phải quy trách nhiệm cho MỘT miền năng lực số cần bồi dưỡng trước, đó là miền nào và vì sao?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-21",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 1. NHẬP MÔN NĂNG LỰC SỐ VÀ MÔI TRƯỜNG SỐ",
+      "question": "Ảo giác AI (hallucination) là hiện tượng gì?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-22",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 1. NHẬP MÔN NĂNG LỰC SỐ VÀ MÔI TRƯỜNG SỐ",
+      "question": "Một sinh viên tự chấm rubric thấy phần lớn miền ở bậc 1–2 và kết luận rằng mình không đủ nền tảng để theo học học phần này. Sai lầm trong suy luận đó là gì?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-23",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 1. NHẬP MÔN NĂNG LỰC SỐ VÀ MÔI TRƯỜNG SỐ",
+      "question": "Một giám đốc lập luận: quy trình chăm sóc khách hàng đã giảm thời gian xử lý từ 25-30 phút xuống 5-7 phút nhờ AI agent, vậy nên cắt giảm ngay phần lớn nhân sự của bộ phận. Phát biểu nào bác bỏ trực tiếp bước suy rộng từ tiết kiệm thời gian sang cắt giảm nhân sự này?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-24",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 1. NHẬP MÔN NĂNG LỰC SỐ VÀ MÔI TRƯỜNG SỐ",
+      "question": "Đám mây (cloud) trong lưu trữ và xử lý dữ liệu được hiểu là gì?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-25",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 1. NHẬP MÔN NĂNG LỰC SỐ VÀ MÔI TRƯỜNG SỐ",
+      "question": "Một sinh viên muốn nhà tuyển dụng tìm thấy mình dễ dàng, nhưng cũng không muốn người lạ biết nơi ở và lịch sinh hoạt của mình. Cách giải quyết đánh đổi này hợp lý nhất là gì?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-26",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 1. NHẬP MÔN NĂNG LỰC SỐ VÀ MÔI TRƯỜNG SỐ",
+      "question": "Bio LinkedIn của một sinh viên bị bạn bè nhận xét không giống văn phong thường ngày, đồng thời có chi tiết về học bổng mà sinh viên chưa từng đạt. Nguyên nhân gốc chung của cả hai dấu hiệu là gì?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-27",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 1. NHẬP MÔN NĂNG LỰC SỐ VÀ MÔI TRƯỜNG SỐ",
+      "question": "Một sinh viên muốn tách các tài khoản số theo ba vai trò: học tập, nghề nghiệp và cá nhân. Cách phân chia nào đúng với khuyến nghị thực hành tốt?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-28",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 1. NHẬP MÔN NĂNG LỰC SỐ VÀ MÔI TRƯỜNG SỐ",
+      "question": "Phần thảo luận \"Hồ sơ số: tài sản hay rủi ro?\" chỉ ra sự đánh đổi thực sự nằm giữa hai yếu tố nào?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-29",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 1. NHẬP MÔN NĂNG LỰC SỐ VÀ MÔI TRƯỜNG SỐ",
+      "question": "Khung năng lực số Việt Nam tham chiếu một khung quốc tế đã có thay vì xây dựng hoàn toàn mới. Lợi ích chính của cách làm này là gì?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-30",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 1. NHẬP MÔN NĂNG LỰC SỐ VÀ MÔI TRƯỜNG SỐ",
+      "question": "Klarna công bố kết quả cải thiện rõ rệt về chi phí và thời gian phản hồi sau khi triển khai trợ lý AI trong chăm sóc khách hàng. Một tổ chức muốn đạt kết quả tương tự được khuyến nghị bắt đầu như thế nào?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-31",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 1. NHẬP MÔN NĂNG LỰC SỐ VÀ MÔI TRƯỜNG SỐ",
+      "question": "Trước khi gửi link portfolio cho nhà tuyển dụng, một sinh viên muốn chắc chắn hồ sơ hiển thị đúng với người ngoài. Theo nguyên tắc kiểm tra hồ sơ bằng con mắt người lạ, cách kiểm tra phù hợp là gì?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-32",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 1. NHẬP MÔN NĂNG LỰC SỐ VÀ MÔI TRƯỜNG SỐ",
+      "question": "Khi làm tiểu luận, một sinh viên tìm bài báo khoa học trên Google Scholar, đối chiếu số liệu giữa nhiều nguồn và loại bỏ một trang tin không rõ nguồn gốc. Hoạt động này thuộc miền năng lực nào trong khung 6 miền?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-33",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 2. KHAI THÁC DỮ LIỆU VÀ THÔNG TIN (MIỀN 1)",
+      "question": "Vì sao khi danh mục tài liệu tham khảo có trên 10 nguồn, sinh viên được khuyên KHÔNG nên bỏ qua công cụ quản lý trích dẫn để làm thủ công?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-34",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 2. KHAI THÁC DỮ LIỆU VÀ THÔNG TIN (MIỀN 1)",
+      "question": "Một sinh viên cần toàn văn một bài báo, nhưng thư viện trường không có quyền truy cập. Trong bốn cách dưới đây, cách nào vừa hợp pháp vừa khả thi nhất?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-35",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 2. KHAI THÁC DỮ LIỆU VÀ THÔNG TIN (MIỀN 1)",
+      "question": "Một sinh viên lần đầu học trực quan hoá dữ liệu và đã có sẵn bảng dữ liệu đã làm sạch trong Google Sheets. Hướng bắt đầu nào là hợp lý nhất?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-36",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 2. KHAI THÁC DỮ LIỆU VÀ THÔNG TIN (MIỀN 1)",
+      "question": "Một sinh viên chấm một bài viết theo CRAAP và kết luận \"nguồn đạt\", với lý do: bài đăng năm 2025 (Currency đạt), tác giả là giám đốc một công ty phần mềm Trang 10 (Authority đạt), có nhiều số liệu (Accuracy đạt). Bài đăng trên blog của chính công ty đó, nội dung giới thiệu sản phẩm của công ty. Nhận định nào đánh giá đúng phiếu chấm này?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-37",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 2. KHAI THÁC DỮ LIỆU VÀ THÔNG TIN (MIỀN 1)",
+      "question": "Sinh viên tìm được hai nguồn về cùng một chỉ số của ngành. Nguồn X là báo cáo năm nay của một công ty bán giải pháp trong ngành đó, số liệu chi tiết và có nêu phương pháp lấy mẫu. Nguồn Y là bài báo khoa học có bình duyệt từ 4 năm trước, phương pháp chặt chẽ nhưng dữ liệu đã cũ. Cách sử dụng hai nguồn nào hợp lý nhất?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-38",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 2. KHAI THÁC DỮ LIỆU VÀ THÔNG TIN (MIỀN 1)",
+      "question": "Từ kết quả thực tế khi nhờ AI làm sạch dữ liệu khảo sát và dựng dashboard, vai trò của AI và con người được phân định như thế nào?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-39",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 2. KHAI THÁC DỮ LIỆU VÀ THÔNG TIN (MIỀN 1)",
+      "question": "Còn bốn mươi phút trước khi nộp phần tổng quan, sinh viên chưa có nguồn nào. Chế độ nghiên cứu sâu cần khoảng mười lăm phút cho một lượt và trả về báo cáo có trích dẫn. Cách dùng thời gian hợp lý nhất là gì?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-40",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 2. KHAI THÁC DỮ LIỆU VÀ THÔNG TIN (MIỀN 1)",
+      "question": "Bảng khảo sát của một sinh viên sau khi nhờ AI làm sạch có: tổng số dòng khớp bản gốc, cột tên trường đã thống nhất, nhưng 12 ô vốn bỏ trống nay đều có giá trị và bản gốc đã bị ghi đè. Vấn đề gốc cần xử lý trước tiên là gì?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-41",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 2. KHAI THÁC DỮ LIỆU VÀ THÔNG TIN (MIỀN 1)",
+      "question": "Khi dùng bảng tính có tích hợp trợ lý AI (Google Sheets với Gemini, Excel với Copilot), thay vì phải nhớ cú pháp hàm phức tạp (VLOOKUP, INDEX-MATCH, PivotTable...), người dùng chỉ cần làm gì?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-42",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 2. KHAI THÁC DỮ LIỆU VÀ THÔNG TIN (MIỀN 1)",
+      "question": "Một nhóm viết trong báo cáo: \"đã tra tiêu chuẩn trên cổng chính thức, thấy tiêu chuẩn còn hiệu lực, nên trích nội dung từ một bài phân tích viết lại tiêu chuẩn đó\". Chỗ chưa đạt của cách làm này là gì?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-43",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 2. KHAI THÁC DỮ LIỆU VÀ THÔNG TIN (MIỀN 1)",
+      "question": "Một nhóm cần kiểm chứng ba nội dung: (1) một đoạn ghi âm giọng lãnh đạo; (2) một ảnh chụp hiện trường; (3) một đoạn văn bản dài nghi do AI viết. Cách bố trí công cụ và thao tác nào hợp lý nhất?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-44",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 2. KHAI THÁC DỮ LIỆU VÀ THÔNG TIN (MIỀN 1)",
+      "question": "Sinh viên yêu cầu trợ lý AI trong bảng tính \"tính điểm trung bình theo lớp\". Kết quả trả về một bảng gọn gàng, nhưng tổng số sinh viên trong bảng ít hơn dữ liệu gốc 37 người. Bước kiểm chứng nào nên làm TRƯỚC tiên?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-45",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 2. KHAI THÁC DỮ LIỆU VÀ THÔNG TIN (MIỀN 1)",
+      "question": "Nhóm làm tiểu luận về hành vi tiêu dùng của sinh viên đặt quy tắc: \"Chỉ lấy nguồn từ IEEE Xplore, vì đây là cơ sở dữ liệu trả phí nên chất lượng chắc chắn cao hơn Google Scholar.\" Nhận định nào đánh giá đúng quy tắc này?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-46",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 2. KHAI THÁC DỮ LIỆU VÀ THÔNG TIN (MIỀN 1)",
+      "question": "Một sinh viên cần toàn văn ba bài báo cho đồ án, nhưng thư viện trường không có quyền truy cập cả ba bài. Nên thử các cách theo thứ tự nào?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-47",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 2. KHAI THÁC DỮ LIỆU VÀ THÔNG TIN (MIỀN 1)",
+      "question": "Một sinh viên quét một video đang lan truyền trên TikTok bằng Nvidia Synthetic Video Detector, nhận kết quả \"không phát hiện dấu hiệu giả\" và kết luận video chắc chắn là thật. Lập luận này mắc lỗi gì?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-48",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 2. KHAI THÁC DỮ LIỆU VÀ THÔNG TIN (MIỀN 1)",
+      "question": "Hai sinh viên cùng nhờ AI làm sạch một bảng khảo sát 250 dòng. Bảng của X còn 232 dòng, có ghi chú \"đã xoá 18 dòng trùng\" và 5 ô được đánh dấu \"thiếu dữ liệu\". Bảng của Y vẫn đủ 250 dòng, không còn ô trống nào, trình bày rất gọn, nhưng không có ghi chú nào về các thay đổi. Nhận định nào đánh giá đúng hai bảng?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-49",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 2. KHAI THÁC DỮ LIỆU VÀ THÔNG TIN (MIỀN 1)",
+      "question": "Khi thấy một bài đăng gây sốc trên mạng xã hội, một sinh viên lập tức tìm tên tác giả rồi dành hai mươi phút đọc hồ sơ người đó, sau đó mới nhận ra bài đăng là ảnh chụp lại từ một bài khác đã bị cắt ngữ cảnh. Sai sót về quy trình thẩm định nằm ở đâu?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-50",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 2. KHAI THÁC DỮ LIỆU VÀ THÔNG TIN (MIỀN 1)",
+      "question": "Hai sinh viên cùng tra một quy định. Bạn A mất ba phút, lấy nội dung từ một bài tổng hợp. Bạn B mất hai mươi phút, lấy từ văn bản gốc trên cổng của cơ quan ban hành. Cách so sánh nào đúng?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-51",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 2. KHAI THÁC DỮ LIỆU VÀ THÔNG TIN (MIỀN 1)",
+      "question": "Khi chọn tài liệu cho tiểu luận về một công cụ AI mới ra mắt, một sinh viên lập luận: \"Bài A (năm 2010, 500 lượt trích dẫn) phù hợp hơn hẳn bài B (năm 2024, 40 lượt trích dẫn, đăng trên tạp chí có bình duyệt) vì có lượt trích dẫn cao hơn nhiều\". Nhận định nào chỉ ra đúng điểm yếu của lập luận này?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-52",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 2. KHAI THÁC DỮ LIỆU VÀ THÔNG TIN (MIỀN 1)",
+      "question": "Trước khi để Gemini trong Google Sheets làm sạch hàng loạt file khảo sát của câu lạc bộ, bước an toàn cần làm trước tiên là gì?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-53",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 2. KHAI THÁC DỮ LIỆU VÀ THÔNG TIN (MIỀN 1)",
+      "question": "Từ vụ đường dây deepfake tống tiền tại TP.HCM (2024), có thể rút ra bài học phòng ngừa nào?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-54",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 2. KHAI THÁC DỮ LIỆU VÀ THÔNG TIN (MIỀN 1)",
+      "question": "Chu trình làm việc với thông tin gồm năm bước theo thứ tự: tìm kiếm hiệu quả → thẩm định độ tin cậy → khai thác nguồn học thuật và tiêu chuẩn kỹ thuật → tổ chức, trực quan hoá dữ liệu → trích dẫn đúng chuẩn. Một sinh viên lập kế hoạch làm tiểu luận theo trình tự: tạo danh mục trích dẫn bằng Zotero → tìm kiếm nguồn → thẩm định độ tin cậy các nguồn → khai thác cơ sở dữ liệu học thuật → trực quan hoá dữ liệu. So với chu trình trên, kế hoạch này sai ở điểm nào?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-55",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 2. KHAI THÁC DỮ LIỆU VÀ THÔNG TIN (MIỀN 1)",
+      "question": "Sau khi tải được một file PDF được cho là tiêu chuẩn kỹ thuật, sinh viên cần xác nhận đây đúng là văn bản gốc. Dấu hiệu nào đáng dựa vào nhất?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-56",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 2. KHAI THÁC DỮ LIỆU VÀ THÔNG TIN (MIỀN 1)",
+      "question": "Khi làm tổng quan tài liệu, một sinh viên cần các báo cáo dạng tệp tải về được từ trang của cơ quan nhà nước và muốn tránh mất thời gian mở từng trang tin. Cách dựng truy vấn nào hiệu quả nhất?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-57",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 2. KHAI THÁC DỮ LIỆU VÀ THÔNG TIN (MIỀN 1)",
+      "question": "Khi chuẩn bị cho một buổi tranh biện về việc có nên cấm điện thoại trong lớp học, một sinh viên dùng công cụ AI search và nhận được câu trả lời tổng hợp từ 30 Trang 16 nguồn; xem lại thì 25 nguồn là bài báo cùng ủng hộ việc cấm. Bạn ấy nhận định: \"Đã có 30 nguồn thì câu trả lời phản ánh đủ các góc nhìn, không cần tìm thêm.\" Nhận định nào đánh giá đúng ý kiến này?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-58",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 2. KHAI THÁC DỮ LIỆU VÀ THÔNG TIN (MIỀN 1)",
+      "question": "Tra cứu trên Google Scholar, một sinh viên nhận về nhiều bài báo đã xuất bản từ hơn mười năm trước, không còn phù hợp với đề tài cần số liệu mới. Thao tác nào giải quyết đúng vấn đề?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-59",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 2. KHAI THÁC DỮ LIỆU VÀ THÔNG TIN (MIỀN 1)",
+      "question": "Một nhóm nghiên cứu phải làm sạch bảng khảo sát 40.000 dòng với nhiều kiểu viết tắt không nhất quán, trong khi tài khoản không có trợ lý AI tích hợp trong bảng tính. Đối chiếu bốn phương án làm sạch dữ liệu, lựa chọn tối ưu là gì?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-60",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 2. KHAI THÁC DỮ LIỆU VÀ THÔNG TIN (MIỀN 1)",
+      "question": "Một nhóm dùng Deep Research tạo báo cáo có 12 trích dẫn. Nhóm mở 3 trích dẫn quan trọng nhất và thấy cả ba đều mở được, đúng bài, nội dung khớp. Cuối báo cáo có đoạn khuyến nghị \"các doanh nghiệp trong ngành nên đầu tư AI ngay trong năm nay\", đoạn này không gắn nguồn nào. Nhóm kết luận: \"Báo cáo đáng tin, có thể nộp nguyên văn.\" Nhận định nào đánh giá đúng kết luận của nhóm?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-61",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 2. KHAI THÁC DỮ LIỆU VÀ THÔNG TIN (MIỀN 1)",
+      "question": "Sinh viên giới hạn tìm kiếm về tên miền của một trường đại học nhưng không ra kết quả nào, dù trang của trường có tài liệu đó. Nguyên nhân thường gặp nhất là gì?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-62",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 2. KHAI THÁC DỮ LIỆU VÀ THÔNG TIN (MIỀN 1)",
+      "question": "Khi đang đọc một bài báo khoa học trên trình duyệt, một sinh viên muốn lưu ngay thông tin trích dẫn của bài vào thư viện Zotero cá nhân. Thao tác nào đúng?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-63",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 2. KHAI THÁC DỮ LIỆU VÀ THÔNG TIN (MIỀN 1)",
+      "question": "Chế độ \"Deep Research\" trong các công cụ tìm kiếm AI được mô tả là gì?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-64",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 2. KHAI THÁC DỮ LIỆU VÀ THÔNG TIN (MIỀN 1)",
+      "question": "SynthID của Google DeepMind là công nghệ hoạt động theo cơ chế nào?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-65",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 2. KHAI THÁC DỮ LIỆU VÀ THÔNG TIN (MIỀN 1)",
+      "question": "Bảng khảo sát 3.000 dòng được gộp từ ba đợt thu khác nhau, mỗi đợt dùng một mẫu phiếu riêng. Sau khi cho AI chuẩn hoá thử 100 dòng đầu (đều thuộc đợt 1), nhóm thấy kết quả đều đúng. Một thành viên đề xuất: \"Cho AI áp dụng cho cả bảng và ghi đè Trang 18 luôn lên dữ liệu gốc để tiết kiệm thời gian, vì bản chạy thử đã đúng hết.\" Nhận định nào đánh giá đúng đề xuất này?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-66",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 2. KHAI THÁC DỮ LIỆU VÀ THÔNG TIN (MIỀN 1)",
+      "question": "Sinh viên vào cơ sở dữ liệu học thuật từ mạng ở nhà và bị chặn, dù trường đã mua quyền truy cập. Cách xử lý đúng và nguyên nhân của hiện tượng là gì?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-67",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 2. KHAI THÁC DỮ LIỆU VÀ THÔNG TIN (MIỀN 1)",
+      "question": "Sinh viên cần tìm quy chế đào tạo nhưng kết quả trả về toàn bài viết của các diễn đàn và trang tin tổng hợp. Cách điều chỉnh truy vấn nào xử lý đúng nguyên nhân?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-68",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 2. KHAI THÁC DỮ LIỆU VÀ THÔNG TIN (MIỀN 1)",
+      "question": "Một sinh viên làm luận văn muốn có tính năng AI tóm tắt tài liệu tích hợp sẵn trong phần mềm quản lý trích dẫn, không phải cài thêm plugin; trường đã mua bản quyền EndNote. Lựa chọn nào đúng?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-69",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 3. GIAO TIẾP VÀ HỢP TÁC TRONG MÔI TRƯỜNG SỐ (MIỀN 2)",
+      "question": "Sau một cuộc họp mô phỏng, danh sách đầu việc do cả nhóm chốt cuối buổi có 12 việc. Đối chiếu với bản AI tóm tắt: 8 việc AI trích đúng, 3 việc AI hiểu sai, 1 việc AI bỏ sót. Tỷ lệ lỗi của bản AI được tính đúng là bao nhiêu?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-70",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 3. GIAO TIẾP VÀ HỢP TÁC TRONG MÔI TRƯỜNG SỐ (MIỀN 2)",
+      "question": "Nhóm của Sang dùng đúng prompt mẫu để Notion AI tổng hợp báo cáo tuần, nhưng báo cáo nhiều lần sai so với thực tế; kiểm tra thấy nhiều thành viên đã xong việc mà không đổi trạng thái trên bảng. Kết luận nào phản ánh đúng quan hệ nhân quả?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-71",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 3. GIAO TIẾP VÀ HỢP TÁC TRONG MÔI TRƯỜNG SỐ (MIỀN 2)",
+      "question": "Một sinh viên nhờ AI viết phần mô tả kinh nghiệm cho hồ sơ nghề nghiệp và nhận về đoạn văn rất trau chuốt nhưng có vài chi tiết phóng đại so với thực tế. Cách xử lý đúng là gì?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-72",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 3. GIAO TIẾP VÀ HỢP TÁC TRONG MÔI TRƯỜNG SỐ (MIỀN 2)",
+      "question": "Kha nhắn cho một đối tác là bạn học đang đi trao đổi tại Nhật Bản: \"Mai họp 14h nhé, làm nhanh gọn kiểu cân hết trong một nốt nhạc\". Đối tác vào phòng họp sớm hai Trang 20 tiếng vì hiểu 14h theo giờ Nhật, và không hiểu cụm từ lóng. Kha đã vi phạm những nguyên tắc netiquette nào?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-73",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 3. GIAO TIẾP VÀ HỢP TÁC TRONG MÔI TRƯỜNG SỐ (MIỀN 2)",
+      "question": "Một trung tâm chọn nền tảng lưu trữ tài liệu. Toàn bộ nhân sự đã có tài khoản thuộc một bộ công cụ văn phòng, và tài liệu cần mở cùng lúc nhiều người. Căn cứ chọn nào hợp lý nhất?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-74",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 3. GIAO TIẾP VÀ HỢP TÁC TRONG MÔI TRƯỜNG SỐ (MIỀN 2)",
+      "question": "Một sinh viên dự định bổ sung sản phẩm vào portfolio mỗi tháng trong hai năm. Giữa công cụ cho bố cục đẹp nhưng sửa phải dựng lại từng trang, và công cụ bố cục đơn giản nhưng thêm mục rất nhanh, nên chọn theo căn cứ nào?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-75",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 3. GIAO TIẾP VÀ HỢP TÁC TRONG MÔI TRƯỜNG SỐ (MIỀN 2)",
+      "question": "Một sinh viên cần gửi ba thư: hỏi lịch nộp bài gửi bạn cùng lớp, xin gia hạn gửi giảng viên, và thư ứng tuyển gửi doanh nghiệp. Mức dùng AI hợp lý cho từng thư là gì?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-76",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 3. GIAO TIẾP VÀ HỢP TÁC TRONG MÔI TRƯỜNG SỐ (MIỀN 2)",
+      "question": "Trước khi công khai hồ sơ nghề nghiệp, trong bốn việc rà soát dưới đây, việc nào phải làm trước tiên và vì sao?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-77",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 3. GIAO TIẾP VÀ HỢP TÁC TRONG MÔI TRƯỜNG SỐ (MIỀN 2)",
+      "question": "Nếu nội dung ghi lại giống hệt nhau, sự khác biệt giữa \"AI ghi chú họp có thông báo\" và \"nghe lén\" nằm ở đâu?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-78",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 3. GIAO TIẾP VÀ HỢP TÁC TRONG MÔI TRƯỜNG SỐ (MIỀN 2)",
+      "question": "Có hai công cụ ghi chú họp: công cụ X chỉ cần người tổ chức cho phép là bắt đầu ghi âm; công cụ Y yêu cầu từng người tham gia xác nhận đồng ý trước khi ghi. Năm 2025, một công cụ ghi chú họp phổ biến bị kiện tập thể vì chỉ xin phép người tổ chức. Nhận định nào đánh giá đúng rủi ro pháp lý của hai công cụ?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-79",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 3. GIAO TIẾP VÀ HỢP TÁC TRONG MÔI TRƯỜNG SỐ (MIỀN 2)",
+      "question": "Nhóm làm phim tư liệu có hai nhu cầu: biên tập chung một bản thuyết minh văn bản, và chuyển các tệp video thô hàng chục gigabyte giữa các thành viên. Cách bố trí công cụ nào hợp lý?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-80",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 3. GIAO TIẾP VÀ HỢP TÁC TRONG MÔI TRƯỜNG SỐ (MIỀN 2)",
+      "question": "Ngọc nhờ AI viết lại mô tả kinh nghiệm trên LinkedIn; bản AI trả về thêm chi tiết \"quản lý đội nhóm 10 người\" trong khi Ngọc mới tham gia một nhóm 4 người với vai trò thành viên. Ngọc nên xử lý thế nào?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-81",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 3. GIAO TIẾP VÀ HỢP TÁC TRONG MÔI TRƯỜNG SỐ (MIỀN 2)",
+      "question": "Nhóm đồ án 6 người làm trong 10 tuần, có một thành viên là sinh viên trường bạn không đăng nhập được tài khoản của trường mình. Nhóm cần một nơi vừa ghi chép ý tưởng vừa theo dõi ai làm gì, hạn nào. Có ba lựa chọn: (1) công cụ trường cấp, đủ tính năng nhưng chỉ dùng được bằng tài khoản trường; (2) công cụ nhiều tính năng báo cáo nhất, cần vài tuần để học; (3) công cụ gộp ghi chú và bảng việc, đăng nhập bằng email bất kỳ, học trong một buổi. Nhận định nào hợp lý nhất?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-82",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 3. GIAO TIẾP VÀ HỢP TÁC TRONG MÔI TRƯỜNG SỐ (MIỀN 2)",
+      "question": "Khi cần xin giảng viên gia hạn nộp báo cáo – biết giảng viên mỗi ngày nhận rất nhiều email và thường chỉ đọc lướt – một sinh viên định nhờ AI viết thư \"thật dài, thật trang trọng, kể đủ hoàn cảnh\" vì cho rằng thư càng dài càng thể hiện sự tôn trọng. Nhận định nào đánh giá đúng lập luận này?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-83",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 3. GIAO TIẾP VÀ HỢP TÁC TRONG MÔI TRƯỜNG SỐ (MIỀN 2)",
+      "question": "Nhóm làm báo cáo trên một tài liệu trực tuyến. Đến hạn nộp, phần kết luận biến mất và không ai nhận đã xoá. Thứ tự xử lý nào hợp lý nhất?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-84",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 3. GIAO TIẾP VÀ HỢP TÁC TRONG MÔI TRƯỜNG SỐ (MIỀN 2)",
+      "question": "Một portfolio trình bày mỗi dự án bằng một đoạn văn kể quá trình làm và một ảnh chụp màn hình. Nhà tuyển dụng phản hồi rằng không thấy được ứng viên đã đóng góp gì. Cách cấu trúc lại từng dự án nào xử lý đúng phản hồi này?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-85",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 3. GIAO TIẾP VÀ HỢP TÁC TRONG MÔI TRƯỜNG SỐ (MIỀN 2)",
+      "question": "Bảng công việc của nhóm chỉ có hai cột \"Chưa làm\" và \"Đã xong\". Sau hai tuần, trưởng nhóm không biết việc nào đang bị tắc và ai đang quá tải. Cách sửa đúng nguyên nhân là gì?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-86",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 3. GIAO TIẾP VÀ HỢP TÁC TRONG MÔI TRƯỜNG SỐ (MIỀN 2)",
+      "question": "Bốn thư ứng tuyển đều có nhắc tên công ty. Thư nào đạt mức cá nhân hoá thực chất, và căn cứ phân biệt là gì?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-87",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 3. GIAO TIẾP VÀ HỢP TÁC TRONG MÔI TRƯỜNG SỐ (MIỀN 2)",
+      "question": "Cùng một tệp có thể chia sẻ theo liên kết hoặc chia sẻ cho từng địa chỉ tài khoản. Khác biệt cốt lõi ảnh hưởng tới việc quản lý về sau là gì?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-88",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 3. GIAO TIẾP VÀ HỢP TÁC TRONG MÔI TRƯỜNG SỐ (MIỀN 2)",
+      "question": "Người chủ trì bật công cụ ghi chú tự động và thông báo ở phút thứ hai mươi, khi cuộc họp đã bàn xong một nội dung nhân sự. Hai vấn đề của cách làm này là gì?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-89",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 3. GIAO TIẾP VÀ HỢP TÁC TRONG MÔI TRƯỜNG SỐ (MIỀN 2)",
+      "question": "Một nhóm dự án gồm các thành viên ở Hà Nội và một đối tác ở Đức (lệch khoảng 5–6 giờ). Trong các thư trước, đối tác luôn xưng hô theo chức danh và viết rất trang trọng. Trưởng nhóm đề xuất quy tắc chung: \"Mọi tin nhắn công việc phải được trả lời trong vòng 1 giờ, và cả nhóm dùng giọng thân mật như chat nội bộ để làm việc nhanh hơn.\" Nhận định nào đánh giá đúng đề xuất này?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-90",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 3. GIAO TIẾP VÀ HỢP TÁC TRONG MÔI TRƯỜNG SỐ (MIỀN 2)",
+      "question": "Nhóm phỏng vấn trực tuyến một chuyên gia bên ngoài. Chuyên gia đồng ý cho nhóm ghi chú nội dung, nhưng không đồng ý để giọng nói của mình bị ghi âm và lưu lại. Công cụ AI của nhóm chỉ hoạt động bằng cách ghi âm cả buổi rồi tóm tắt, bản ghi âm Trang 25 được lưu 30 ngày. Nhóm lập luận: \"Chuyên gia đã đồng ý ghi chú, vậy bật công cụ là được.\" Nhận định nào đánh giá đúng lập luận này?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-91",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 3. GIAO TIẾP VÀ HỢP TÁC TRONG MÔI TRƯỜNG SỐ (MIỀN 2)",
+      "question": "Khảo sát Microsoft Work Trend Index 2025 đưa ra ba số liệu: người lao động bị gián đoạn 275 lần mỗi ngày, 60% cuộc họp là đột xuất, và 29% người lao động tiết kiệm ít nhất 1 giờ mỗi ngày nhờ AI. Kết luận nào được cả ba số liệu này ủng hộ?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-92",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 3. GIAO TIẾP VÀ HỢP TÁC TRONG MÔI TRƯỜNG SỐ (MIỀN 2)",
+      "question": "Trong các nền tảng họp trực tuyến như Google Meet và Microsoft Teams, \"AI note-taker\" (AI ghi chú họp) là tính năng như thế nào?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-93",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 3. GIAO TIẾP VÀ HỢP TÁC TRONG MÔI TRƯỜNG SỐ (MIỀN 2)",
+      "question": "Cách hiểu nào diễn giải đúng bài học \"email tốt bằng cấu trúc của AI cộng với sự thật và giọng nói của chính người viết\"?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-94",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 3. GIAO TIẾP VÀ HỢP TÁC TRONG MÔI TRƯỜNG SỐ (MIỀN 2)",
+      "question": "Cách hiểu nào đúng về \"nhóm 29%\" trong số liệu khảo sát Microsoft Work Trend Index 2025 về môi trường làm việc số?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-95",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 3. GIAO TIẾP VÀ HỢP TÁC TRONG MÔI TRƯỜNG SỐ (MIỀN 2)",
+      "question": "Công ty nơi Trang thực tập đã triển khai trọn bộ Microsoft 365 với Outlook, Word, Excel cho toàn bộ nhân viên. Khi nhóm cần một nền tảng chat có AI tóm tắt, Trang nên đề xuất thế nào?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-96",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 3. GIAO TIẾP VÀ HỢP TÁC TRONG MÔI TRƯỜNG SỐ (MIỀN 2)",
+      "question": "Khi dùng AI hỗ trợ soạn email xin thực tập, ba kỹ năng người học cần rèn là những kỹ năng nào?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-97",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 3. GIAO TIẾP VÀ HỢP TÁC TRONG MÔI TRƯỜNG SỐ (MIỀN 2)",
+      "question": "Nhóm soạn báo cáo trên một nền tảng đám mây có lưu lịch sử phiên bản. Sau một lần có người xoá nhầm nội dung trên tài liệu dùng chung, một thành viên đề xuất: \"Từ nay mỗi người sửa một bản Word riêng rồi gửi email, trưởng nhóm ghép lại; như vậy an toàn hơn vì không ai xoá được phần của người khác.\" Nhận định nào đánh giá đúng đề xuất này?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-98",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 4. SÁNG TẠO NỘI DUNG SỐ (MIỀN 3)",
+      "question": "Câu lạc bộ dùng giọng đọc AI cho hai video: (1) video hướng dẫn 20 bước dùng phần mềm, lời bình phải sửa nhiều lần mỗi khi phần mềm cập nhật; (2) video cảm ơn nhà Trang 27 tài trợ, trong đó chủ nhiệm kể lại trải nghiệm cá nhân của câu lạc bộ. Nhận định nào đánh giá đúng lựa chọn này?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-99",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 4. SÁNG TẠO NỘI DUNG SỐ (MIỀN 3)",
+      "question": "Nguyên tắc xuyên suốt của quy định pháp luật hiện hành về trí tuệ nhân tạo, và cũng là nguyên tắc nền của cả học phần, được phát biểu như thế nào?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-100",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 4. SÁNG TẠO NỘI DUNG SỐ (MIỀN 3)",
+      "question": "Phòng kỹ thuật nhờ một nhân viên tách nền một ảnh thiết bị nội bộ kèm yêu cầu ảnh không được tải lên bất kỳ dịch vụ trực tuyến nào. Phương án phù hợp là gì?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-101",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 4. SÁNG TẠO NỘI DUNG SỐ (MIỀN 3)",
+      "question": "Một bộ ảnh đã tách nền sẽ được ghép lên nhiều nền màu khác nhau. Hiện trạng: viền mượt khi soi ở mức phóng to 200%, thiếu bóng đổ nhưng nhìn vẫn chấp nhận được, và một tệp bị xuất ra dạng JPG. Việc cần ưu tiên khắc phục là gì?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-102",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 4. SÁNG TẠO NỘI DUNG SỐ (MIỀN 3)",
+      "question": "Một báo cáo số liệu gồm bốn phần: bảng tổng hợp, mô tả xu hướng, diễn giải nguyên nhân, và đề xuất hành động. Cách phân chia việc giữa AI và người nào hợp lý nhất?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-103",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 4. SÁNG TẠO NỘI DUNG SỐ (MIỀN 3)",
+      "question": "Trong xử lý ảnh bằng AI, \"tách nền\" (background removal) được định nghĩa là thao tác gì?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-104",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 4. SÁNG TẠO NỘI DUNG SỐ (MIỀN 3)",
+      "question": "Một câu lạc bộ cần bộ slide dùng chung cho các buổi sinh hoạt trong hai năm, thống nhất màu, phông và vị trí logo. Tiêu chí chọn công cụ nào quyết định?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-105",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 4. SÁNG TẠO NỘI DUNG SỐ (MIỀN 3)",
+      "question": "Một đồ án 80 trang định dạng tiêu đề bằng cách tự tô đậm và tăng cỡ chữ. Khi hoàn thiện, nhóm gặp ba vấn đề: mục lục tự động không liệt kê được tiêu đề nào; khung điều hướng không hiện cấu trúc chương mục; số mục phải sửa tay mỗi khi chèn mục mới. Nguyên nhân gốc chung của ba vấn đề là gì?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-106",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 4. SÁNG TẠO NỘI DUNG SỐ (MIỀN 3)",
+      "question": "Một nhóm dùng AI dựng bộ slide bảo vệ đồ án từ dàn ý. Bộ slide có bố cục đẹp, thống nhất màu, phông và đúng trình tự dàn ý. Tuy nhiên, slide kết quả dùng ảnh minh hoạ chung chung do AI tự chọn và một biểu đồ AI tự vẽ \"minh hoạ xu hướng\", không lấy từ dữ liệu của đồ án. Nhận định nào đánh giá đúng bộ slide?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-107",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 4. SÁNG TẠO NỘI DUNG SỐ (MIỀN 3)",
+      "question": "Với sản phẩm học tập, cách gắn nhãn an toàn được khuyến nghị là làm đồng thời ba lớp. Ba lớp đó là gì và vì sao không lớp nào thay được lớp nào?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-108",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 4. SÁNG TẠO NỘI DUNG SỐ (MIỀN 3)",
+      "question": "Một nhóm chỉ dán tên đề tài cùng vài từ khoá vào công cụ tạo slide, nhận về bộ slide nội dung chung chung, rồi kết luận rằng công cụ này chất lượng kém. Điểm sai trong lập luận của nhóm nằm ở đâu?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-109",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 4. SÁNG TẠO NỘI DUNG SỐ (MIỀN 3)",
+      "question": "Một nhân viên nhờ AI so sánh doanh thu hai quý và nhận được nhận xét: \"Quý sau tăng 18%, cho thấy chiến dịch quảng cáo hiệu quả\". Trước khi đưa nhận xét này vào báo cáo, cần kiểm tra những gì?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-110",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 4. SÁNG TẠO NỘI DUNG SỐ (MIỀN 3)",
+      "question": "Ba sinh viên nộp ảnh tách nền để ghép vào poster: bản thứ nhất viền hơi kém mượt ở vài điểm, bản thứ hai sản phẩm bị biến dạng rõ rệt, bản thứ ba xuất ra tệp có nền trắng đặc. Đối chiếu với tiêu chí chất lượng tách nền (viền, tính nguyên vẹn chi tiết, định dạng xuất giữ nền trong suốt), cách đánh giá nào đúng?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-111",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 4. SÁNG TẠO NỘI DUNG SỐ (MIỀN 3)",
+      "question": "Một sinh viên dùng ảnh do AI tạo cho ba việc: (a) minh hoạ bài tập nộp giảng viên; (b) đăng trên trang mạng xã hội cá nhân, không thu phí; (c) in lên bao bì sản phẩm bán ra thị trường cho cửa hàng của gia đình. Nhận định nào về mức kiểm tra cần thiết là đúng?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-112",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 4. SÁNG TẠO NỘI DUNG SỐ (MIỀN 3)",
+      "question": "Một sinh viên dùng AI tạo một bức ảnh trông như ảnh chụp thật để minh hoạ bài đăng của câu lạc bộ, rồi nói: \"ảnh này do tôi tạo nên tôi có quyền dùng, vậy không cần ghi gì thêm\". Lập luận này sai ở đâu?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-113",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 4. SÁNG TẠO NỘI DUNG SỐ (MIỀN 3)",
+      "question": "Ảnh một chiếc túi có quai da mảnh và tua rua nhỏ sẽ được tách nền để in poster khổ lớn — nơi mọi lỗi viền đều bị phóng đại. Trong tình huống này, cách chọn phương án tách nền hợp lý nhất là gì?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-114",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 4. SÁNG TẠO NỘI DUNG SỐ (MIỀN 3)",
+      "question": "Một bạn cùng nhóm đề xuất dùng ElevenLabs nhân bản giọng của giảng viên hướng dẫn (chưa hỏi ý kiến thầy) để đọc lời giới thiệu video cho \"thêm uy tín\". Phản hồi đúng là gì?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-115",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 4. SÁNG TẠO NỘI DUNG SỐ (MIỀN 3)",
+      "question": "Bạn A dùng AI tạo bố cục slide, sau đó tự thay toàn bộ nội dung, số liệu, hình ảnh bằng sản phẩm thật của mình và giải thích được vì sao giữ, sửa hay bỏ từng phần. Trang 32 Bạn B nhận xét: \"Slide do AI thiết kế thì không còn là sản phẩm của A nữa.\" Nhận định nào đánh giá đúng nhận xét của B?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-116",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 4. SÁNG TẠO NỘI DUNG SỐ (MIỀN 3)",
+      "question": "Quy tắc chọn định dạng ảnh theo mục đích sử dụng — ghép vào slide/poster hay đăng lên mạng — được tóm tắt như thế nào?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-117",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 4. SÁNG TẠO NỘI DUNG SỐ (MIỀN 3)",
+      "question": "Heading Style (kiểu định dạng tiêu đề) trong trình soạn thảo văn bản được định nghĩa là gì?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-118",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 4. SÁNG TẠO NỘI DUNG SỐ (MIỀN 3)",
+      "question": "Một thực tập sinh thiết kế quy trình báo cáo tuần: yêu cầu Copilot tạo PivotTable và biểu đồ, yêu cầu Copilot viết đoạn nhận xét, chép cả ba sang sheet báo cáo rồi gửi quản lý. Quy trình này còn thiếu khâu quan trọng nào?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-119",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 4. SÁNG TẠO NỘI DUNG SỐ (MIỀN 3)",
+      "question": "Trước khi dùng bộ ảnh đã tách nền cho poster bán hàng, cần kiểm tra chất lượng ảnh bằng cách nào?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-120",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 4. SÁNG TẠO NỘI DUNG SỐ (MIỀN 3)",
+      "question": "Hai báo cáo được nộp để chuẩn hoá theo mẫu. Báo cáo P không có lỗi chính tả nào; tiêu đề các mục được tự tô đậm, tăng cỡ chữ, và mục lục được gõ tay, hiện khớp số trang. Báo cáo Q dùng Heading Style cho mọi tiêu đề và có mục lục tự động, nhưng còn hai lỗi chính tả trong thân bài. Nhận định nào đánh giá đúng hai báo cáo?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-121",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 4. SÁNG TẠO NỘI DUNG SỐ (MIỀN 3)",
+      "question": "Một báo cáo kỹ thuật gồm phần mở đầu viết bằng ngôn ngữ phổ thông và phần kết quả dày đặc thuật ngữ chuyên ngành, ký hiệu và công thức. Khi dùng AI kiểm tra ngữ pháp hỗ trợ rà soát, cách phân bổ công sức nào hợp lý nhất?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-122",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 4. SÁNG TẠO NỘI DUNG SỐ (MIỀN 3)",
+      "question": "Một \"sản phẩm số chuyên nghiệp\" được tóm tắt gồm ba lớp nào, mà thiếu bất kỳ lớp nào cũng gây rủi ro?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-123",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 4. SÁNG TẠO NỘI DUNG SỐ (MIỀN 3)",
+      "question": "Xét ba sản phẩm sau: (1) ảnh sinh ra từ một câu lệnh ngắn, không sửa gì; (2) ảnh sinh ra rồi được ghép, chỉnh sáng, thêm chú thích thành một áp phích; (3) bản vẽ do Trang 34 người tự dựng, AI chỉ tô màu theo chỉ dẫn từng vùng. Sản phẩm nào khó được bảo hộ nhất và căn cứ là gì?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-124",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 4. SÁNG TẠO NỘI DUNG SỐ (MIỀN 3)",
+      "question": "Công cụ kiểm ngữ pháp đánh dấu ba chỗ trong đồ án: một câu bị động dài, một tên riêng nước ngoài, và một ký hiệu đơn vị đo. Cách xử lý ba chỗ này khác nhau ra sao?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-125",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 4. SÁNG TẠO NỘI DUNG SỐ (MIỀN 3)",
+      "question": "Phòng kinh doanh nhờ một thực tập sinh làm bộ slide trong một ngày, có số liệu doanh thu nội bộ chưa công bố. Công ty dùng bộ phần mềm văn phòng có sẵn công cụ AI tạo slide đã được phép dùng. Có ba lựa chọn: (1) công cụ AI trong bộ phần mềm của công ty; (2) một công cụ trực tuyến bên ngoài, chưa có trong danh mục công ty cho phép, dựng slide nhanh và đẹp nhất; (3) làm tay toàn bộ. Nhận định nào hợp lý nhất?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-126",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 4. SÁNG TẠO NỘI DUNG SỐ (MIỀN 3)",
+      "question": "Một sinh viên dùng AI hỗ trợ chuẩn hoá báo cáo văn bản và tự kiểm tra phần trình bày trước khi nộp. Dấu hiệu nào cho thấy phần văn bản đạt yêu cầu?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-127",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 4. SÁNG TẠO NỘI DUNG SỐ (MIỀN 3)",
+      "question": "Sinh viên xuất ảnh do AI tạo, tệp có kèm siêu dữ liệu xuất xứ ghi rõ ảnh được sinh bởi AI, rồi đăng ảnh lên một nền tảng mạng xã hội và coi như đã hoàn thành nghĩa vụ gắn nhãn. Lập luận này sai ở đâu?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-128",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 4. SÁNG TẠO NỘI DUNG SỐ (MIỀN 3)",
+      "question": "Dưới đây là bốn phát biểu về một tài nguyên có giấy phép mở kèm điều kiện phi thương mại. Phát biểu nào sai và vì sao?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-129",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 4. SÁNG TẠO NỘI DUNG SỐ (MIỀN 3)",
+      "question": "Một báo cáo đã viết xong nội dung nhưng định dạng lộn xộn. Người viết cần làm bốn việc: (a) đặt cấp đề mục cho các tiêu đề; (b) sinh mục lục; (c) thống nhất phông và cỡ chữ thân bài; (d) rà chính tả. Trình tự nào ít phải làm lại nhất?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-130",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 5. AN TOÀN THÔNG TIN VÀ ĐẠO ĐỨC SỐ (MIỀN 4)",
+      "question": "Trong ngữ cảnh công cụ dò AI, thuật ngữ \"false positive\" (báo sai dương tính) được định nghĩa như thế nào?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-131",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 5. AN TOÀN THÔNG TIN VÀ ĐẠO ĐỨC SỐ (MIỀN 4)",
+      "question": "Vì sao kẻ lừa đảo hầu như luôn tạo áp lực thời gian (\"khẩn cấp\", \"ngay bây giờ\") với nạn nhân?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-132",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 5. AN TOÀN THÔNG TIN VÀ ĐẠO ĐỨC SỐ (MIỀN 4)",
+      "question": "Một kế toán nhận cuộc gọi có giọng nói giống hệt giám đốc, yêu cầu chuyển khoản gấp cho một đối tác mới và dặn giữ kín. Giọng, cách xưng hô, cả tiếng ồn nền đều rất thật. Kế toán nên xác minh thế nào trước khi làm theo?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-133",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 5. AN TOÀN THÔNG TIN VÀ ĐẠO ĐỨC SỐ (MIỀN 4)",
+      "question": "Nghe tin nhiều dịch vụ trực tuyến bị rò rỉ dữ liệu, một sinh viên muốn kiểm chứng xem địa chỉ email của mình có từng xuất hiện trong các vụ rò rỉ công khai hay không. Cách kiểm chứng đúng là gì?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-134",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 5. AN TOÀN THÔNG TIN VÀ ĐẠO ĐỨC SỐ (MIỀN 4)",
+      "question": "Ba nhân viên dán tài liệu nội bộ vào chatbot: An dùng tài khoản doanh nghiệp có cam kết không lưu dữ liệu quá 30 ngày; Bình dùng bản miễn phí và đã tắt tuỳ chọn \"dùng dữ liệu để huấn luyện\"; Chi dùng bản miễn phí, để nguyên cài đặt mặc định. Sau đó máy chủ lưu lịch sử trò chuyện của bản miễn phí bị xâm nhập; dữ liệu của cả Bình và Chi đều bị lộ. Vì sao dữ liệu của Bình cũng bị lộ?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-135",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 5. AN TOÀN THÔNG TIN VÀ ĐẠO ĐỨC SỐ (MIỀN 4)",
+      "question": "Trong trình quản lý mật khẩu, \"mật khẩu chính\" (master password) là gì?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-136",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 5. AN TOÀN THÔNG TIN VÀ ĐẠO ĐỨC SỐ (MIỀN 4)",
+      "question": "Ba sinh viên làm cùng một bài tập phân tích. An tự suy nghĩ khoảng 10 phút, sau đó hỏi AI để so sánh, rồi tự viết lại lập luận bằng lời của mình. Bình hỏi AI ngay khi nhận đề, chép câu trả lời và chỉ sửa vài từ cho khác đi; bài được điểm cao. Chi không dùng AI, mất gấp đôi thời gian và bài chưa đầy đủ bằng hai bạn. Nhận định nào đánh giá đúng ba cách làm?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-137",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 5. AN TOÀN THÔNG TIN VÀ ĐẠO ĐỨC SỐ (MIỀN 4)",
+      "question": "Lần đầu chạy công cụ Kiểm tra bảo mật của Bitwarden, một sinh viên nhận về 25 cảnh báo mật khẩu yếu và trùng lặp. Cách xử lý hợp lý là gì?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-138",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 5. AN TOÀN THÔNG TIN VÀ ĐẠO ĐỨC SỐ (MIỀN 4)",
+      "question": "Một tiện ích trình duyệt hứa tóm tắt trang web đang mở, và xin quyền \"đọc và thay đổi dữ liệu trên mọi trang web bạn truy cập\". Vì sao đây là mức quyền cần cân nhắc rất kỹ?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-139",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 5. AN TOÀN THÔNG TIN VÀ ĐẠO ĐỨC SỐ (MIỀN 4)",
+      "question": "Từ bài học vụ Samsung (2023), hành vi nào sau đây lặp lại đúng loại rủi ro đã khiến công ty này cấm nhân viên dùng ChatGPT?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-140",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 5. AN TOÀN THÔNG TIN VÀ ĐẠO ĐỨC SỐ (MIỀN 4)",
+      "question": "Passkey là công nghệ xác thực có đặc điểm nào sau đây?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-141",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 5. AN TOÀN THÔNG TIN VÀ ĐẠO ĐỨC SỐ (MIỀN 4)",
+      "question": "Một người dùng máy tính Windows, laptop MacBook và điện thoại Android, thường xuyên chuyển giữa nhiều trình duyệt khác nhau. Phương án quản lý mật khẩu phù hợp là gì?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-142",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 5. AN TOÀN THÔNG TIN VÀ ĐẠO ĐỨC SỐ (MIỀN 4)",
+      "question": "Vì sao với mật khẩu, tiêu chí \"khác nhau cho từng tài khoản\" lại quan trọng hơn tiêu chí \"phức tạp\"?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-143",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 5. AN TOÀN THÔNG TIN VÀ ĐẠO ĐỨC SỐ (MIỀN 4)",
+      "question": "Một sinh viên để thư mục đồ án trên laptop, đồng thời bật đồng bộ thư mục này lên cả Google Drive và OneDrive, rồi kết luận: \"Đồ án có ba bản ở ba nơi nên đã đạt nguyên tắc 3-2-1.\" Nhận định nào đánh giá đúng kết luận này?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-144",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 5. AN TOÀN THÔNG TIN VÀ ĐẠO ĐỨC SỐ (MIỀN 4)",
+      "question": "Một email tự xưng từ Phòng Đào tạo được viết rất trau chuốt, đúng văn phong hành chính, không có lỗi chính tả nào, yêu cầu xác nhận học phí qua link. Cách xử lý phù hợp là gì?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-145",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 5. AN TOÀN THÔNG TIN VÀ ĐẠO ĐỨC SỐ (MIỀN 4)",
+      "question": "Vì lý do nào Samsung cấm nhân viên dùng ChatGPT (Hàn Quốc, 3–5/2023)?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-146",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 5. AN TOÀN THÔNG TIN VÀ ĐẠO ĐỨC SỐ (MIỀN 4)",
+      "question": "Một nghiên cứu cho thấy người càng tin vào công cụ AI thì càng ít thực hiện các bước kiểm chứng. Cách dùng kết luận này cho việc học nào là hợp lý nhất?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-147",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 5. AN TOÀN THÔNG TIN VÀ ĐẠO ĐỨC SỐ (MIỀN 4)",
+      "question": "Về hiệu quả của xác thực đa yếu tố (MFA), con số 99,22% rút ra từ nghiên cứu trên dữ liệu hàng triệu tài khoản Microsoft Azure AD khác gì với con số 99,9% thường gặp?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-148",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 5. AN TOÀN THÔNG TIN VÀ ĐẠO ĐỨC SỐ (MIỀN 4)",
+      "question": "Một kế toán được mời vào cuộc họp video gấp với \"giám đốc tài chính\" và ba \"đồng nghiệp\", được yêu cầu chuyển một khoản tiền lớn trong hôm nay và giữ kín. Các thông tin có được: (1) giọng nói và hình ảnh rất giống người thật; (2) có nhiều người quen cùng tham dự; (3) lời mời họp gửi từ một tài khoản nhắn tin lạ; (4) yêu cầu vừa gấp vừa phải giữ kín. Nhận định nào cân đúng sức nặng của các thông tin này?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-149",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 5. AN TOÀN THÔNG TIN VÀ ĐẠO ĐỨC SỐ (MIỀN 4)",
+      "question": "Một người dùng bị chiếm tài khoản dù đã bật xác thực hai bước bằng ứng dụng phê duyệt trên điện thoại. Tìm hiểu lại thấy: mật khẩu tài khoản này trùng với mật khẩu ở một diễn đàn đã bị rò rỉ dữ liệu; lúc 2 giờ sáng, điện thoại hiện liên tục 15 yêu cầu \"phê Trang 41 duyệt đăng nhập\" và người dùng đã bấm \"Đồng ý\" để thông báo dừng lại. Chuỗi nguyên nhân nào giải thích đúng sự việc?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-150",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 5. AN TOÀN THÔNG TIN VÀ ĐẠO ĐỨC SỐ (MIỀN 4)",
+      "question": "Trong an toàn thông tin khi sử dụng công cụ AI, \"Shadow AI\" được định nghĩa là gì?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-151",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 5. AN TOÀN THÔNG TIN VÀ ĐẠO ĐỨC SỐ (MIỀN 4)",
+      "question": "Ba người bật xác thực hai bước và lưu mã dự phòng (backup codes) theo ba cách. An chụp màn hình để trong album ảnh, album tự đồng bộ lên đám mây. Bình lưu mã dự phòng của tài khoản trình quản lý mật khẩu ngay trong kho của chính trình quản lý đó. Chi in mã ra giấy, cất trong ngăn tủ ở nhà, tách khỏi điện thoại và máy tính. Nhận định nào đánh giá đúng ba cách lưu?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-152",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 5. AN TOÀN THÔNG TIN VÀ ĐẠO ĐỨC SỐ (MIỀN 4)",
+      "question": "Phòng nhân sự cần một công cụ AI để tóm tắt 200 hồ sơ ứng viên có họ tên, số điện thoại và ngày sinh. Có ba lựa chọn: (X) miễn phí, tóm tắt nhanh nhất, nhưng chính sách ghi dữ liệu có thể được dùng để huấn luyện mô hình và không cho tắt; (Y) nằm trong bộ phần mềm công ty đã ký hợp đồng, cam kết không dùng dữ liệu để huấn luyện, Trang 42 nhưng tóm tắt chậm hơn; (Z) trả phí, tóm tắt tốt, cho tắt huấn luyện, nhưng chưa có trong danh mục công cụ công ty cho phép. Nhận định nào đúng nguyên tắc nhất?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-153",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 5. AN TOÀN THÔNG TIN VÀ ĐẠO ĐỨC SỐ (MIỀN 4)",
+      "question": "Máy tính của một người dùng bị ransomware mã hoá toàn bộ dữ liệu kèm thông báo đòi tiền chuộc. Người này đã duy trì sao lưu theo nguyên tắc 3-2-1 từ trước với bản off-site trên cloud còn nguyên vẹn. Cách xử lý phù hợp là gì?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-154",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 5. AN TOÀN THÔNG TIN VÀ ĐẠO ĐỨC SỐ (MIỀN 4)",
+      "question": "Kẻ gian xem trang mạng xã hội nghề nghiệp để biết tên, chức danh một nhân viên. Sau đó hắn gọi bộ phận hỗ trợ kỹ thuật, xưng là nhân viên đó, nói vừa mất điện thoại và nhờ cấp lại xác thực đa yếu tố. Bộ phận hỗ trợ hỏi ngày sinh và mã nhân viên – hai thông tin hắn đã tra được trên mạng – rồi cấp lại. Nguyên nhân gốc khiến vụ chiếm tài khoản thành công là gì?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-155",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 5. AN TOÀN THÔNG TIN VÀ ĐẠO ĐỨC SỐ (MIỀN 4)",
+      "question": "Có ba người dùng: A chỉ dùng thiết bị của một hãng; B dùng máy tính một hãng và điện thoại hãng khác; C dùng máy tính công ty không được cài thêm phần mềm. Cách chọn loại trình quản lý mật khẩu nào hợp lý cho từng người?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-156",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 5. AN TOÀN THÔNG TIN VÀ ĐẠO ĐỨC SỐ (MIỀN 4)",
+      "question": "Một sinh viên nhận email tự xưng từ Ngân hàng ABC thông báo trúng thưởng, kèm link đăng nhập để nhận quà. Trước khi thao tác bất kỳ điều gì, bước kiểm tra phù hợp là gì?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-157",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 5. AN TOÀN THÔNG TIN VÀ ĐẠO ĐỨC SỐ (MIỀN 4)",
+      "question": "Còn hai ngày nữa đến hạn nộp tiểu luận, một sinh viên muốn dùng AI hỗ trợ mà không vi phạm liêm chính học thuật. Cách làm được chấp nhận theo quy định phổ biến ở các trường đại học giai đoạn 2024–2026 là gì?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-158",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 5. AN TOÀN THÔNG TIN VÀ ĐẠO ĐỨC SỐ (MIỀN 4)",
+      "question": "Một người nhận được thư yêu cầu cập nhật thông tin tài khoản và cân nhắc bốn việc: (a) bấm liên kết xem trang có đúng giao diện không; (b) xem tên miền thật của Trang 44 người gửi; (c) gọi tới số tổng đài đã lưu để hỏi; (d) trả lời thư để hỏi lại người gửi. Trình tự xử lý đúng là gì?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-159",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 5. AN TOÀN THÔNG TIN VÀ ĐẠO ĐỨC SỐ (MIỀN 4)",
+      "question": "Dưới đây là bốn bản khai báo sử dụng AI cho cùng một tiểu luận. Bản nào giúp người chấm xác định được phần nào AI đã làm và phần nào người viết chịu trách nhiệm?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-160",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 5. AN TOÀN THÔNG TIN VÀ ĐẠO ĐỨC SỐ (MIỀN 4)",
+      "question": "Một nhóm thực tập định dán danh sách khách hàng (họ tên, số điện thoại, lịch sử mua hàng) vào một chatbot miễn phí để nhờ phân nhóm khách hàng. Theo Luật Bảo vệ dữ liệu cá nhân 2025, việc cần làm trước tiên là gì?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-161",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 5. AN TOÀN THÔNG TIN VÀ ĐẠO ĐỨC SỐ (MIỀN 4)",
+      "question": "Một bài nộp có số liệu sai do công cụ AI cung cấp. Sinh viên lập luận: \"em đã khai báo dùng AI nên phần sai là của công cụ\". Vì sao lập luận này không được chấp nhận?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-162",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 5. AN TOÀN THÔNG TIN VÀ ĐẠO ĐỨC SỐ (MIỀN 4)",
+      "question": "Một người gửi yêu cầu xoá dữ liệu cá nhân tới một nền tảng và bị từ chối với lý do \"dữ liệu cần cho mục đích vận hành\". Bước tiếp theo đúng là gì?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-163",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 5. AN TOÀN THÔNG TIN VÀ ĐẠO ĐỨC SỐ (MIỀN 4)",
+      "question": "Một sinh viên hoàn thành tiểu luận có sử dụng AI hỗ trợ và cần viết bản khai báo sử dụng AI đính kèm bài nộp. Bản khai báo đúng chuẩn cần nêu những nội dung gì?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-164",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 5. AN TOÀN THÔNG TIN VÀ ĐẠO ĐỨC SỐ (MIỀN 4)",
+      "question": "Vì sao các vị trí xử lý tài chính, kế toán, nhân sự thường là mục tiêu hàng đầu của các vụ giả mạo lãnh đạo bằng deepfake?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-165",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 5. AN TOÀN THÔNG TIN VÀ ĐẠO ĐỨC SỐ (MIỀN 4)",
+      "question": "Sau khi học về vụ lừa đảo deepfake tại Arup, một sinh viên nói: \"Em đã hiểu rõ deepfake hoạt động thế nào, nên nếu gặp tình huống như vậy em chắc chắn sẽ nhận ra và không bị lừa.\" Nhận định nào đánh giá đúng nhận định này?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-166",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 5. AN TOÀN THÔNG TIN VÀ ĐẠO ĐỨC SỐ (MIỀN 4)",
+      "question": "Một doanh nghiệp muốn xây quy định nội bộ để phòng kiểu lừa đảo deepfake giả lãnh đạo yêu cầu chuyển tiền, như vụ nhân viên tài chính của Arup chuyển 25 triệu USD sau một cuộc họp video với các \"lãnh đạo\" giả. Quy định nào phù hợp nhất?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-167",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 5. AN TOÀN THÔNG TIN VÀ ĐẠO ĐỨC SỐ (MIỀN 4)",
+      "question": "Sau khi cài xong tiện ích mở rộng của một trình quản lý mật khẩu (như Bitwarden), một sinh viên đăng ký tài khoản trên một website học trực tuyến và đến ô nhập mật khẩu. Theo nguyên tắc sử dụng trình quản lý mật khẩu, thao tác đúng tại ô này là gì?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-168",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 6. ỨNG DỤNG TRÍ TUỆ NHÂN TẠO VÀ GIẢI QUYẾT VẤN ĐỀ",
+      "question": "Một người dùng vừa lắp xong đầy đủ các khối cho agent thu thập giá sản phẩm và chuẩn bị bật (Publish). Thao tác đúng ngay sau khi bật agent là gì?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-169",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 6. ỨNG DỤNG TRÍ TUỆ NHÂN TẠO VÀ GIẢI QUYẾT VẤN ĐỀ",
+      "question": "Một file PDF trong bộ tài liệu báo lỗi định dạng khi tải lên notebook; người dùng phát hiện đây là bản scan từ giấy. Cách xử lý đúng là gì?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-170",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 6. ỨNG DỤNG TRÍ TUỆ NHÂN TẠO VÀ GIẢI QUYẾT VẤN ĐỀ",
+      "question": "Một nhóm dựng agent làm ba việc: (1) đọc biên bản họp và tạo bản nháp danh sách việc trong bảng nội bộ của nhóm; (2) tự xoá vĩnh viễn các thẻ việc đã quá hạn 30 ngày, không khôi phục được; (3) tự gửi email nhắc hạn cho đối tác bên ngoài. Nhóm lập luận: \"Agent đã chạy thử đúng 50 trên 50 lần, nên cả ba việc không cần bước người duyệt.\" Nhận định nào đánh giá đúng lập luận này?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-171",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 6. ỨNG DỤNG TRÍ TUỆ NHÂN TẠO VÀ GIẢI QUYẾT VẤN ĐỀ",
+      "question": "Một phòng khám muốn dựng agent tự phân loại phiếu hẹn của bệnh nhân. Bốn tiêu chí dưới đây, tiêu chí nào phải đạt trước, và nếu không đạt thì loại nền tảng đó bất kể các tiêu chí khác?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-172",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 6. ỨNG DỤNG TRÍ TUỆ NHÂN TẠO VÀ GIẢI QUYẾT VẤN ĐỀ",
+      "question": "Một nhóm mô tả agent của mình là \"một prompt dài gửi cho chatbot mỗi sáng\". Vì sao đây chưa phải một agent, và còn thiếu thành phần nào?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-173",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 6. ỨNG DỤNG TRÍ TUỆ NHÂN TẠO VÀ GIẢI QUYẾT VẤN ĐỀ",
+      "question": "Đầu ra của AI đúng nội dung nhưng trình bày mỗi lần một kiểu, khiến không ghép được vào báo cáo theo mẫu cố định. Kỹ thuật nào xử lý đúng nguyên nhân này?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-174",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 6. ỨNG DỤNG TRÍ TUỆ NHÂN TẠO VÀ GIẢI QUYẾT VẤN ĐỀ",
+      "question": "Khi được hỏi về một tiêu chuẩn kỹ thuật ít phổ biến, mô hình trả lời rất tự tin với số hiệu và năm ban hành cụ thể, nhưng tiêu chuẩn đó không tồn tại. Cùng câu hỏi về một tiêu chuẩn phổ biến thì trả lời đúng. Cách giải thích nào phù hợp nhất?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-175",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 6. ỨNG DỤNG TRÍ TUỆ NHÂN TẠO VÀ GIẢI QUYẾT VẤN ĐỀ",
+      "question": "Trong thư viện prompt cá nhân (gồm bài toán – prompt nguyên văn – kết quả – bằng chứng kiểm chứng), vì sao dòng ghi nhận lần người học \"bắt được AI trả lời sai\" được đánh giá là dòng có giá trị nhất?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-176",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 6. ỨNG DỤNG TRÍ TUỆ NHÂN TẠO VÀ GIẢI QUYẾT VẤN ĐỀ",
+      "question": "Hai nhóm chọn nền tảng dựng agent. Nhóm A cần chạy được trong một tuần, không có người quản trị hệ thống. Nhóm B xử lý dữ liệu nhân sự và có bộ phận kỹ thuật riêng. Cách chọn nào đúng với ràng buộc của từng nhóm?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-177",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 6. ỨNG DỤNG TRÍ TUỆ NHÂN TẠO VÀ GIẢI QUYẾT VẤN ĐỀ",
+      "question": "Một agent gửi thư nhắc làm khảo sát đã chạy ổn ba tuần. Tuần này nhóm phát hiện nó gửi 140 thư nhắc trong một giờ tới cùng một nhóm người, do một bản ghi trùng lặp gây vòng lặp. Nhóm định sửa bản ghi trùng rồi cho agent chạy tiếp như cũ. Điểm thiếu căn bản trong cách xử lý này là gì?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-178",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 6. ỨNG DỤNG TRÍ TUỆ NHÂN TẠO VÀ GIẢI QUYẾT VẤN ĐỀ",
+      "question": "Người dùng chạy phép thử với một công cụ tổng hợp tài liệu có cơ chế grounding: hỏi một câu hoàn toàn không có trong 4 nguồn đã nạp và công cụ trả lời trôi Trang 50 chảy, quả quyết, không kèm cảnh báo nào. Xét theo thang nhận diện chất lượng tốt – trung bình – kém của loại công cụ này, hiện tượng đó nói lên điều gì?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-179",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 6. ỨNG DỤNG TRÍ TUỆ NHÂN TẠO VÀ GIẢI QUYẾT VẤN ĐỀ",
+      "question": "Một nhân viên muốn tìm một công cụ AI chuyên ngành để hỗ trợ công việc kế toán của mình nhưng chưa biết bắt đầu từ đâu. Theo quy trình bốn bước tự tìm công cụ AI chuyên ngành, việc đầu tiên cần làm là gì?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-180",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 6. ỨNG DỤNG TRÍ TUỆ NHÂN TẠO VÀ GIẢI QUYẾT VẤN ĐỀ",
+      "question": "Một nhân viên dùng prompt: \"Hãy đóng vai chuyên viên nhân sự giàu kinh nghiệm. Công ty sắp tái cấu trúc phòng ban theo file đính kèm. Hãy soạn nội dung thông báo cho nhân viên.\" Kết quả trả về đúng nội dung nhưng là đoạn văn dài, trong khi công ty cần bảng ngắn gọn kèm mốc thời gian. Đối chiếu khung prompt Vai trò – Ngữ cảnh – Nhiệm vụ – Định dạng, lỗi của prompt này nằm ở đâu?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-181",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 6. ỨNG DỤNG TRÍ TUỆ NHÂN TẠO VÀ GIẢI QUYẾT VẤN ĐỀ",
+      "question": "Một sinh viên phản đối yêu cầu viết danh sách \"những việc tôi chủ động không giao cho AI\": \"ai cũng được dùng AI như nhau, vậy tự trói tay mình là bất lợi cạnh tranh\". Phản biện đúng với lập luận này là gì?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-182",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 6. ỨNG DỤNG TRÍ TUỆ NHÂN TẠO VÀ GIẢI QUYẾT VẤN ĐỀ",
+      "question": "Một sinh viên vừa viết xong bản khai báo sử dụng AI cho dự án cuối kỳ và muốn tự đánh giá xem bản khai báo đã đạt chưa. Câu hỏi tự vấn nên đặt ra là gì?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-183",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 6. ỨNG DỤNG TRÍ TUỆ NHÂN TẠO VÀ GIẢI QUYẾT VẤN ĐỀ",
+      "question": "Một trường học đã dùng trọn bộ ứng dụng văn phòng của một nhà cung cấp cho toàn bộ giảng viên, và cần một trợ lý AI hiểu được cả hình ảnh, video trong bài giảng. Căn cứ nào quyết định lựa chọn, và chọn thế nào?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-184",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 6. ỨNG DỤNG TRÍ TUỆ NHÂN TẠO VÀ GIẢI QUYẾT VẤN ĐỀ",
+      "question": "So sánh ba vụ việc thực tế: công cụ tuyển dụng của Amazon ưu tiên hồ sơ nam giới, hệ thống chấm điểm rủi ro tái phạm COMPAS gán điểm rủi ro cao hơn cho bị cáo Trang 52 da đen, và Robert Williams bị bắt oan do nhận diện khuôn mặt kém chính xác với người da màu. Nguyên nhân gốc chung của cả ba vụ là gì?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-185",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 6. ỨNG DỤNG TRÍ TUỆ NHÂN TẠO VÀ GIẢI QUYẾT VẤN ĐỀ",
+      "question": "Năm 2024, một công cụ tạo ảnh AI lớn phải tạm dừng tính năng và xin lỗi vì tạo hình nhân vật lịch sử sai với sử liệu. Nhóm của Hà định dùng ảnh AI minh hoạ các nhân vật trong một sự kiện lịch sử cho poster triển lãm của khoa. Cách làm nào thể hiện đúng tinh thần dùng AI có trách nhiệm?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-186",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 6. ỨNG DỤNG TRÍ TUỆ NHÂN TẠO VÀ GIẢI QUYẾT VẤN ĐỀ",
+      "question": "Sau khi kiểm chứng năm số liệu AI cung cấp, người viết xác minh được ba số, còn hai số không tìm thấy nguồn nào xác nhận. Theo bước cuối của quy trình kiểm chứng đầu ra AI, bản báo cáo nên được xử lý thế nào?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-187",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 6. ỨNG DỤNG TRÍ TUỆ NHÂN TẠO VÀ GIẢI QUYẾT VẤN ĐỀ",
+      "question": "Một nhân viên thiết kế một agent soạn phản hồi báo giá gửi trực tiếp cho khách hàng qua email. Vận dụng nguyên tắc human-in-the-loop với nội dung hướng ra bên ngoài tổ chức, điểm phê duyệt của con người nên được đặt như thế nào?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-188",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 6. ỨNG DỤNG TRÍ TUỆ NHÂN TẠO VÀ GIẢI QUYẾT VẤN ĐỀ",
+      "question": "Một sinh viên đã có bảng tổng hợp kèm trích dẫn do Gemini Notebook tạo và chuẩn bị hoàn thiện báo cáo đồ án. Để bảo đảm liêm chính học thuật, sinh viên nên làm gì với phần mở đầu và kết luận?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-189",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 6. ỨNG DỤNG TRÍ TUỆ NHÂN TẠO VÀ GIẢI QUYẾT VẤN ĐỀ",
+      "question": "Để nhờ AI giải một bài toán thuỷ lực nhiều bước mà vẫn tự dò lại được chỗ sai, một sinh viên gửi kèm hai bài giải mẫu của thầy (chỉ ghi đáp số cuối) rồi yêu cầu \"giải theo phong cách này\"; AI cũng chỉ trả về đáp số cuối. Lỗi chọn kỹ thuật prompt ở đây là gì?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-190",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 6. ỨNG DỤNG TRÍ TUỆ NHÂN TẠO VÀ GIẢI QUYẾT VẤN ĐỀ",
+      "question": "Một sinh viên có hai việc: (1) tổng hợp nội dung từ đúng 12 tệp tài liệu của môn học, cần trích dẫn được về từng tệp; (2) tìm hiểu một chủ đề chưa biết gì để có định Trang 54 hướng ban đầu. Nên dùng công cụ chỉ trả lời dựa trên tài liệu người dùng tải lên hay chatbot thông thường cho từng việc?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-191",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 6. ỨNG DỤNG TRÍ TUỆ NHÂN TẠO VÀ GIẢI QUYẾT VẤN ĐỀ",
+      "question": "Một bản tổng hợp do AI viết gồm bốn thành phần: một con số thống kê, một trích dẫn có tên tác giả, một câu diễn giải khái niệm và một khuyến nghị hành động. Nếu chỉ đủ thời gian kiểm chứng HAI thành phần, nên chọn hai thành phần nào?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-192",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 6. ỨNG DỤNG TRÍ TUỆ NHÂN TẠO VÀ GIẢI QUYẾT VẤN ĐỀ",
+      "question": "Theo so sánh giữa các công cụ tổng hợp tài liệu tại thời điểm 2026, phương án ChatGPT đính kèm file có nhược điểm trích dẫn kém chính xác hơn, chỉ phù hợp cho hỏi đáp nhanh và brainstorm quanh tài liệu. Nhóm đồ án phải nộp bản tổng quan từ 5 tài liệu với yêu cầu mọi luận điểm đều có trích dẫn kiểm chứng được; nhóm trưởng vẫn quyết định dùng ChatGPT kèm tính năng đính kèm file \"vì nó phổ biến nhất, cả nhóm đều quen dùng\". Quyết định này có lỗi gì?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-193",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 6. ỨNG DỤNG TRÍ TUỆ NHÂN TẠO VÀ GIẢI QUYẾT VẤN ĐỀ",
+      "question": "Gemini Notebook trả về bảng tổng hợp với các chip trích dẫn ở từng luận điểm. Trước khi sử dụng, độ tin cậy của bảng nên được xác nhận bằng cách nào?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-194",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 6. ỨNG DỤNG TRÍ TUỆ NHÂN TẠO VÀ GIẢI QUYẾT VẤN ĐỀ",
+      "question": "Ở mức nhập môn, công việc quản trị việc sử dụng AI trong một tổ chức gồm bốn phần. Nhóm bốn phần nào mô tả đúng?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-195",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 6. ỨNG DỤNG TRÍ TUỆ NHÂN TẠO VÀ GIẢI QUYẾT VẤN ĐỀ",
+      "question": "Một agent thu thập giá sản phẩm từ web và ghi vào bảng tính đã chạy thử xong: bảng có đủ 200 dòng, không báo lỗi. Cách kiểm chứng nào đủ để kết luận agent chạy đúng trước khi cho chạy hằng ngày?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-196",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 6. ỨNG DỤNG TRÍ TUỆ NHÂN TẠO VÀ GIẢI QUYẾT VẤN ĐỀ",
+      "question": "AI viết cho sinh viên một đoạn mã dọn dữ liệu, chạy trực tiếp trên tệp gốc và ghi đè kết quả lên chính tệp đó. Mã chạy không báo lỗi nào. Điểm cần xử lý trước khi dùng cho dữ liệu thật là gì?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-197",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 6. ỨNG DỤNG TRÍ TUỆ NHÂN TẠO VÀ GIẢI QUYẾT VẤN ĐỀ",
+      "question": "Giả sử NotebookLM/Gemini Notebook thay đổi mạnh về tính năng và người học phải tìm một công cụ khác cho các bài tổng hợp tài liệu cần trích dẫn kiểm chứng được. Công cụ thay thế nên được ưu tiên theo tiêu chí nào?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-198",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 6. ỨNG DỤNG TRÍ TUỆ NHÂN TẠO VÀ GIẢI QUYẾT VẤN ĐỀ",
+      "question": "Một người học đã ghi lại các prompt hiệu quả trong hai tuần và chọn ra những prompt tốt nhất. Bước tiếp theo để xây thư viện prompt cá nhân là gì?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-199",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 6. ỨNG DỤNG TRÍ TUỆ NHÂN TẠO VÀ GIẢI QUYẾT VẤN ĐỀ",
+      "question": "Tài khoản trường học của một sinh viên bị giới hạn nên không truy cập được công cụ notebook chuyên tổng hợp có trích dẫn mà lớp hướng dẫn, trong khi bài tổng hợp tài liệu có trích dẫn nguồn vẫn phải hoàn thành đúng hạn. Nguyên tắc ứng phó đúng khi chọn phương án dự phòng là gì?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    },
+    {
+      "id": "OnTap_200cau_HK1_26-27_V4.1-200",
+      "subject": "NLS",
+      "chapter": "CHƯƠNG 6. ỨNG DỤNG TRÍ TUỆ NHÂN TẠO VÀ GIẢI QUYẾT VẤN ĐỀ",
+      "question": "AI trình bày lời giải năm bước cho một bài tính, kết quả cuối lệch so với đáp số đúng. Cách dùng lời giải đó để tìm nguyên nhân hiệu quả nhất là gì?",
+      "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
+    }
+  ]
+}
