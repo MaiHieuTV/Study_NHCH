@@ -35,7 +35,7 @@ Hệ thống ôn tập câu hỏi trắc nghiệm đa môn, chạy 100% trên Gi
 
 ## Nhập đáp án thủ công
 
-1. Vào **Quản trị** → đăng nhập `TV` / `VTV`
+1. Vào **Quản trị** → nhập tài khoản, mật khẩu và GitHub Token đã cấu hình cho hệ thống
 2. Tab **Nhập đáp án** → chọn đáp án từng câu
 3. Nút **Xuất manual-answers.json** → thay thế file trong repo → push
 

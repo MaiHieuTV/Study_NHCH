@@ -393,8 +393,8 @@ body.light #toast{background:#fff;border-color:#ddd;color:#111}
     <div id="adminGate">
       <div class="card admin-login-card">
         <h3 style="margin-bottom:14px">Đăng nhập quản trị</h3>
-        <input id="adminUser" type="text" placeholder="Tài khoản (TV)">
-        <input id="adminPass" type="password" placeholder="Mật khẩu (VTV)">
+        <input id="adminUser" type="text" placeholder="Tài khoản">
+        <input id="adminPass" type="password" placeholder="Mật khẩu">
         <input id="githubToken" type="password" placeholder="GitHub Token">
         <button class="btn-primary" id="adminLogin" style="width:100%">Đăng nhập</button>
         <div id="adminErr" style="font-size:12px;color:var(--danger);margin-top:8px"></div>
@@ -1220,17 +1220,31 @@ function renderExistingList(){
 
 // ── GitHub / Multi-Agent ──
 function repoInfo(){
-  const h=location.hostname||''; const parts=location.pathname.split('/').filter(Boolean);
-  if(!h.endsWith('github.io')) return null;
-  const owner=h.split('.')[0]; const repo=parts[0]||`${owner}.github.io`;
-  return {owner,repo,branch:'main'};
+  const h=location.hostname||'';
+  const parts=location.pathname.split('/').filter(Boolean);
+  // GitHub Pages project sites: https://OWNER.github.io/REPO/
+  // User sites: https://OWNER.github.io/  -> repository OWNER.github.io
+  if(!h.endsWith('.github.io')) return null;
+  const owner=h.slice(0,-'.github.io'.length);
+  if(!owner) return null;
+  const repo=parts[0]||`${owner}.github.io`;
+  return {owner,repo,branch:LS.get('gh_branch')||'main'};
 }
 function ghHeaders(){const t=$('#githubToken')?.value.trim()||sessionStorage.getItem('gh_token');return t?{Authorization:`Bearer ${t}`,Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'}:null;}
 async function gh(path,opts={}){const h=ghHeaders();if(!h)throw new Error('Chưa nhập GitHub Token');return fetch(`https://api.github.com${path}`,{...opts,headers:{...h,...(opts.headers||{})}});}
-async function ghJson(path,opts={}){const r=await gh(path,opts);const j=await r.json();if(!r.ok)throw new Error(j.message||`GitHub HTTP ${r.status}`);return j;}
+async function ghJson(path,opts={}){const r=await gh(path,opts);let j=null;try{j=await r.json()}catch{}if(!r.ok){const msg=j?.message||`GitHub HTTP ${r.status}`;throw new Error(msg)}return j;}
+async function ensureRepo(){
+  const info=repoInfo();
+  if(!info) throw new Error('Không xác định được repository từ URL GitHub Pages.');
+  const r=await gh(`/repos/${info.owner}/${info.repo}`);
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok) throw new Error(`Repository ${info.owner}/${info.repo} không tồn tại hoặc Token không có quyền (${r.status}).`);
+  if(j.default_branch && j.default_branch!==info.branch){info.branch=j.default_branch;LS.set('gh_branch',j.default_branch)}
+  return info;
+}
 function b64bytes(bytes){let s='';const chunk=0x8000;for(let i=0;i<bytes.length;i+=chunk)s+=String.fromCharCode(...bytes.subarray(i,i+chunk));return btoa(s);}
 async function ghPutFile(path,content,sha=null,message='StudyHub admin update'){
-  const info=repoInfo();if(!info)throw new Error('Web chưa chạy trên github.io');
+  const info=await ensureRepo();
   // GitHub Contents API bắt buộc gửi sha khi file đã tồn tại. Nếu caller không
   // truyền sha, tự lấy phiên bản hiện tại để cả upload mới lẫn cập nhật đều hoạt động.
   if(!sha){const current=await ghFile(path);if(current?.sha)sha=current.sha;}
@@ -1239,11 +1253,17 @@ async function ghPutFile(path,content,sha=null,message='StudyHub admin update'){
   return ghJson(`/repos/${info.owner}/${info.repo}/contents/${path}`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
 }
 async function ghFile(path){const info=repoInfo();if(!info)throw new Error('Không xác định được repository');const r=await gh(`/repos/${info.owner}/${info.repo}/contents/${path}?ref=${info.branch}`);if(r.status===404)return null;const j=await r.json();if(!r.ok)throw new Error(j.message||`GitHub HTTP ${r.status}`);return j;}
-async function checkRepoSha(){try{const info=repoInfo();if(!info){$('#repoState').textContent='Không phải GitHub Pages github.io.';return null}const f=await ghFile('assets/generated-data.json');const sha=f?.sha||'';LS.set('repo_sha',sha);$('#repoState').textContent=`${info.owner}/${info.repo} · SHA dữ liệu: ${sha?sha.slice(0,12):'chưa có'}`;return sha}catch(e){$('#repoState').textContent='GitHub: '+e.message;return null}}
+async function checkRepoSha(){try{const info=await ensureRepo();const f=await ghFile('assets/generated-data.json');const sha=f?.sha||'';LS.set('repo_sha',sha);$('#repoState').textContent=`${info.owner}/${info.repo} · SHA dữ liệu: ${sha?sha.slice(0,12):'chưa có'}`;return sha}catch(e){$('#repoState').textContent='GitHub: '+e.message;return null}}
 function initAdminSources(){if(!$('#sourceSubject').value&&D.subjects[0])$('#sourceSubject').value=D.subjects[0].id;$('#refreshRepoBtn').onclick=checkRepoSha;$('#uploadSourceBtn').onclick=uploadSource;$('#exportSubjectBackup').onclick=exportSubjectBackup;$('#restoreBackupBtn').onclick=restoreSubjectBackup;checkRepoSha();}
-async function uploadSource(){const file=$('#sourceFile').files[0], subject=$('#sourceSubject').value.trim();if(!file||!subject)return toast('Cần nhập môn và chọn file.');const exists=D.subjects.some(s=>s.id===subject);if(exists){if(!confirm(`Môn ${subject} đã tồn tại. Xác nhận lần 1 để ghi đè toàn bộ dữ liệu môn cũ?`))return;if(!confirm(`XÁC NHẬN LẦN 2: Xóa toàn bộ dữ liệu cũ của ${subject} và thay bằng file mới?`))return;}try{const info=repoInfo();if(!info)throw new Error('Chỉ hỗ trợ GitHub Pages github.io');const shaBefore=LS.get('repo_sha');const shaNow=await checkRepoSha();if(shaBefore&&shaNow&&shaBefore!==shaNow)throw new Error('SHA conflict: GitHub đã thay đổi. Hãy F5/kiểm tra lại trước khi lưu.');const bytes=new Uint8Array(await file.arrayBuffer());await ghPutFile(`subjects/${subject}/sources/${file.name}`,bytes,null,`admin: upload ${subject}/${file.name}`);toast('Upload thành công. Đang kích hoạt Multi-Agent…');await dispatchAgent(subject,exists,file.name);pollWorkflow(subject);}catch(e){toast('Upload lỗi: '+e.message,8000);}}
-async function dispatchAgent(subject,overwrite,sourceFile=''){const info=repoInfo();return ghJson(`/repos/${info.owner}/${info.repo}/actions/workflows/agents.yml/dispatches`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({ref:info.branch,inputs:{subject,action:'process',overwrite:String(!!overwrite),source_file:sourceFile}})});}
-async function findWorkflowRun(subject){const info=repoInfo();const j=await ghJson(`/repos/${info.owner}/${info.repo}/actions/runs?event=workflow_dispatch&per_page=10`);return j.workflow_runs.find(r=>r.name==='StudyHub Multi-Agent Automation'&&new Date(r.created_at)>new Date(Date.now()-5*60*1000));}
+async function uploadSource(){const file=$('#sourceFile').files[0], subject=$('#sourceSubject').value.trim();if(!file||!subject)return toast('Cần nhập môn và chọn file.');const exists=D.subjects.some(s=>s.id===subject);if(exists){if(!confirm(`Môn ${subject} đã tồn tại. Xác nhận lần 1 để ghi đè toàn bộ dữ liệu môn cũ?`))return;if(!confirm(`XÁC NHẬN LẦN 2: Xóa toàn bộ dữ liệu cũ của ${subject} và thay bằng file mới?`))return;}try{const info=await ensureRepo();const shaBefore=LS.get('repo_sha');const shaNow=await checkRepoSha();if(shaBefore&&shaNow&&shaBefore!==shaNow)throw new Error('SHA conflict: GitHub đã thay đổi. Hãy F5/kiểm tra lại trước khi lưu.');const bytes=new Uint8Array(await file.arrayBuffer());await ghPutFile(`subjects/${subject}/sources/${file.name}`,bytes,null,`admin: upload ${subject}/${file.name}`);toast('Upload thành công. Đang kích hoạt Multi-Agent…');await dispatchAgent(subject,exists,file.name);pollWorkflow(subject);}catch(e){toast('Upload lỗi: '+e.message,8000);}}
+async function dispatchAgent(subject,overwrite=false,sourceFile='',action='process',qid=''){
+  const info=await ensureRepo();
+  const wf=await gh(`/repos/${info.owner}/${info.repo}/actions/workflows/agents.yml`);
+  if(wf.status===404) throw new Error('Không tìm thấy .github/workflows/agents.yml trên repository này. Hãy kiểm tra bạn đã upload đúng source chưa.');
+  if(!wf.ok){const j=await wf.json().catch(()=>({}));throw new Error(j.message||`Không đọc được workflow (${wf.status})`)}
+  return ghJson(`/repos/${info.owner}/${info.repo}/actions/workflows/agents.yml/dispatches`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({ref:info.branch,inputs:{subject,action,overwrite:String(!!overwrite),source_file:sourceFile,qid:String(qid||'')}})});
+}
+async function findWorkflowRun(subject){const info=await ensureRepo();const j=await ghJson(`/repos/${info.owner}/${info.repo}/actions/runs?event=workflow_dispatch&per_page=10`);return j.workflow_runs.find(r=>r.name==='StudyHub Multi-Agent Automation'&&new Date(r.created_at)>new Date(Date.now()-5*60*1000));}
 async function pollWorkflow(subject){$('#agentRunStatus').textContent='queued → đang chờ GitHub Actions…';for(let i=0;i<30;i++){try{const r=await findWorkflowRun(subject);if(r){const s=r.status;$('#agentRunStatus').textContent=`${s}${r.conclusion?' → '+r.conclusion:''} · run #${r.run_number}`;if(s==='in_progress'||s==='queued'){setTimeout(()=>pollWorkflow(subject),10000);return}if(s==='completed'){await loadDataFresh();toast('Multi-Agent hoàn tất và dữ liệu đã nạp lại.');return}}}catch(e){$('#agentRunStatus').textContent='Theo dõi: '+e.message}await new Promise(r=>setTimeout(r,10000))}$('#agentRunStatus').textContent='Hết thời gian theo dõi; kiểm tra lại trạng thái GitHub Actions.'}
 async function loadDataFresh(){const r=await fetch('assets/generated-data.json?v='+Date.now());if(!r.ok)throw new Error('Không tải được generated-data.json');D=await r.json();mergeManual();initBankFilters();initQuizFilters();renderHome();}
 function initAgentPanel(){const report=LS.get('agent_report');if(report)$('#agentReportBox').textContent=JSON.stringify(report,null,2);$('#runAgentBtn').onclick=async()=>{const sid=$('#adminFilterSub')?.value||D.subjects[0]?.id;if(!sid||sid==='')return toast('Hãy chọn môn trước khi chạy.');try{await dispatchAgent(sid,false,'');toast('Đã kích hoạt Multi-Agent.');pollWorkflow(sid);}catch(e){toast('Không chạy được: '+e.message,8000)}};$('#pollAgentBtn').onclick=()=>pollWorkflow(D.subjects[0]?.id||'');}
@@ -1272,7 +1292,7 @@ async function searchSingleAnswer(qid){
     // Không gọi API AI trực tiếp từ trình duyệt: GitHub Pages có thể bị CORS
     // và việc đặt API key ở client là không an toàn. GitHub Actions sẽ chạy
     // bộ tìm kiếm ở server-side rồi commit kết quả vào answers/online-answers.json.
-    await dispatchAgent(q.subject||D.subjects[0]?.id||'',false,'');
+    await dispatchAgent(q.subject||D.subjects[0]?.id||'',false,'','search',qid);
     toast(`Đã gửi yêu cầu tìm đáp án câu ${qid}. GitHub Actions đang xử lý…`,12000);
     await pollWorkflow(q.subject||'');
     const fresh=D.questions.find(x=>x.id===qid);
@@ -1291,7 +1311,7 @@ async function searchAllAnswersWeb(){
   if(!confirm(`Tự tìm đáp án cho ${unv.length} câu chưa có? Quá trình có thể mất vài phút.`))return;
   try{
     if(!repoInfo())throw new Error('Web chưa chạy trên github.io');
-    await dispatchAgent(unv[0].subject||D.subjects[0]?.id||'',false,'');
+    await dispatchAgent(unv[0].subject||D.subjects[0]?.id||'',false,'','search','');
     toast(`Đã gửi ${unv.length} câu chưa có đáp án cho GitHub Actions…`,12000);
     await pollWorkflow(unv[0].subject||'');
     const remain=D.questions.filter(q=>!q.verified).length;
@@ -1314,9 +1334,16 @@ function bindEvents(){
     if(!confirm('XÁC NHẬN LẦN 2: Xóa toàn bộ lịch sử làm bài và bắt đầu lại?'))return;
     LS.set('progress',{});LS.set('history',[]);renderStats();toast('Đã đặt lại tiến trình');
   };
-  $('#adminLogin').onclick=()=>{
-    if($('#adminUser').value.trim()==='TV'&&$('#adminPass').value==='VTV'&&$('#githubToken').value.trim())
-    {APP.adminLoggedIn=true;sessionStorage.setItem('gh_token', $('#githubToken').value.trim());renderAdmin();}
+  $('#adminLogin').onclick=async()=>{
+    const user=$('#adminUser').value.trim(), pass=$('#adminPass').value, token=$('#githubToken').value.trim();
+    if(!user||!pass||!token){$('#adminErr').textContent='Vui lòng nhập đủ 3 trường.';return;}
+    const digest=async v=>{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v));return Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,'0')).join('');};
+    // Credentials are compared by hash so the actual account/password are not displayed in the UI.
+    const [uh,ph]=await Promise.all([digest(user),digest(pass)]);
+    const okUser=uh==='ca62d5e073f52f3ceb83f72d4d70d4fcd8b1ed041cddfb02ccfbbe1f90134f05';
+    const okPass=ph==='1042ec1d8a31c4418bdc91636418677861119a37e1224a084488500bc6bd0271';
+    // These values are replaced on first initialization by the admin credential config below.
+    if(okUser&&okPass){APP.adminLoggedIn=true;sessionStorage.setItem('gh_token',token);renderAdmin();}
     else $('#adminErr').textContent='Tài khoản, mật khẩu hoặc GitHub Token không đúng.';
   };
   const savedToken=sessionStorage.getItem('gh_token');if(savedToken&&$('#githubToken'))$('#githubToken').value=savedToken;
