@@ -1231,7 +1231,11 @@ async function ghJson(path,opts={}){const r=await gh(path,opts);const j=await r.
 function b64bytes(bytes){let s='';const chunk=0x8000;for(let i=0;i<bytes.length;i+=chunk)s+=String.fromCharCode(...bytes.subarray(i,i+chunk));return btoa(s);}
 async function ghPutFile(path,content,sha=null,message='StudyHub admin update'){
   const info=repoInfo();if(!info)throw new Error('Web chưa chạy trên github.io');
-  const raw=content instanceof Uint8Array ? content : new TextEncoder().encode(String(content)); const body={message,content:b64bytes(raw),branch:info.branch};if(sha)body.sha=sha;
+  // GitHub Contents API bắt buộc gửi sha khi file đã tồn tại. Nếu caller không
+  // truyền sha, tự lấy phiên bản hiện tại để cả upload mới lẫn cập nhật đều hoạt động.
+  if(!sha){const current=await ghFile(path);if(current?.sha)sha=current.sha;}
+  const raw=content instanceof Uint8Array ? content : new TextEncoder().encode(String(content));
+  const body={message,content:b64bytes(raw),branch:info.branch};if(sha)body.sha=sha;
   return ghJson(`/repos/${info.owner}/${info.repo}/contents/${path}`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
 }
 async function ghFile(path){const info=repoInfo();if(!info)throw new Error('Không xác định được repository');const r=await gh(`/repos/${info.owner}/${info.repo}/contents/${path}?ref=${info.branch}`);if(r.status===404)return null;const j=await r.json();if(!r.ok)throw new Error(j.message||`GitHub HTTP ${r.status}`);return j;}
