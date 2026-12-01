@@ -1,10 +1,18 @@
-# StudyHub v3 — implementation notes
+# StudyHub Multi-Agent v6
 
-- Source files belong in `subjects/<slug>/sources/`.
-- Supported question sources: PDF, DOCX, TXT, MD, JSON, CSV, XLSX.
-- GitHub Actions runs parsing, answer lookup, and rebuild.
-- Each subject gets `missing-answers.json` containing only unanswered questions.
-- `assets/parse-errors.json` records parser errors and duplicate question detection.
-- Manual answers are stored in `answers/manual-answers.json`.
-- Optional answer sounds: `assets/audio/correct.mp3` and `assets/audio/wrong.mp3`.
-- The Admin page can upload source files and push manual answers through the GitHub Contents API.
+## Luồng
+Web Admin -> GitHub Contents API -> `workflow_dispatch` -> Worker -> Manager -> Supervisor -> Reporter -> rebuild -> commit -> Web polling -> reload.
+
+## 4 Agent
+- Worker: parse XLSX/XLS/CSV/DOCX/PDF/TXT/MD/JSON, classify level/type, extract DOCX/PDF images.
+- Manager: subject merge/overwrite, missing-answers, questions data.
+- Supervisor: syntax/options/duplicates/confidence and UNSURE.
+- Reporter: UTC+7 report and max 10 JSON logs.
+
+## Security
+- GitHub token chỉ nằm trong session của trình duyệt.
+- API/LLM secrets không đặt trong client; dùng GitHub Secrets trong workflow/worker.
+- SHA của `assets/generated-data.json` được kiểm tra trước thao tác upload.
+
+## Overwrite
+Khi trùng môn, Web yêu cầu 2 lần xác nhận. Workflow nhận `source_file`, sao lưu đúng file upload mới, xóa thư mục môn cũ rồi phục hồi file mới trước khi chạy Agent.

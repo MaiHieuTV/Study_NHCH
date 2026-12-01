@@ -1,17 +1,17 @@
 {
-  "version": 1,
-  "agent": "reporter",
-  "timestamp": "2026-12-01 20:45:03 PM (UTC+7)",
-  "counts": {
-    "total": 200,
-    "verified": 0,
-    "manual": 0,
-    "unsure": 0,
-    "missing": 200
-  },
+  "timestamp": "2026-12-01 09:07:39 PM (UTC+7)",
+  "subject": "NLS",
+  "status": "completed",
+  "total": 200,
+  "valid": 200,
+  "missing_answers": 200,
+  "yellow": 0,
+  "errors": 0,
   "sources": {
-    "missing": 200
+    "File gốc": 0,
+    "Nhập thủ công": 0,
+    "Tự tìm kiếm": 0,
+    "Nguồn mạng": 0
   },
-  "issues": 0,
-  "status": "OK"
+  "log": "2026-12-01 09:07:39 PM (UTC+7) - [Agent run NLS: 200 câu, 200 thiếu đáp án, 0 chưa chắc, 0 lỗi]"
 }

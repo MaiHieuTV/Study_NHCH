@@ -1,0 +1,17 @@
+{
+  "timestamp": "2026-12-01 09:07:39 PM (UTC+7)",
+  "subject": "NLS",
+  "status": "completed",
+  "total": 200,
+  "valid": 200,
+  "missing_answers": 200,
+  "yellow": 0,
+  "errors": 0,
+  "sources": {
+    "File gốc": 0,
+    "Nhập thủ công": 0,
+    "Tự tìm kiếm": 0,
+    "Nguồn mạng": 0
+  },
+  "log": "2026-12-01 09:07:39 PM (UTC+7) - [Agent run NLS: 200 câu, 200 thiếu đáp án, 0 chưa chắc, 0 lỗi]"
+}

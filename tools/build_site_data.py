@@ -8,7 +8,7 @@ from pathlib import Path
 ROOT = Path(sys.argv[1]) if len(sys.argv) > 1 else Path('.')
 OUT  = ROOT / 'assets' / 'generated-data.json'
 REPORT = ROOT / 'assets' / 'unverified-report.json'
-SUPPORTED = {'.pdf', '.docx', '.txt', '.md', '.json', '.csv', '.xlsx'}
+SUPPORTED = {'.pdf', '.docx', '.xlsx', '.xls', '.txt', '.md', '.json', '.csv'}
 
 NAME_MAP = {
     'triet':'Triết học Mác-Lênin','triet-hoc':'Triết học Mác-Lênin',
@@ -122,6 +122,46 @@ def apply_manual(questions, manual):
         }
 
 
+def parse_xlsx(path):
+    from openpyxl import load_workbook
+    wb=load_workbook(path,data_only=True); out=[]
+    for ws in wb.worksheets:
+        rows=list(ws.iter_rows(values_only=True))
+        if not rows: continue
+        h=[str(x or '').strip().lower() for x in rows[0]]; idx={name:i for i,name in enumerate(h)}
+        qidx=next((idx[k] for k in ('question','câu hỏi','q') if k in idx),None)
+        if qidx is None: continue
+        for n,row in enumerate(rows[1:],2):
+            q=str(row[qidx] or '').strip()
+            if not q: continue
+            opts=[str(row[idx[k]] or '').strip() for k in ('a','b','c','d') if k in idx and str(row[idx[k]] or '').strip()]
+            item={'id':f'{path.stem}-{n}','q':q,'opts':opts,'chapter':str(row[idx.get('chapter',-1)] or 'Chưa xác định').strip() if idx.get('chapter',-1)>=0 else 'Chưa xác định','source':str(path),'line':n}
+            if 'answer' in idx and str(row[idx['answer']] or '').strip(): item['answer']=str(row[idx['answer']]).strip().lower()[:1]
+            if 'type' in idx:item['type']=str(row[idx['type']] or '').strip()
+            if 'level' in idx:
+                try:item['level']=int(row[idx['level']])
+                except:pass
+            out.append(item)
+    return out
+
+def parse_csv(path):
+    import csv
+    with path.open('r',encoding='utf-8-sig',errors='ignore',newline='') as f: rows=list(csv.DictReader(f))
+    out=[]
+    for n,r in enumerate(rows,2):
+        low={str(k).strip().lower():v for k,v in r.items()}; q=str(low.get('question') or low.get('câu hỏi') or low.get('q') or '').strip()
+        if not q: continue
+        opts=[str(low.get(k) or '').strip() for k in ('a','b','c','d') if str(low.get(k) or '').strip()]
+        item={'id':f'{path.stem}-{n}','q':q,'opts':opts,'chapter':str(low.get('chapter') or low.get('chương') or 'Chưa xác định').strip(),'source':str(path),'line':n}
+        a=str(low.get('answer') or low.get('đáp án') or '').strip().lower()
+        if a:item['answer']=a[:1]
+        if low.get('type'):item['type']=str(low['type']).strip()
+        if low.get('level'):
+            try:item['level']=int(low['level'])
+            except:pass
+        out.append(item)
+    return out
+
 def main():
     # Import parser after setting up path
     sys.path.insert(0, str(ROOT / 'tools'))
@@ -133,7 +173,6 @@ def main():
         use_rich_parser = False
 
     subjects, questions = [], []
-    parse_errors = []
     manual  = load_manual_answers()
     online  = load_online_answers()
 
@@ -160,7 +199,7 @@ def main():
             print(f'  Parsing {f.relative_to(ROOT)}…', file=sys.stderr)
             try:
                 if use_rich_parser:
-                    parsed = parse_file(f)
+                    parsed = parse_file(f) if f.suffix.lower() not in {'.xlsx','.xls','.csv'} else (parse_xlsx(f) if f.suffix.lower() in {'.xlsx','.xls'} else parse_csv(f))
                 else:
                     parsed = fallback_parse(f)
 
@@ -170,9 +209,7 @@ def main():
                     q.setdefault('source', str(f.relative_to(ROOT).as_posix()))
                 subq.extend(parsed)
             except Exception as e:
-                msg = str(e)
-                parse_errors.append({'subject': d.name, 'source': str(f.relative_to(ROOT).as_posix()), 'error': msg})
-                print(f'  ERROR {f}: {msg}', file=sys.stderr)
+                print(f'  ERROR {f}: {e}', file=sys.stderr)
 
         # Apply answers: order = online → manual (manual wins)
         apply_online(subq, online)
@@ -203,47 +240,10 @@ def main():
         if q.get('verification', {}).get('status') == 'UNVERIFIED'
     ]
 
-    # Create a subject-local queue containing ONLY questions that still need an answer.
-    for d in dirs:
-        sid = d.name
-        missing = [x for x in report if x['subject'] == sid]
-        (d / 'missing-answers.json').write_text(
-            json.dumps({
-                'subject': sid,
-                'count': len(missing),
-                'status': 'NEEDS_MANUAL_INPUT' if missing else 'COMPLETE',
-                'questions': missing
-            }, ensure_ascii=False, indent=2),
-            encoding='utf-8'
-        )
-
-    # Duplicate detection: same normalized question text inside the same subject.
-    seen = {}
-    duplicates = []
-    for q in questions:
-        key = re.sub(r'\\s+', ' ', q.get('q','')).strip().casefold()
-        if not key:
-            continue
-        prev = seen.get(q['subject']+'|'+key)
-        if prev:
-            duplicates.append({'subject':q['subject'],'question':q['q'],'ids':[prev,q['id']]})
-        else:
-            seen[q['subject']+'|'+key]=q['id']
-
-    (ROOT / 'assets' / 'parse-errors.json').write_text(
-        json.dumps({'count':len(parse_errors),'errors':parse_errors,
-                    'duplicates':duplicates,'duplicate_count':len(duplicates)},
-                   ensure_ascii=False, indent=2), encoding='utf-8')
-
     data = {
         'version': 4,
         'subjects': subjects,
         'questions': questions,
-        'validation': {
-            'parse_errors': len(parse_errors),
-            'duplicates': len(duplicates),
-            'missing_answer_files': [str((d / 'missing-answers.json').relative_to(ROOT).as_posix()) for d in dirs],
-        },
         'verification': {
             'total':      len(questions),
             'verified':   sum(q.get('verified', False) for q in questions),

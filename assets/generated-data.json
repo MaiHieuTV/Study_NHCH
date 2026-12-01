@@ -4822,13 +4822,6 @@
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf"
     }
   ],
-  "validation": {
-    "parse_errors": 0,
-    "duplicates": 0,
-    "missing_answer_files": [
-      "subjects/NLS/missing-answers.json"
-    ]
-  },
   "verification": {
     "total": 200,
     "verified": 0,
