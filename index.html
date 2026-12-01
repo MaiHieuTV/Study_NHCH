@@ -83,7 +83,12 @@
         ├── de-on-tap.pdf
         └── giao-trinh.pdf     # tùy chọn</pre>
         <p>Commit/push → GitHub Actions xử lý → cập nhật <code>assets/generated-data.json</code> → website tự nhận môn.</p><p><b>Đáp án:</b> câu đỏ <code>UNVERIFIED</code> cần nhập vào <code>answers/manual-answers.json</code>; danh sách câu đỏ được build tại <code>assets/unverified-report.json</code>.</p>
-        <div class="notice">⚠ Đáp án chỉ được đánh dấu VERIFIED khi có bằng chứng đủ mạnh. Không coi kết quả Google đầu tiên là đáp án chuẩn.</div>
+        <div class="notice">⚠ Tự tìm đáp án trên web chỉ chấp nhận trang có nội dung câu hỏi khớp và ghi đáp án rõ ràng. Không tìm thấy hoặc bằng chứng mơ hồ thì giữ UNVERIFIED.</div>
+        <div class="manual-editor">
+          <div class="section-head"><div><div class="eyebrow">MANUAL ANSWER REVIEW</div><h3>Đáp án cần bổ sung thủ công</h3></div><button class="primary" id="exportManual">Xuất manual-answers.json</button></div>
+          <p id="manualSummary" class="muted">Chọn đáp án đúng cho câu chưa tìm được trên mạng. Sau đó xuất JSON và đưa vào <code>answers/manual-answers.json</code> trong GitHub.</p>
+          <div id="manualList" class="question-list"></div>
+        </div>
       </div>
       <div class="card">
         <div class="eyebrow">PIPELINE</div><h3>6 bước</h3>

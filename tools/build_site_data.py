@@ -81,6 +81,23 @@ def load_manual_answers():
         return {}
 
 
+def load_online_answers():
+    path = ROOT / 'answers' / 'online-answers.json'
+    if not path.exists(): return {}
+    try: return json.loads(path.read_text(encoding='utf-8')).get('answers', {})
+    except Exception as e:
+        print(f'WARN {path}: {e}', file=sys.stderr); return {}
+
+def apply_online_answers(questions, online):
+    for q in questions:
+        item = online.get(q['id'])
+        if not item: continue
+        if item.get('question') and re.sub(r'\s+', ' ', item['question']).strip().casefold() != re.sub(r'\s+', ' ', q.get('q','')).strip().casefold(): continue
+        a = str(item.get('answer', '')).lower()
+        if a in [chr(97+i) for i in range(len(q['opts']))]:
+            q['answer'] = a; q['verified'] = True; q['confidence'] = float(item.get('confidence', 0.85))
+            q['verification'] = {'status':'VERIFIED', 'confidence':q['confidence'], 'sources':item.get('sources', []), 'method':item.get('method', 'web_explicit_key')}
+
 def apply_manual_answers(questions, manual):
     for q in questions:
         a = manual.get(q['id'])
@@ -99,6 +116,7 @@ def apply_manual_answers(questions, manual):
 def main():
     subjects, questions = [], []
     manual = load_manual_answers()
+    online = load_online_answers()
     sroot = ROOT / 'subjects'
     dirs = sorted([p for p in sroot.iterdir() if p.is_dir()] if sroot.exists() else [])
     for d in dirs:
@@ -114,6 +132,7 @@ def main():
         for f in files:
             try: subq.extend(parse_questions(read_text(f), f.relative_to(ROOT)))
             except Exception as e: print(f'WARN {f}: {e}', file=sys.stderr)
+        apply_online_answers(subq, online)
         apply_manual_answers(subq, manual)
         for q in subq: q['subject'] = d.name; questions.append(q)
         chapters = []
