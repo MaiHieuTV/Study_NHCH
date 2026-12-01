@@ -3,7 +3,8 @@ from pathlib import Path
 
 ROOT = Path(sys.argv[1]) if len(sys.argv) > 1 else Path('.')
 OUT = ROOT / 'assets' / 'generated-data.json'
-SUPPORTED = {'.pdf','.docx','.txt','.md','.json','.csv'}
+REPORT = ROOT / 'assets' / 'unverified-report.json'
+SUPPORTED = {'.pdf', '.docx', '.txt', '.md', '.json', '.csv'}
 NAME_MAP = {
     'triet':'Triết học Mác-Lênin', 'triet-hoc':'Triết học Mác-Lênin', 'triet-hoc-mac-lenin':'Triết học Mác-Lênin',
     'vat-ly':'Vật lý', 'ly':'Vật lý', 'physics':'Vật lý',
@@ -27,7 +28,6 @@ def read_text(path):
 
 
 def parse_questions(text, source):
-    # The supplied PDF uses lowercase a/b/c/d and "Câu 1:"; be case-insensitive.
     qpat = re.compile(r'(?ims)^\s*Câu\s*(\d+)\s*[:\.]?\s*(.*?)(?=^\s*Câu\s*\d+\s*[:\.]?|\Z)')
     opat = re.compile(r'(?ims)^\s*([A-H])\s*[\.\):]\s*(.+?)(?=^\s*[A-H]\s*[\.\):]\s*|\Z)')
     chapter_re = re.compile(r'(?im)^\s*(CHƯƠNG\s+\d+\s*\.\s*.+?)\s*$')
@@ -42,21 +42,14 @@ def parse_questions(text, source):
         q = re.sub(r'\s+', ' ', m.group(2)[:first.start()] if first else m.group(2)).strip()
         chap = 'Chưa xác định'
         for pos, title in chapters:
-            if pos < m.start():
-                chap = title
-            else:
-                break
+            if pos < m.start(): chap = title
+            else: break
         out.append({
-            'id': f'{source.stem}-{m.group(1)}',
-            'q': q,
-            'opts': [v for _, v in opts],
-            'answer': None,
-            'chapter': chap,
-            'type': 'Trắc nghiệm',
-            'level': None,
-            'verified': False,
-            'confidence': 0,
-            'source': str(source.as_posix())
+            'id': f'{source.stem}-{m.group(1)}', 'q': q, 'opts': [v for _, v in opts],
+            'answer': None, 'chapter': chap, 'type': 'Trắc nghiệm', 'level': None,
+            'verified': False, 'confidence': 0, 'verification': {
+                'status': 'UNVERIFIED', 'confidence': 0, 'sources': [], 'method': None
+            }, 'source': str(source.as_posix())
         })
     return out
 
@@ -76,38 +69,69 @@ def load_meta(d, slug):
     return subject_name(slug), CODE_MAP.get(slug.lower(), slug.upper()), ICON_MAP.get(slug.lower(), 'S')
 
 
+def load_manual_answers():
+    path = ROOT / 'answers' / 'manual-answers.json'
+    if not path.exists(): return {}
+    try:
+        data = json.loads(path.read_text(encoding='utf-8'))
+        if isinstance(data, dict) and 'answers' in data: data = data['answers']
+        return {str(k): str(v).strip().lower() for k, v in data.items() if str(v).strip().lower() in 'abcdefgh'}
+    except Exception as e:
+        print(f'WARN {path}: {e}', file=sys.stderr)
+        return {}
+
+
+def apply_manual_answers(questions, manual):
+    for q in questions:
+        a = manual.get(q['id'])
+        if a:
+            idx = ord(a) - ord('a')
+            if idx < len(q['opts']):
+                q['answer'] = a
+                q['verified'] = False
+                q['confidence'] = 0
+                q['verification'] = {
+                    'status': 'MANUAL', 'confidence': 0, 'sources': ['answers/manual-answers.json'],
+                    'method': 'manual'
+                }
+
+
 def main():
     subjects, questions = [], []
+    manual = load_manual_answers()
     sroot = ROOT / 'subjects'
     dirs = sorted([p for p in sroot.iterdir() if p.is_dir()] if sroot.exists() else [])
     for d in dirs:
+        # Support both compact layout (subjects/<subject>/*.pdf) and legacy layout
+        # (subjects/<subject>/sources/*.pdf). Either way, only actual source files count.
+        roots = [d]
         src = d / 'sources'
-        # Only real supported source files count. Placeholder files such as "temp" do not.
-        files = sorted([p for p in src.rglob('*') if p.is_file() and p.suffix.lower() in SUPPORTED and not p.name.startswith('.')]) if src.exists() else []
-        if not files:
-            continue
+        if src.exists(): roots = [src]
+        files = sorted({p for root in roots for p in root.rglob('*') if p.is_file() and p.suffix.lower() in SUPPORTED and not p.name.startswith('.')})
+        if not files: continue
         name, code, icon = load_meta(d, d.name)
         subq = []
         for f in files:
-            try:
-                subq.extend(parse_questions(read_text(f), f.relative_to(ROOT)))
-            except Exception as e:
-                print(f'WARN {f}: {e}', file=sys.stderr)
-        for q in subq:
-            q['subject'] = d.name
-            questions.append(q)
+            try: subq.extend(parse_questions(read_text(f), f.relative_to(ROOT)))
+            except Exception as e: print(f'WARN {f}: {e}', file=sys.stderr)
+        apply_manual_answers(subq, manual)
+        for q in subq: q['subject'] = d.name; questions.append(q)
         chapters = []
         for q in subq:
-            if q['chapter'] != 'Chưa xác định' and q['chapter'] not in chapters:
-                chapters.append(q['chapter'])
-        subjects.append({
-            'id': d.name, 'name': name, 'code': code, 'icon': icon,
-            'chapters': chapters, 'count': len(subq),
-            'sources': [str(f.relative_to(ROOT).as_posix()) for f in files]
-        })
+            if q['chapter'] != 'Chưa xác định' and q['chapter'] not in chapters: chapters.append(q['chapter'])
+        subjects.append({'id': d.name, 'name': name, 'code': code, 'icon': icon, 'chapters': chapters,
+                         'count': len(subq), 'sources': [str(f.relative_to(ROOT).as_posix()) for f in files]})
+    report = []
+    for q in questions:
+        if q.get('verification', {}).get('status') == 'UNVERIFIED':
+            report.append({'id': q['id'], 'subject': q['subject'], 'chapter': q['chapter'], 'question': q['q'], 'source': q['source']})
+    data = {'version': 3, 'subjects': subjects, 'questions': questions,
+            'verification': {'total': len(questions), 'verified': sum(q.get('verified', False) for q in questions),
+                             'manual': sum(q.get('verification', {}).get('status') == 'MANUAL' for q in questions),
+                             'unverified': len(report)}}
     OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text(json.dumps({'version': 2, 'subjects': subjects, 'questions': questions}, ensure_ascii=False, indent=2), encoding='utf-8')
-    print(f'Built {len(subjects)} subjects / {len(questions)} questions -> {OUT}')
+    OUT.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding='utf-8')
+    REPORT.write_text(json.dumps({'count': len(report), 'questions': report}, ensure_ascii=False, indent=2), encoding='utf-8')
+    print(f'Built {len(subjects)} subjects / {len(questions)} questions / {len(report)} unverified -> {OUT}')
 
-if __name__ == '__main__':
-    main()
+if __name__ == '__main__': main()

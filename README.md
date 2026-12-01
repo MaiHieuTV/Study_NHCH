@@ -1,38 +1,33 @@
-# StudyHub — AMOLED Edition
+# Study NHCH
 
-## Cách thêm môn
+## Tự động thêm môn từ file nguồn
 
-Tạo:
+Đặt file nguồn trực tiếp trong `subjects/<slug-môn>/` hoặc trong `subjects/<slug-môn>/sources/`.
+
+Ví dụ:
 
 ```text
 subjects/
-└── vat-ly/
-    └── sources/
-        ├── NHCH.docx
-        └── giao-trinh.pdf
+├── nls/
+│   └── OnTap.pdf
+└── ly/
+    └── NHCH.pdf
 ```
 
-- NHCH = ngân hàng câu hỏi, PDF/DOCX/TXT/MD.
-- Giáo trình là **tùy chọn**; có thể dùng làm nguồn tham chiếu.
-- Không cần sửa `index.html`.
-- Push lên GitHub. Workflow sẽ parse và tạo `subjects/vat-ly/generated/questions.json`.
+Mỗi folder môn chỉ xuất hiện trên website khi có ít nhất một file nguồn hỗ trợ (`pdf`, `docx`, `txt`, `md`, `json`, `csv`).
 
-## Phân loại
+## Đáp án chưa xác minh
 
-Schema hỗ trợ:
-- môn
-- chương/bài
-- loại câu: lý thuyết, tính toán, từ vựng...
-- mức 1/2/3/4
-- answer
-- verification.status
-- confidence
-- sources
+Nếu nguồn không chứa đáp án, câu được đánh dấu đỏ `UNVERIFIED` trên website. Sau mỗi lần build, danh sách chi tiết nằm ở:
 
-## Đáp án
+```text
+assets/unverified-report.json
+```
 
-Không coi Google hay kết quả tìm kiếm đầu tiên là đáp án chuẩn. Parser không tự bịa đáp án. Để tự động xác minh Internet cần tích hợp một search provider/API và quy tắc evidence; giáo trình/đáp án chính thức được ưu tiên.
+Để nhập đáp án thủ công, sửa:
 
-## GitHub Pages
+```text
+answers/manual-answers.json
+```
 
-Bật Pages bằng GitHub Actions. `index.html` là frontend tĩnh, không cần server để chạy giao diện.
+Sau khi commit/push, GitHub Actions tự build lại. Đáp án thủ công được ghi `MANUAL`, không được coi là `VERIFIED`.

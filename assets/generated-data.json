@@ -1,5 +1,5 @@
 {
-  "version": 2,
+  "version": 3,
   "subjects": [
     {
       "id": "NLS",
@@ -36,6 +36,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -54,6 +60,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -72,6 +84,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -90,6 +108,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -108,6 +132,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -126,6 +156,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -144,6 +180,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -162,6 +204,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -180,6 +228,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -198,6 +252,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -216,6 +276,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -234,6 +300,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -252,6 +324,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -270,6 +348,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -288,6 +372,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -306,6 +396,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -324,6 +420,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -342,6 +444,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -360,6 +468,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -378,6 +492,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -396,6 +516,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -414,6 +540,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -432,6 +564,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -450,6 +588,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -468,6 +612,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -486,6 +636,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -504,6 +660,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -522,6 +684,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -540,6 +708,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -558,6 +732,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -576,6 +756,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -594,6 +780,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -612,6 +804,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -630,6 +828,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -648,6 +852,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -666,6 +876,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -684,6 +900,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -702,6 +924,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -720,6 +948,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -738,6 +972,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -756,6 +996,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -774,6 +1020,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -792,6 +1044,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -810,6 +1068,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -828,6 +1092,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -846,6 +1116,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -864,6 +1140,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -882,6 +1164,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -900,6 +1188,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -918,6 +1212,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -936,6 +1236,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -954,6 +1260,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -972,6 +1284,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -990,6 +1308,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -1008,6 +1332,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -1026,6 +1356,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -1044,6 +1380,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -1062,6 +1404,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -1080,6 +1428,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -1098,6 +1452,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -1116,6 +1476,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -1134,6 +1500,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -1152,6 +1524,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -1170,6 +1548,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -1188,6 +1572,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -1206,6 +1596,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -1224,6 +1620,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -1242,6 +1644,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -1260,6 +1668,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -1278,6 +1692,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -1296,6 +1716,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -1314,6 +1740,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -1332,6 +1764,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -1350,6 +1788,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -1368,6 +1812,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -1386,6 +1836,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -1404,6 +1860,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -1422,6 +1884,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -1440,6 +1908,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -1458,6 +1932,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -1476,6 +1956,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -1494,6 +1980,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -1512,6 +2004,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -1530,6 +2028,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -1548,6 +2052,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -1566,6 +2076,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -1584,6 +2100,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -1602,6 +2124,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -1620,6 +2148,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -1638,6 +2172,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -1656,6 +2196,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -1674,6 +2220,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -1692,6 +2244,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -1710,6 +2268,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -1728,6 +2292,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -1746,6 +2316,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -1764,6 +2340,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -1782,6 +2364,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -1800,6 +2388,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -1818,6 +2412,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -1836,6 +2436,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -1854,6 +2460,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -1872,6 +2484,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -1890,6 +2508,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -1908,6 +2532,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -1926,6 +2556,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -1944,6 +2580,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -1962,6 +2604,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -1980,6 +2628,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -1998,6 +2652,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -2016,6 +2676,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -2034,6 +2700,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -2052,6 +2724,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -2070,6 +2748,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -2088,6 +2772,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -2106,6 +2796,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -2124,6 +2820,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -2142,6 +2844,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -2160,6 +2868,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -2178,6 +2892,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -2196,6 +2916,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -2214,6 +2940,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -2232,6 +2964,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -2250,6 +2988,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -2268,6 +3012,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -2286,6 +3036,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -2304,6 +3060,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -2322,6 +3084,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -2340,6 +3108,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -2358,6 +3132,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -2376,6 +3156,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -2394,6 +3180,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -2412,6 +3204,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -2430,6 +3228,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -2448,6 +3252,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -2466,6 +3276,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -2484,6 +3300,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -2502,6 +3324,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -2520,6 +3348,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -2538,6 +3372,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -2556,6 +3396,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -2574,6 +3420,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -2592,6 +3444,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -2610,6 +3468,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -2628,6 +3492,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -2646,6 +3516,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -2664,6 +3540,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -2682,6 +3564,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -2700,6 +3588,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -2718,6 +3612,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -2736,6 +3636,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -2754,6 +3660,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -2772,6 +3684,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -2790,6 +3708,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -2808,6 +3732,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -2826,6 +3756,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -2844,6 +3780,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -2862,6 +3804,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -2880,6 +3828,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -2898,6 +3852,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -2916,6 +3876,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -2934,6 +3900,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -2952,6 +3924,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -2970,6 +3948,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -2988,6 +3972,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -3006,6 +3996,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -3024,6 +4020,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -3042,6 +4044,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -3060,6 +4068,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -3078,6 +4092,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -3096,6 +4116,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -3114,6 +4140,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -3132,6 +4164,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -3150,6 +4188,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -3168,6 +4212,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -3186,6 +4236,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -3204,6 +4260,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -3222,6 +4284,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -3240,6 +4308,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -3258,6 +4332,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -3276,6 +4356,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -3294,6 +4380,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -3312,6 +4404,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -3330,6 +4428,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -3348,6 +4452,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -3366,6 +4476,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -3384,6 +4500,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -3402,6 +4524,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -3420,6 +4548,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -3438,6 +4572,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -3456,6 +4596,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -3474,6 +4620,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -3492,6 +4644,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -3510,6 +4668,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -3528,6 +4692,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -3546,6 +4716,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -3564,6 +4740,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -3582,6 +4764,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -3600,6 +4788,12 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     },
@@ -3618,8 +4812,20 @@
       "level": null,
       "verified": false,
       "confidence": 0,
+      "verification": {
+        "status": "UNVERIFIED",
+        "confidence": 0,
+        "sources": [],
+        "method": null
+      },
       "source": "subjects/NLS/sources/OnTap_200cau_HK1_26-27_V4.1.pdf",
       "subject": "NLS"
     }
-  ]
+  ],
+  "verification": {
+    "total": 200,
+    "verified": 0,
+    "manual": 0,
+    "unverified": 200
+  }
 }
