@@ -438,6 +438,7 @@ body.light #toast{background:#fff;border-color:#ddd;color:#111}
       </div>
       <!-- Tab: data & github -->
       <div id="atab-data" class="hidden">
+        <div id="agentReport" class="alert alert-ok" style="display:none"></div>
         <div class="card" style="margin-bottom:14px">
           <h3 style="font-size:16px;margin-bottom:8px">Nguồn câu hỏi</h3>
           <p style="font-size:12px;color:var(--muted);line-height:1.6;margin-bottom:12px">
@@ -465,7 +466,7 @@ body.light #toast{background:#fff;border-color:#ddd;color:#111}
             <label><input type="checkbox" id="rememberGh"> Lưu cấu hình trong phiên hiện tại</label>
           </div>
           <div class="mopt-actions">
-            <button class="btn-primary" id="saveGh">💾 Lưu thay đổi lên GitHub</button>
+            <button class="btn-primary" id="saveGh">💾 Lưu & chạy Multi-Agent</button>
             <button class="btn-ghost" id="exportSubject">📦 Xuất dữ liệu môn</button>
             <button class="btn-ghost" id="exportLogs">📝 Xuất log</button>
           </div>
@@ -548,6 +549,7 @@ function fill(sel,items,allLabel){
 
 function changeFontSize(d){
   APP.fontSize=Math.max(70,Math.min(145,APP.fontSize+d*10));
+  document.documentElement.style.fontSize=(APP.fontSize/100*15)+'px';
   if(APP.quiz&&!APP.quiz.finished)renderQuizRun();
 }
 
@@ -930,11 +932,17 @@ function playTone(ok){
 }
 
 function toggleFlag(){
+  if(!APP.quiz || APP.quiz.mode!=='exam') return;
   const q=APP.quiz.qs[APP.quiz.idx];
   APP.quiz.flags[q.id]=!APP.quiz.flags[q.id];renderQuizRun();
 }
 
 function quizNav(dir){
+  const q=APP.quiz.qs[APP.quiz.idx];
+  if(dir>0 && APP.quiz.mode!=='exam' && APP.quiz.answers[q.id]===undefined){
+    toast('Hãy chốt đáp án trước khi sang câu tiếp theo.'); return;
+  }
+  APP.quiz.pending=null;
   APP.quiz.idx+=dir;
   if(APP.quiz.idx>=APP.quiz.qs.length){finishQuiz();return;}
   if(APP.quiz.idx<0)APP.quiz.idx=0;
@@ -1238,7 +1246,16 @@ const GH={
   get(k){try{return JSON.parse(sessionStorage.getItem('shgh_'+k))}catch{return null}},
   set(k,v){try{sessionStorage.setItem('shgh_'+k,JSON.stringify(v))}catch{}}
 };
+function renderAgentReport(){
+  const el=$('#agentReport'); if(!el)return;
+  fetch('assets/agent-report.json?v='+Date.now()).then(r=>r.ok?r.json():null).then(x=>{
+    if(!x){el.style.display='none';return;}
+    const c=x.counts||{}; el.style.display='flex'; el.className='alert '+(x.status==='OK'?'alert-ok':'alert-warn');
+    el.innerHTML='<span>●</span><div><b>Multi-Agent: '+esc(x.status)+'</b><br>Hợp lệ '+(c.total-c.missing)+' · Thiếu ĐA '+c.missing+' · Vàng '+c.unsure+' · Thủ công '+c.manual+' · Lỗi/cảnh báo '+x.issues+'</div>';
+  }).catch(()=>{el.style.display='none';});
+}
 function initAdminData(){
+  renderAgentReport();
   fill('#uploadSubject',D.subjects,'Chọn môn');
   const c=GH.get('config')||{};
   $('#ghOwner').value=c.owner||'';
@@ -1292,6 +1309,13 @@ async function triggerBuild(cfg){
   const r=await fetch('https://api.github.com/repos/'+encodeURIComponent(cfg.owner)+'/'+encodeURIComponent(cfg.repo)+'/actions/workflows/build.yml/dispatches',{method:'POST',headers:githubHeaders(cfg),body:JSON.stringify({ref:cfg.branch})});
   if(!r.ok && r.status!==204) throw new Error('Không thể chạy GitHub Actions: '+r.status);
 }
+async function triggerAutomation(cfg,subject='',mode='full'){
+  const url='https://api.github.com/repos/'+encodeURIComponent(cfg.owner)+'/'+encodeURIComponent(cfg.repo)+'/actions/workflows/automation.yml/dispatches';
+  const r=await fetch(url,{method:'POST',headers:githubHeaders(cfg),body:JSON.stringify({ref:cfg.branch,inputs:{subject,mode}})});
+  if(!r.ok && r.status!==204) throw new Error('Không thể kích hoạt Multi-Agent: '+r.status+' '+(await r.text()).slice(0,160));
+  addLog('Kích hoạt Multi-Agent: '+(subject||'tất cả môn')+' / '+mode);
+}
+
 async function saveManualToGithub(cfg){
   const m=LS.get('manual')||{},us=LS.get('unsure')||{};
   const payload={answers:m,unsure:us};
@@ -1321,7 +1345,7 @@ function renderSubjectAdmin(){
         // common nested sources cannot be recursively deleted from one API call; leave a clear notice.
       }
       await ghDelete('subjects/'+sid+'/subject.json','chore: remove subject '+sid,cfg);
-      await triggerBuild(cfg);
+      await triggerAutomation(cfg, sid, 'full');
       addLog('Xóa môn '+sid);toast('Đã gửi thay đổi xóa môn lên GitHub.');
     }catch(e){toast('Lỗi GitHub: '+e.message);return;}
   });
@@ -1344,8 +1368,8 @@ async function uploadSource(){
   const st=$('#uploadStatus');st.textContent='Đang upload…';
   try{
     await ghPutBinary('subjects/'+sid+'/sources/'+file.name,file,'chore: add source '+file.name,cfg);
-    await triggerBuild(cfg);
-    st.textContent='✓ Đã upload. GitHub Actions đang parse và cập nhật đáp án.';
+    await triggerAutomation(cfg, sid, 'full');
+    st.textContent='✓ Đã upload. Multi-Agent đang xử lý Worker → Manager → Supervisor → Reporter.';
     addLog('Upload nguồn '+sid+'/'+file.name);
     toast('Upload thành công — chờ Actions build.');
   }catch(e){st.textContent='✗ '+e.message;toast('Upload thất bại.');}
@@ -1357,6 +1381,7 @@ async function saveGhChanges(){
   const st=$('#ghStatus');st.textContent='Đang lưu answers/manual-answers.json…';
   try{
     await saveManualToGithub(cfg);
+    await triggerAutomation(cfg, $('#uploadSubject').value || '', 'full');
     const sid=$('#uploadSubject').value;
     const sub=D.subjects.find(x=>x.id===sid);
     if(sub){

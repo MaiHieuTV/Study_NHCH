@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "agent": "reporter",
+  "timestamp": "2026-12-01 20:45:03 PM (UTC+7)",
+  "counts": {
+    "total": 200,
+    "verified": 0,
+    "manual": 0,
+    "unsure": 0,
+    "missing": 200
+  },
+  "sources": {
+    "missing": 200
+  },
+  "issues": 0,
+  "status": "OK"
+}
