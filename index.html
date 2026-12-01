@@ -1268,25 +1268,20 @@ async function searchSingleAnswer(qid){
   const q=D.questions.find(x=>x.id===qid);if(!q)return;
   const el=$(`#searching-${CSS.escape(qid)}`);if(el)el.classList.remove('hidden');
   try{
-    const res=await fetch(`https://api.anthropic.com/v1/messages`,{
-      method:'POST',headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({
-        model:'claude-sonnet-4-6',max_tokens:200,
-        messages:[{role:'user',content:`Câu hỏi trắc nghiệm (chỉ trả lời chữ cái đáp án đúng, không giải thích):
-"${q.q}"
-${(q.opts||[]).map((o,i)=>String.fromCharCode(65+i)+'. '+o).join('\n')}
-Trả lời chỉ 1 ký tự: A, B, C hoặc D`}]
-      })
-    });
-    const data=await res.json();
-    const txt=(data.content?.[0]?.text||'').trim().toLowerCase();
-    const letter=txt.match(/^[a-d]/)?.[0];
-    if(letter){
-      const m=LS.get('manual')||{};m[qid]=letter;LS.set('manual',m);
-      mergeManual();addLog(`Tự tìm (AI) ĐA câu ${qid} = ${letter.toUpperCase()}`);
-      renderManualList();toast(`✓ Câu ${qid}: Đáp án ${letter.toUpperCase()}`);
-    } else {toast('Không xác định được đáp án từ AI.');}
-  }catch(e){toast('Lỗi tìm đáp án: '+e.message);}
+    if(!repoInfo())throw new Error('Web chưa chạy trên github.io');
+    // Không gọi API AI trực tiếp từ trình duyệt: GitHub Pages có thể bị CORS
+    // và việc đặt API key ở client là không an toàn. GitHub Actions sẽ chạy
+    // bộ tìm kiếm ở server-side rồi commit kết quả vào answers/online-answers.json.
+    await dispatchAgent(q.subject||D.subjects[0]?.id||'',false,'');
+    toast(`Đã gửi yêu cầu tìm đáp án câu ${qid}. GitHub Actions đang xử lý…`,12000);
+    await pollWorkflow(q.subject||'');
+    const fresh=D.questions.find(x=>x.id===qid);
+    if(fresh?.verified){
+      toast(`✓ Câu ${qid}: Đã tìm thấy đáp án ${String(fresh.answer).toUpperCase()}`);
+    }else{
+      toast(`⚠ Chưa tìm được đáp án chắc chắn cho câu ${qid}. Câu này sẽ nằm trong danh sách cần nhập thủ công.`);
+    }
+  }catch(e){toast('Lỗi tìm đáp án: '+e.message,8000);}
   finally{if(el)el.classList.add('hidden');}
 }
 
@@ -1294,14 +1289,14 @@ async function searchAllAnswersWeb(){
   const unv=D.questions.filter(q=>!q.verified);
   if(!unv.length){toast('Tất cả câu đã có đáp án!');return;}
   if(!confirm(`Tự tìm đáp án cho ${unv.length} câu chưa có? Quá trình có thể mất vài phút.`))return;
-  toast(`Đang tìm ${unv.length} đáp án…`,60000);
-  let found=0;
-  for(const q of unv){
-    await searchSingleAnswer(q.id);
-    if(D.questions.find(x=>x.id===q.id)?.verified)found++;
-    await new Promise(r=>setTimeout(r,300));
-  }
-  toast(`Hoàn tất! Tìm được ${found}/${unv.length} đáp án`);
+  try{
+    if(!repoInfo())throw new Error('Web chưa chạy trên github.io');
+    await dispatchAgent(unv[0].subject||D.subjects[0]?.id||'',false,'');
+    toast(`Đã gửi ${unv.length} câu chưa có đáp án cho GitHub Actions…`,12000);
+    await pollWorkflow(unv[0].subject||'');
+    const remain=D.questions.filter(q=>!q.verified).length;
+    toast(`Hoàn tất! Còn ${remain} câu chưa xác minh.`);
+  }catch(e){toast('Lỗi tìm đáp án: '+e.message,8000);}
 }
 
 // ═══════════════ EVENTS ═══════════════

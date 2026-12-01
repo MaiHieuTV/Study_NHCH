@@ -28,6 +28,7 @@ def extract_explicit(text, number):
     return found[0] if len(found) == 1 else None
 
 def main():
+    target_qid = sys.argv[2] if len(sys.argv) > 2 and sys.argv[2] else ''
     if not BANK.exists(): return
     data = json.loads(BANK.read_text(encoding='utf-8'))
     try:
@@ -43,6 +44,7 @@ def main():
     found = 0
     with DDGS() as ddgs:
         for q in data.get('questions', []):
+            if target_qid and q.get('id') != target_qid: continue
             if q.get('answer') or q.get('verification', {}).get('status') != 'UNVERIFIED': continue
             if q['id'] in cache: continue
             question = q.get('q', '').strip()
