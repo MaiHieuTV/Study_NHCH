@@ -1,33 +1,65 @@
-# Study NHCH
+# StudyHub NHCH
 
-## Tự động thêm môn từ file nguồn
+Hệ thống ôn tập câu hỏi trắc nghiệm đa môn, chạy hoàn toàn trên GitHub Pages.
 
-Đặt file nguồn trực tiếp trong `subjects/<slug-môn>/` hoặc trong `subjects/<slug-môn>/sources/`.
+## Cấu trúc thư mục
 
-Ví dụ:
-
-```text
-subjects/
-├── nls/
-│   └── OnTap.pdf
-└── ly/
-    └── NHCH.pdf
+```
+├── index.html                    ← App chính (không sửa)
+├── assets/
+│   └── generated-data.json       ← Tự động tạo bởi GitHub Actions (không sửa tay)
+├── answers/
+│   ├── manual-answers.json       ← Đáp án nhập tay (xem bên dưới)
+│   └── online-answers.json       ← Tự động tìm bởi Actions
+├── subjects/
+│   └── <slug-mon-hoc>/
+│       ├── subject.json          ← Tên/mã môn (tùy chọn)
+│       └── sources/
+│           ├── de-cuong.pdf
+│           └── ngan-hang.docx
+└── tools/                        ← Script Python (không sửa)
 ```
 
-Mỗi folder môn chỉ xuất hiện trên website khi có ít nhất một file nguồn hỗ trợ (`pdf`, `docx`, `txt`, `md`, `json`, `csv`).
+## Thêm môn học mới
 
-## Đáp án chưa xác minh
+1. Tạo thư mục trong `subjects/` với tên slug (không dấu, dùng `-`):
+   ```
+   subjects/triet-hoc/
+   subjects/vat-ly/
+   subjects/tieng-anh/
+   ```
 
-Nếu nguồn không chứa đáp án, câu được đánh dấu đỏ `UNVERIFIED` trên website. Sau mỗi lần build, danh sách chi tiết nằm ở:
+2. Thêm file nguồn vào `subjects/<môn>/sources/`:
+   - Hỗ trợ: `.pdf`, `.docx`, `.txt`, `.md`, `.json`, `.csv`
+   - File phải có câu hỏi dạng: `Câu 1. ...` và đáp án `A. ... B. ... C. ... D. ...`
 
-```text
-assets/unverified-report.json
+3. Tùy chọn tạo `subjects/<môn>/subject.json`:
+   ```json
+   { "name": "Triết học Mác-Lênin", "code": "TRIẾT", "icon": "T" }
+   ```
+
+4. Push lên GitHub → Actions tự động build trong ~2 phút.
+
+## Nhập đáp án thủ công
+
+**Cách 1 — Qua giao diện web:**
+- Vào tab **Quản trị** → đăng nhập `TV` / `VTV`
+- Chọn đáp án từng câu → nhấn **Xuất manual-answers.json**
+- Thay thế file `answers/manual-answers.json` trên repo → push
+
+**Cách 2 — Chỉnh tay file JSON:**
+```json
+{
+  "answers": {
+    "TenFile-1": "a",
+    "TenFile-2": "c"
+  }
+}
 ```
+Giá trị là `"a"`, `"b"`, `"c"`, `"d"` (chữ thường).
 
-Để nhập đáp án thủ công, sửa:
+## Deploy GitHub Pages
 
-```text
-answers/manual-answers.json
-```
+Settings → Pages → Source: **Deploy from branch** → `main` / `/ (root)`
 
-Sau khi commit/push, GitHub Actions tự build lại. Đáp án thủ công được ghi `MANUAL`, không được coi là `VERIFIED`.
+URL: `https://<username>.github.io/<repo-name>/`
