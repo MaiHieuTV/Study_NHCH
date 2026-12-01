@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <title>StudyHub — AMOLED</title>
+  <link rel="stylesheet" href="assets/css/main.css">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand"><div class="logo">S</div><div><b>StudyHub</b><span>AMOLED Edition</span></div></div>
+    <nav>
+      <button class="nav active" data-view="home">⌂ <span>Tổng quan</span></button>
+      <button class="nav" data-view="bank">▤ <span>Ngân hàng câu hỏi</span></button>
+      <button class="nav" data-view="quiz">▶ <span>Làm bài</span></button>
+      <button class="nav" data-view="stats">◔ <span>Thống kê</span></button>
+      <button class="nav" data-view="sources">◫ <span>Nguồn & hướng dẫn</span></button>
+    </nav>
+    <div class="side-bottom"><span class="dot"></span> Local-first · GitHub Pages</div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div><div class="eyebrow">STUDY ENGINE</div><h1 id="pageTitle">Tổng quan</h1></div>
+      <div class="top-actions"><button class="iconbtn" id="themeBtn" title="AMOLED">◐</button><label class="upload-btn">＋ Thêm file<input id="fileInput" type="file" multiple accept=".pdf,.docx,.txt,.md,.json,.csv"></label></div>
+    </header>
+
+    <section id="home" class="view active">
+      <div class="hero">
+        <div><span class="pill green">● Sẵn sàng</span><h2>Học nhiều môn,<br><em>một giao diện.</em></h2>
+        <p>Thả NHCH và giáo trình vào folder môn học. Pipeline sẽ tách câu, phân loại chương/dạng/mức và tạo ngân hàng dùng chung.</p></div>
+        <div class="hero-orb">S<span>H</span></div>
+      </div>
+      <div class="grid4" id="statCards"></div>
+      <div class="section-head"><div><div class="eyebrow">QUICK START</div><h3>Bắt đầu nhanh</h3></div></div>
+      <div class="quick grid3">
+        <button class="card action" data-view-go="quiz"><span class="big">▶</span><b>Làm bài ngay</b><small>Chọn môn, chương, dạng và số câu.</small></button>
+        <button class="card action" data-view-go="bank"><span class="big">▤</span><b>Xem ngân hàng</b><small>Lọc câu theo mức độ và loại.</small></button>
+        <button class="card action" data-view-go="sources"><span class="big">＋</span><b>Thêm môn</b><small>Xem cấu trúc folder GitHub.</small></button>
+      </div>
+      <div class="section-head"><div><div class="eyebrow">SUBJECTS</div><h3>Môn học</h3></div></div>
+      <div id="subjectGrid" class="subject-grid"></div>
+    </section>
+
+    <section id="bank" class="view">
+      <div class="toolbar card">
+        <select id="bankSubject"></select><select id="bankChapter"></select><select id="bankType"></select><select id="bankLevel"></select>
+        <input id="bankSearch" placeholder="Tìm nội dung câu hỏi…">
+      </div>
+      <div id="bankList" class="question-list"></div>
+    </section>
+
+    <section id="quiz" class="view">
+      <div id="quizSetup" class="quiz-setup card">
+        <div class="eyebrow">NEW QUIZ</div><h2>Tạo đề luyện tập</h2>
+        <div class="formgrid">
+          <label>Môn<select id="qSubject"></select></label>
+          <label>Chương<select id="qChapter"></select></label>
+          <label>Dạng<select id="qType"></select></label>
+          <label>Mức độ<select id="qLevel"></select></label>
+        </div>
+        <div class="count-row"><span>Số câu</span><div id="countButtons" class="seg"></div><label class="custom">Tùy chỉnh <input id="customCount" type="number" min="1" max="100" placeholder="1–100"></label></div>
+        <div class="checks"><label><input type="checkbox" id="shuffleQ" checked> Trộn câu</label><label><input type="checkbox" id="shuffleA" checked> Trộn đáp án</label></div>
+        <button class="primary" id="startQuiz">Bắt đầu làm bài →</button>
+      </div>
+      <div id="quizRun" class="quiz-run hidden"></div>
+    </section>
+
+    <section id="stats" class="view">
+      <div class="grid4" id="statCards2"></div>
+      <div class="card chart-card"><div class="eyebrow">PROGRESS</div><h3>Tiến độ theo môn</h3><div id="progressBars"></div></div>
+    </section>
+
+    <section id="sources" class="view">
+      <div class="card guide">
+        <div class="eyebrow">GITHUB WORKFLOW</div><h2>Chỉ cần upload vào folder môn học</h2>
+        <pre>subjects/
+└── vat-ly/
+    └── sources/
+        ├── NHCH.docx
+        ├── de-on-tap.pdf
+        └── giao-trinh.pdf     # tùy chọn</pre>
+        <p>Commit/push → GitHub Actions xử lý → tạo <code>generated/questions.json</code> → website tự nhận môn.</p>
+        <div class="notice">⚠ Đáp án chỉ được đánh dấu VERIFIED khi có bằng chứng đủ mạnh. Không coi kết quả Google đầu tiên là đáp án chuẩn.</div>
+      </div>
+      <div class="card">
+        <div class="eyebrow">PIPELINE</div><h3>6 bước</h3>
+        <div class="pipeline"><span>01 Upload</span><i>→</i><span>02 Parse</span><i>→</i><span>03 Classify</span><i>→</i><span>04 Verify</span><i>→</i><span>05 Generate</span><i>→</i><span>06 Study</span></div>
+      </div>
+    </section>
+  </main>
+</div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/quiz.js"></script>
+</body>
+</html>
