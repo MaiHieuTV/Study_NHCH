@@ -1,65 +1,61 @@
 # StudyHub NHCH
 
-Hệ thống ôn tập câu hỏi trắc nghiệm đa môn, chạy hoàn toàn trên GitHub Pages.
+Hệ thống ôn tập câu hỏi trắc nghiệm đa môn, chạy 100% trên GitHub Pages.
 
-## Cấu trúc thư mục
+## Cấu trúc
 
 ```
-├── index.html                    ← App chính (không sửa)
+├── index.html                     ← App chính (tải data từ assets/)
 ├── assets/
-│   └── generated-data.json       ← Tự động tạo bởi GitHub Actions (không sửa tay)
+│   ├── generated-data.json        ← Tự động build bởi Actions
+│   └── unverified-report.json     ← Danh sách câu chưa có ĐA
 ├── answers/
-│   ├── manual-answers.json       ← Đáp án nhập tay (xem bên dưới)
-│   └── online-answers.json       ← Tự động tìm bởi Actions
+│   ├── manual-answers.json        ← Đáp án thủ công (xuất từ Quản trị)
+│   └── online-answers.json        ← Đáp án tìm tự động (Actions)
 ├── subjects/
-│   └── <slug-mon-hoc>/
-│       ├── subject.json          ← Tên/mã môn (tùy chọn)
-│       └── sources/
-│           ├── de-cuong.pdf
-│           └── ngan-hang.docx
-└── tools/                        ← Script Python (không sửa)
+│   └── <slug>/
+│       ├── subject.json           ← Tên, mã môn (tùy chọn)
+│       └── sources/               ← File PDF/DOCX/JSON nguồn
+└── tools/                         ← Script Python build
 ```
 
 ## Thêm môn học mới
 
-1. Tạo thư mục trong `subjects/` với tên slug (không dấu, dùng `-`):
-   ```
-   subjects/triet-hoc/
-   subjects/vat-ly/
-   subjects/tieng-anh/
-   ```
-
-2. Thêm file nguồn vào `subjects/<môn>/sources/`:
-   - Hỗ trợ: `.pdf`, `.docx`, `.txt`, `.md`, `.json`, `.csv`
-   - File phải có câu hỏi dạng: `Câu 1. ...` và đáp án `A. ... B. ... C. ... D. ...`
-
-3. Tùy chọn tạo `subjects/<môn>/subject.json`:
+1. Tạo thư mục `subjects/<ten-mon>/sources/`
+2. Thả file PDF/DOCX vào — hỗ trợ:
+   - **Có đáp án inline (bold/màu)** trong Word → tự nhận diện
+   - **Có bảng đáp án** cuối file → tự nhận diện
+   - **Có section đáp án** dạng "1. C  2. A …" → tự nhận diện
+   - **Không có đáp án** → vào Quản trị để nhập thủ công
+3. Tùy chọn tạo `subjects/<ten-mon>/subject.json`:
    ```json
-   { "name": "Triết học Mác-Lênin", "code": "TRIẾT", "icon": "T" }
+   { "name": "Tên đầy đủ môn học", "code": "MÃ", "icon": "X" }
    ```
-
-4. Push lên GitHub → Actions tự động build trong ~2 phút.
+4. Push lên GitHub → Actions chạy ~2 phút → xong
 
 ## Nhập đáp án thủ công
 
-**Cách 1 — Qua giao diện web:**
-- Vào tab **Quản trị** → đăng nhập `TV` / `VTV`
-- Chọn đáp án từng câu → nhấn **Xuất manual-answers.json**
-- Thay thế file `answers/manual-answers.json` trên repo → push
-
-**Cách 2 — Chỉnh tay file JSON:**
-```json
-{
-  "answers": {
-    "TenFile-1": "a",
-    "TenFile-2": "c"
-  }
-}
-```
-Giá trị là `"a"`, `"b"`, `"c"`, `"d"` (chữ thường).
+1. Vào **Quản trị** → đăng nhập `TV` / `VTV`
+2. Tab **Nhập đáp án** → chọn đáp án từng câu
+3. Nút **Xuất manual-answers.json** → thay thế file trong repo → push
 
 ## Deploy GitHub Pages
 
 Settings → Pages → Source: **Deploy from branch** → `main` / `/ (root)`
 
 URL: `https://<username>.github.io/<repo-name>/`
+
+## Tính năng
+
+- 🎯 2 chế độ: Luyện tập (thấy kết quả ngay) & Thi thử (có đếm giờ)
+- 🔀 Trộn câu hỏi và đáp án
+- ✅ Xác nhận trước khi chốt đáp án (tùy chọn)
+- 🚩 Đánh dấu câu phân vân
+- 💾 Autosave bài làm dở, khôi phục khi F5
+- ✕ Bỏ bài giữa chừng (không lưu tiến trình)
+- 📊 Xem lại câu đúng/sai sau khi nộp
+- 🔍 Lọc ngân hàng câu theo nhiều tiêu chí
+- ⌨️ Phím tắt: 1–4 chọn đáp án, ←→ chuyển câu, F đánh dấu
+- 🌐 Tự tìm đáp án qua AI (trong tab Quản trị)
+- ⚠️ Đánh dấu câu "chưa chắc" cho admin
+- 📝 Nhật ký thao tác quản trị
