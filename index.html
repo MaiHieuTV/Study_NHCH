@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#000000">
 <title>StudyHub — NHCH</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
 <style>
 :root{
   --bg:#000;--panel:#0a0a0a;--panel2:#111;--line:#1c1c1c;--line2:#282828;
@@ -156,6 +157,7 @@ input[type=checkbox]{accent-color:var(--accent);width:14px;height:14px}
 .answer-box{margin-top:13px;padding:13px 15px;background:var(--panel2);border-radius:9px;border:1px solid var(--line);font-size:13px;color:var(--muted);line-height:1.5}
 .answer-box.has{border-color:var(--accent-border)}
 .answer-box .ans{color:var(--accent);font-weight:700}
+.solution-box{margin-top:10px;padding:11px 14px;background:rgba(56,189,248,.07);border:1px solid rgba(56,189,248,.18);border-radius:8px;font-size:12.5px;line-height:1.6;color:var(--text)}
 
 /* ── Q-nav grid ── */
 .q-nav-grid{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:14px}
@@ -453,6 +455,14 @@ body.light #toast{background:#fff;border-color:#ddd;color:#111}
             <button class="btn-ghost" id="restoreBackupBtn">↩ Restore backup</button>
           </div>
         </div>
+        <div class="agent-card">
+          <div style="font-weight:700;margin-bottom:6px;color:var(--red,#f87171)">Xóa môn học</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+            <select id="deleteSubjectSel" style="min-width:160px"></select>
+            <button class="btn-danger" id="deleteSubjectBtn">🗑 Xóa môn này</button>
+          </div>
+          <div style="font-size:11px;color:var(--muted);margin-top:5px">Thao tác xóa toàn bộ dữ liệu môn trên GitHub (yêu cầu xác nhận 2 lần).</div>
+        </div>
       </div>
       <!-- Tab: agents -->
       <div id="atab-agents" class="hidden">
@@ -491,7 +501,9 @@ body.light #toast{background:#fff;border-color:#ddd;color:#111}
 </div>
 
 <div id="toast"></div>
+<canvas id="confettiCanvas" style="position:fixed;inset:0;pointer-events:none;z-index:500;display:none"></canvas>
 
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
 <script>
 // ═══════════════ STATE ═══════════════
 const APP={view:'home',fontSize:100,adminLoggedIn:false,quiz:null,adminTab:'answers'};
@@ -531,8 +543,84 @@ function markQ(qid,correct){
 // ═══════════════ UTILS ═══════════════
 const $=s=>document.querySelector(s);
 const $$=s=>[...document.querySelectorAll(s)];
-const esc=s=>String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const esc=s=>String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 const cls=(...a)=>a.filter(Boolean).join(' ');
+
+// ── Math rendering (KaTeX) ──
+function renderMath(html){
+  if(typeof katex==='undefined')return html;
+  // Display math: $$...$$
+  html=html.replace(/\$\$(.+?)\$\$/gs,(_,expr)=>{
+    try{return katex.renderToString(expr,{displayMode:true,throwOnError:false});}
+    catch{return `$$${expr}$$`;}
+  });
+  // Inline math: $...$
+  html=html.replace(/\$([^\$\n]+?)\$/g,(_,expr)=>{
+    try{return katex.renderToString(expr,{displayMode:false,throwOnError:false});}
+    catch{return `$${expr}$`;}
+  });
+  return html;
+}
+
+// Render question text with math support (safe: esc first, then render math)
+function qHtml(s){
+  const escaped=esc(s);
+  return renderMath(escaped);
+}
+
+// ── Fisher-Yates shuffle ──
+function shuffle(arr){
+  const a=[...arr];
+  for(let i=a.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [a[i],a[j]]=[a[j],a[i]];
+  }
+  return a;
+}
+
+// ── Confetti / pháo hoa ──
+(function(){
+  const canvas=document.getElementById('confettiCanvas');
+  if(!canvas)return;
+  const ctx=canvas.getContext('2d');
+  let particles=[],rafId=null,active=false;
+  const COLORS=['#00e5a0','#38bdf8','#fbbf24','#f87171','#a78bfa','#34d399'];
+  function resize(){canvas.width=innerWidth;canvas.height=innerHeight;}
+  window.addEventListener('resize',resize);resize();
+  function spawn(){
+    for(let i=0;i<80;i++){
+      particles.push({
+        x:Math.random()*canvas.width,y:-10,
+        vx:(Math.random()-0.5)*4,vy:Math.random()*4+2,
+        r:Math.random()*6+3,
+        color:COLORS[Math.floor(Math.random()*COLORS.length)],
+        rot:Math.random()*360,vr:(Math.random()-0.5)*6,
+        life:1
+      });
+    }
+  }
+  function loop(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    particles=particles.filter(p=>p.life>0);
+    for(const p of particles){
+      p.x+=p.vx;p.y+=p.vy;p.vy+=0.08;p.rot+=p.vr;p.life-=0.012;
+      ctx.save();ctx.globalAlpha=Math.max(0,p.life);
+      ctx.translate(p.x,p.y);ctx.rotate(p.rot*Math.PI/180);
+      ctx.fillStyle=p.color;
+      ctx.fillRect(-p.r/2,-p.r/2,p.r,p.r*0.6);
+      ctx.restore();
+    }
+    if(particles.length>0)rafId=requestAnimationFrame(loop);
+    else{canvas.style.display='none';active=false;}
+  }
+  window.launchConfetti=function(){
+    if(active)return;
+    active=true;canvas.style.display='block';
+    spawn();
+    if(rafId)cancelAnimationFrame(rafId);
+    rafId=requestAnimationFrame(loop);
+  };
+})();
 
 function toast(msg,dur=2400){
   const el=$('#toast');el.textContent=msg;el.classList.add('show');
@@ -614,7 +702,7 @@ function initBankFilters(){
   fill('#bkSort',[{id:'default',name:'Thứ tự gốc'},{id:'az',name:'A→Z'},{id:'za',name:'Z→A'},{id:'chapter',name:'Theo chương'}],'');
   updateBankCh();
   ['bkSub','bkCh','bkType','bkLv','bkSt','bkSort'].forEach(id=>$('#'+id).onchange=()=>{if(id==='bkSub')updateBankCh();else renderBank();});
-  $('#bkSearch').oninput=renderBank;
+  let _bkSearchT;$('#bkSearch').oninput=()=>{clearTimeout(_bkSearchT);_bkSearchT=setTimeout(renderBank,220);};
 }
 
 function updateBankCh(){
@@ -664,7 +752,7 @@ function renderBank(){
     return `<article class="card qcard">
       <div class="qhead"><span class="qnum">#${i+1} · ${esc(q.chapter||'')}</span>
       <div class="badge-row">${statusBadge(q)}${progBadge}</div></div>
-      <div class="qtext">${esc(q.q)}</div>
+      <div class="qtext">${qHtml(q.q)}</div>
       <div class="qtags">${q.type?`<span class="qtag">${esc(q.type)}</span>`:''}${q.level?`<span class="qtag">Mức ${q.level}</span>`:''}${q.subject?`<span class="qtag">${esc(q.subject)}</span>`:''}</div>
     </article>`;
   }).join(''):'<div class="card" style="color:var(--muted)">Không có câu phù hợp.</div>');
@@ -676,12 +764,38 @@ function initQuizFilters(){
   fill('#qLv',[1,2,3,4].map(n=>({id:n,name:'Mức '+n})),'Tất cả mức');
   fill('#qSt',[{id:'',name:'Tất cả'},{id:'undone',name:'Chưa làm'},{id:'wrong',name:'Từng sai'}],'');
   updateQuizCh();
-  $('#qSub').onchange=updateQuizCh;
-  ['qSub','qCh','qType','qLv','qSt'].forEach(id=>$('#'+id).onchange=updateAvailCount);
+  _cascadeFilters(); // apply initial lock state
+
+  $('#qSub').onchange=()=>{updateQuizCh();_cascadeFilters();};
+  $('#qCh').onchange=()=>{_cascadeFilters();updateAvailCount();};
+  $('#qType').onchange=()=>{_cascadeFilters();updateAvailCount();};
+  $('#qLv').onchange=()=>{_cascadeFilters();updateAvailCount();};
+  $('#qSt').onchange=updateAvailCount;
   $('#qMode').onchange=()=>{$('#examTimerRow').style.display=$('#qMode').value==='exam'?'flex':'none';};
   $('#countSeg').innerHTML=[10,20,50,100].map((n,i)=>`<button class="seg-btn${i===1?' active':''}" data-cnt="${n}">${n}</button>`).join('');
   $$('[data-cnt]').forEach(b=>b.onclick=()=>{$$('[data-cnt]').forEach(x=>x.classList.remove('active'));b.classList.add('active');$('#customCount').value='';updateAvailCount();});
   $('#customCount').oninput=()=>{if($('#customCount').value)$$('[data-cnt]').forEach(x=>x.classList.remove('active'));};
+}
+
+function _cascadeFilters(){
+  // Cascade: Môn → Chương → Dạng bài → Mức độ → Trạng thái
+  const sub=$('#qSub').value;
+  const ch=$('#qCh').value;
+  const tp=$('#qType').value;
+  const lv=$('#qLv').value;
+  // Rules: each step enabled only after the step above has a value OR remains "Tất cả"
+  // "Tất cả" (empty string) counts as "chosen" — user explicitly picked all
+  // Lock only if subject is completely unpopulated (no subjects exist)
+  const hasSubjects=D.subjects.length>0;
+  $('#qCh').disabled=!hasSubjects;
+  $('#qType').disabled=!hasSubjects;
+  $('#qLv').disabled=!hasSubjects;
+  $('#qSt').disabled=!hasSubjects;
+  // Visual hint on locked selects
+  ['qCh','qType','qLv','qSt'].forEach(id=>{
+    const el=$('#'+id);
+    el.style.opacity=el.disabled?'0.45':'1';
+  });
 }
 
 function updateQuizCh(){
@@ -733,14 +847,14 @@ function startQuiz(){
     return true;
   });
   if(!qs.length){toast('Không có câu phù hợp với bộ lọc.');return;}
-  if($('#shuffleQ').checked)qs=qs.sort(()=>Math.random()-.5);
+  if($('#shuffleQ').checked)qs=shuffle(qs);
   qs=qs.slice(0,n);
   const shuffleA=$('#shuffleA').checked,soundOn=$('#soundOn').checked,confirmAns=$('#confirmAns').checked;
   const timerSec=mode==='exam'?parseInt($('#examTimer').value):0;
   APP.quiz={
     qs:qs.map(q=>{
       let opts=(q.opts||[]).map((x,i)=>({text:x,orig:String.fromCharCode(97+i)}));
-      if(shuffleA)opts=opts.sort(()=>Math.random()-.5);
+      if(shuffleA)opts=shuffle(opts);
       return{...q,shuffledOpts:opts};
     }),
     idx:0,answers:{},flags:{},pending:null,
@@ -822,7 +936,7 @@ function renderQuizRun(){
       if(q.answer&&opt.orig===q.answer)c+=' correct';
       if(chosen===opt.orig&&q.answer&&chosen!==q.answer)c+=' wrong';
     }
-    return`<button class="${c}" data-opt="${opt.orig}"${reveal?' disabled':''}><span class="opt-letter">${letters[oi]}</span>${esc(opt.text)}</button>`;
+    return`<button class="${c}" data-opt="${opt.orig}"${reveal?' disabled':''}><span class="opt-letter">${letters[oi]}</span>${qHtml(opt.text)}</button>`;
   }).join('');
 
   // Answer box
@@ -831,9 +945,18 @@ function renderQuizRun(){
     if(q.answer){
       const co=opts.find(o=>o.orig===q.answer);
       const ok=chosen===q.answer;
-      ansBox=`<div class="answer-box has">${ok?'✓ Chính xác!':'✗ Sai.'} Đáp án đúng: <span class="ans">${co?esc(co.text):q.answer.toUpperCase()}</span></div>`;
+      ansBox=`<div class="answer-box has">${ok?'✓ Chính xác!':'✗ Sai.'} Đáp án đúng: <span class="ans">${co?qHtml(co.text):q.answer.toUpperCase()}</span></div>`;
+      // Solution / explanation if available
+      if(q.solution){
+        ansBox+=`<div class="solution-box"><b>Hướng dẫn giải:</b><br>${qHtml(q.solution)}</div>`;
+      }
     } else {
       ansBox=`<div class="answer-box">Câu này chưa có đáp án xác minh — vào Quản trị để nhập.</div>`;
+    }
+    // "Làm tiếp" button — jump back to current unanswered question (if viewing review)
+    const nextUnanswered=APP.quiz.qs.findIndex((qq,ii)=>ii>idx&&APP.quiz.answers[qq.id]===undefined);
+    if(nextUnanswered!==-1){
+      ansBox+=`<button class="btn-ghost" style="margin-top:8px;font-size:12px" onclick="APP.quiz.idx=${nextUnanswered};renderQuizRun()">Làm tiếp câu ${nextUnanswered+1} →</button>`;
     }
   }
   // Confirm pending
@@ -855,7 +978,7 @@ function renderQuizRun(){
     </div>
     <div class="pbar-wrap"><div class="pbar" style="width:${pct}%"></div></div>
     <div class="card">
-      <div class="quiz-q-text" style="font-size:${APP.fontSize}%">${esc(q.q)}</div>
+      <div class="quiz-q-text" style="font-size:${APP.fontSize}%">${qHtml(q.q)}</div>
       <div class="quiz-opts" style="font-size:${APP.fontSize}%">${optsHtml}</div>
       ${confirmBar}
       ${ansBox}
@@ -876,8 +999,10 @@ function renderQuizRun(){
   $('#confirmBtn')?.addEventListener('click',()=>confirmPending());
   $('#cancelPending')?.addEventListener('click',()=>{APP.quiz.pending=null;renderQuizRun();});
 
-  clearTimeout(saveTimer);
-  saveTimer=setTimeout(()=>LS.set('quiz_draft',{answers:APP.quiz.answers,idx:APP.quiz.idx,flags:APP.quiz.flags,qs_hash:hashQs(APP.quiz.qs)}),600);
+  if(!APP.quiz.finished){
+    clearTimeout(saveTimer);
+    saveTimer=setTimeout(()=>LS.set('quiz_draft',{answers:APP.quiz.answers,idx:APP.quiz.idx,flags:APP.quiz.flags,qs_hash:hashQs(APP.quiz.qs)}),600);
+  }
 }
 
 function selectOpt(val){
@@ -901,7 +1026,10 @@ function applyAnswer(val){
     if(APP.quiz.soundOn&&q.answer)playSound(val===q.answer);
     renderQuizRun();
     if(q.answer)markQ(q.id,val===q.answer);
-    if(q.answer&&val===q.answer)setTimeout(()=>quizNav(1),850);
+    if(q.answer&&val===q.answer){
+      if(typeof launchConfetti==='function')launchConfetti();
+      setTimeout(()=>quizNav(1),850);
+    }
   } else {
     renderQuizRun();
   }
@@ -926,7 +1054,13 @@ function toggleFlag(){
 
 function quizNav(dir){
   APP.quiz.idx+=dir;
-  if(APP.quiz.idx>=APP.quiz.qs.length){finishQuiz();return;}
+  if(APP.quiz.idx>=APP.quiz.qs.length){
+    const unanswered=APP.quiz.qs.filter(q=>APP.quiz.answers[q.id]===undefined).length;
+    if(unanswered>0&&!confirm(`Còn ${unanswered} câu chưa trả lời. Nộp bài / kết thúc?`)){
+      APP.quiz.idx=APP.quiz.qs.length-1;renderQuizRun();return;
+    }
+    finishQuiz();return;
+  }
   if(APP.quiz.idx<0)APP.quiz.idx=0;
   renderQuizRun();
 }
@@ -934,8 +1068,12 @@ function quizNav(dir){
 function quizKey(e){
   if(!APP.quiz||APP.quiz.finished)return;
   const k=e.key;
+  const q=APP.quiz.qs[APP.quiz.idx];
+  const alreadyAnswered=APP.quiz.answers[q.id]!==undefined;
   if(k>='1'&&k<='4'&&!e.ctrlKey&&!e.metaKey){
-    const opts=APP.quiz.qs[APP.quiz.idx].shuffledOpts||[];
+    // Block number keys if already answered in practice mode (not exam)
+    if(alreadyAnswered&&APP.quiz.mode!=='exam')return;
+    const opts=q.shuffledOpts||[];
     const i=parseInt(k)-1;
     if(i<opts.length)selectOpt(opts[i].orig);
   }
@@ -955,6 +1093,7 @@ function abandonQuiz(){
 function finishQuiz(){
   clearInterval(timerInterval);document.onkeydown=null;
   APP.quiz.finished=true;
+  LS.set('quiz_draft',null); // clear autosave
   const{qs,answers,mode,startTime,flags}=APP.quiz;
   const scorable=qs.filter(q=>q.answer);
   const correct=scorable.filter(q=>answers[q.id]===q.answer).length;
@@ -963,6 +1102,7 @@ function finishQuiz(){
   const elapsed=Math.round((Date.now()-startTime)/1000);
   const em=Math.floor(elapsed/60),es=elapsed%60;
   if(mode==='exam')qs.forEach(q=>{if(q.answer&&answers[q.id]!==undefined)markQ(q.id,answers[q.id]===q.answer);});
+  if(pct!==null&&pct>=70&&typeof launchConfetti==='function')setTimeout(launchConfetti,300);
   const hist=LS.get('history')||[];
   hist.unshift({date:new Date().toLocaleString('vi-VN'),total:qs.length,answered,correct:scorable.length?correct:null,pct,time:`${em}:${String(es).padStart(2,'0')}`,mode});
   LS.set('history',hist.slice(0,50));
@@ -1012,18 +1152,21 @@ function renderReviewQ(idx){
     if(chosen===opt.orig)c+=' selected';
     if(q.answer&&opt.orig===q.answer)c+=' correct';
     if(chosen===opt.orig&&q.answer&&chosen!==q.answer)c+=' wrong';
-    return`<button class="${c}" disabled><span class="opt-letter">${letters[oi]}</span>${esc(opt.text)}</button>`;
+    return`<button class="${c}" disabled><span class="opt-letter">${letters[oi]}</span>${qHtml(opt.text)}</button>`;
   }).join('');
   let ansBox='';
-  if(q.answer){const co=opts.find(o=>o.orig===q.answer);const ok=chosen===q.answer;ansBox=`<div class="answer-box has">${ok?'✓ Chính xác':'✗ Sai'} — Đáp án: <span class="ans">${co?esc(co.text):q.answer.toUpperCase()}</span></div>`;}
-  else ansBox=`<div class="answer-box">Chưa có đáp án xác minh</div>`;
+  if(q.answer){
+    const co=opts.find(o=>o.orig===q.answer);const ok=chosen===q.answer;
+    ansBox=`<div class="answer-box has">${ok?'✓ Chính xác':'✗ Sai'} — Đáp án: <span class="ans">${co?qHtml(co.text):q.answer.toUpperCase()}</span></div>`;
+    if(q.solution)ansBox+=`<div class="solution-box"><b>Hướng dẫn giải:</b><br>${qHtml(q.solution)}</div>`;
+  } else ansBox=`<div class="answer-box">Chưa có đáp án xác minh</div>`;
 
   // Insert above result card
   const wrap=$('.quiz-run-wrap');
   let rev=wrap.querySelector('.review-q');
   if(!rev){rev=document.createElement('div');rev.className='review-q card';rev.style.marginBottom='16px';wrap.prepend(rev);}
   rev.innerHTML=`<div style="font-size:11px;color:var(--muted);margin-bottom:10px">Xem lại câu ${idx+1} / ${qs.length} · ${esc(q.chapter||'')}</div>
-    <div class="quiz-q-text" style="font-size:${APP.fontSize}%">${esc(q.q)}</div>
+    <div class="quiz-q-text" style="font-size:${APP.fontSize}%">${qHtml(q.q)}</div>
     <div class="quiz-opts" style="font-size:${APP.fontSize}%">${optsHtml}</div>
     ${ansBox}
     <div style="display:flex;gap:8px;margin-top:10px">
@@ -1084,11 +1227,11 @@ function initAdminFilters(){
   updateAdminCh();
   $('#adminFilterSub').onchange=()=>{updateAdminCh();renderManualList();};
   ['adminFilterCh','adminSort'].forEach(id=>$('#'+id).onchange=renderManualList);
-  $('#adminSearch').oninput=renderManualList;
+  let _admSearchT;$('#adminSearch').oninput=()=>{clearTimeout(_admSearchT);_admSearchT=setTimeout(renderManualList,220);};
   fill('#exFilterSub',D.subjects,'Tất cả môn');
   $('#exFilterSub').onchange=renderExistingList;
   $('#exFilterStatus').onchange=renderExistingList;
-  $('#exSearch').oninput=renderExistingList;
+  let _exSearchT;$('#exSearch').oninput=()=>{clearTimeout(_exSearchT);_exSearchT=setTimeout(renderExistingList,220);};
 }
 
 function updateAdminCh(){
@@ -1127,7 +1270,7 @@ function renderManualList(){
             <span class="searching hidden" id="searching-${esc(q.id)}">🔍 Đang tìm…</span>
           </div>
         </div>
-        <div class="qtext">${esc(q.q)}</div>
+        <div class="qtext">${qHtml(q.q)}</div>
         <div class="manual-opts-row">${(q.opts||[]).map((o,i)=>{
           const val=String.fromCharCode(97+i),sel=manual[q.id]===val;
           return`<label class="mopt${sel?' sel':''}${isUnsure&&sel?' unsure':''}">
@@ -1197,7 +1340,7 @@ function renderExistingList(){
     return`<article class="card qcard">
       <div class="qhead"><span class="qnum">${esc(q.subject)} · ${esc(q.chapter||'')}</span>
       <div class="badge-row">${statusBadge(q)}</div></div>
-      <div class="qtext">${esc(q.q)}</div>
+      <div class="qtext">${qHtml(q.q)}</div>
       <div style="font-size:13px;color:var(--accent);margin-top:6px">✓ ${esc(q.answer?.toUpperCase())}. ${esc(ansText)}</div>
       <div class="mopt-actions" style="margin-top:8px">
         <button class="btn-danger" data-clear="${esc(q.id)}" style="font-size:11px;padding:4px 9px">✕ Hủy ĐA</button>
@@ -1230,7 +1373,11 @@ function repoInfo(){
   const repo=parts[0]||`${owner}.github.io`;
   return {owner,repo,branch:LS.get('gh_branch')||'main'};
 }
-function ghHeaders(){const t=$('#githubToken')?.value.trim()||sessionStorage.getItem('gh_token');return t?{Authorization:`Bearer ${t}`,Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'}:null;}
+function ghHeaders(){
+  // Token is ONLY kept in APP._ghToken (in-memory, not sessionStorage)
+  const t=APP._ghToken||$('#githubToken')?.value.trim();
+  return t?{Authorization:`Bearer ${t}`,Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'}:null;
+}
 async function gh(path,opts={}){const h=ghHeaders();if(!h)throw new Error('Chưa nhập GitHub Token');return fetch(`https://api.github.com${path}`,{...opts,headers:{...h,...(opts.headers||{})}});}
 async function ghJson(path,opts={}){const r=await gh(path,opts);let j=null;try{j=await r.json()}catch{}if(!r.ok){const msg=j?.message||`GitHub HTTP ${r.status}`;throw new Error(msg)}return j;}
 async function ensureRepo(){
@@ -1254,7 +1401,21 @@ async function ghPutFile(path,content,sha=null,message='StudyHub admin update'){
 }
 async function ghFile(path){const info=repoInfo();if(!info)throw new Error('Không xác định được repository');const r=await gh(`/repos/${info.owner}/${info.repo}/contents/${path}?ref=${info.branch}`);if(r.status===404)return null;const j=await r.json();if(!r.ok)throw new Error(j.message||`GitHub HTTP ${r.status}`);return j;}
 async function checkRepoSha(){try{const info=await ensureRepo();const f=await ghFile('assets/generated-data.json');const sha=f?.sha||'';LS.set('repo_sha',sha);$('#repoState').textContent=`${info.owner}/${info.repo} · SHA dữ liệu: ${sha?sha.slice(0,12):'chưa có'}`;return sha}catch(e){$('#repoState').textContent='GitHub: '+e.message;return null}}
-function initAdminSources(){if(!$('#sourceSubject').value&&D.subjects[0])$('#sourceSubject').value=D.subjects[0].id;$('#refreshRepoBtn').onclick=checkRepoSha;$('#uploadSourceBtn').onclick=uploadSource;$('#exportSubjectBackup').onclick=exportSubjectBackup;$('#restoreBackupBtn').onclick=restoreSubjectBackup;checkRepoSha();}
+function initAdminSources(){
+  if(!$('#sourceSubject').value&&D.subjects[0])$('#sourceSubject').value=D.subjects[0].id;
+  $('#refreshRepoBtn').onclick=checkRepoSha;
+  $('#uploadSourceBtn').onclick=uploadSource;
+  $('#exportSubjectBackup').onclick=exportSubjectBackup;
+  $('#restoreBackupBtn').onclick=restoreSubjectBackup;
+  // Populate delete subject dropdown
+  fill('#deleteSubjectSel',D.subjects,'— Chọn môn —');
+  $('#deleteSubjectBtn').onclick=()=>{
+    const sid=$('#deleteSubjectSel').value;
+    if(!sid)return toast('Chọn môn cần xóa.');
+    deleteSubjectFromWeb(sid);
+  };
+  checkRepoSha();
+}
 async function uploadSource(){const file=$('#sourceFile').files[0], subject=$('#sourceSubject').value.trim();if(!file||!subject)return toast('Cần nhập môn và chọn file.');const exists=D.subjects.some(s=>s.id===subject);if(exists){if(!confirm(`Môn ${subject} đã tồn tại. Xác nhận lần 1 để ghi đè toàn bộ dữ liệu môn cũ?`))return;if(!confirm(`XÁC NHẬN LẦN 2: Xóa toàn bộ dữ liệu cũ của ${subject} và thay bằng file mới?`))return;}try{const info=await ensureRepo();const shaBefore=LS.get('repo_sha');const shaNow=await checkRepoSha();if(shaBefore&&shaNow&&shaBefore!==shaNow)throw new Error('SHA conflict: GitHub đã thay đổi. Hãy F5/kiểm tra lại trước khi lưu.');const bytes=new Uint8Array(await file.arrayBuffer());await ghPutFile(`subjects/${subject}/sources/${file.name}`,bytes,null,`admin: upload ${subject}/${file.name}`);toast('Upload thành công. Đang kích hoạt Multi-Agent…');await dispatchAgent(subject,exists,file.name);pollWorkflow(subject);}catch(e){toast('Upload lỗi: '+e.message,8000);}}
 async function dispatchAgent(subject,overwrite=false,sourceFile='',action='process',qid=''){
   const info=await ensureRepo();
@@ -1264,11 +1425,58 @@ async function dispatchAgent(subject,overwrite=false,sourceFile='',action='proce
   return ghJson(`/repos/${info.owner}/${info.repo}/actions/workflows/agents.yml/dispatches`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({ref:info.branch,inputs:{subject,action,overwrite:String(!!overwrite),source_file:sourceFile,qid:String(qid||'')}})});
 }
 async function findWorkflowRun(subject){const info=await ensureRepo();const j=await ghJson(`/repos/${info.owner}/${info.repo}/actions/runs?event=workflow_dispatch&per_page=10`);return j.workflow_runs.find(r=>r.name==='StudyHub Multi-Agent Automation'&&new Date(r.created_at)>new Date(Date.now()-5*60*1000));}
-async function pollWorkflow(subject){$('#agentRunStatus').textContent='queued → đang chờ GitHub Actions…';for(let i=0;i<30;i++){try{const r=await findWorkflowRun(subject);if(r){const s=r.status;$('#agentRunStatus').textContent=`${s}${r.conclusion?' → '+r.conclusion:''} · run #${r.run_number}`;if(s==='in_progress'||s==='queued'){setTimeout(()=>pollWorkflow(subject),10000);return}if(s==='completed'){await loadDataFresh();toast('Multi-Agent hoàn tất và dữ liệu đã nạp lại.');return}}}catch(e){$('#agentRunStatus').textContent='Theo dõi: '+e.message}await new Promise(r=>setTimeout(r,10000))}$('#agentRunStatus').textContent='Hết thời gian theo dõi; kiểm tra lại trạng thái GitHub Actions.'}
+let _pollHandle=null;
+async function pollWorkflow(subject){
+  clearTimeout(_pollHandle);
+  const el=document.getElementById('agentRunStatus');
+  if(!el)return;
+  el.textContent='queued → đang chờ GitHub Actions…';
+  for(let i=0;i<30;i++){
+    try{
+      const r=await findWorkflowRun(subject);
+      if(r){
+        const s=r.status;
+        if(el)el.textContent=`${s}${r.conclusion?' → '+r.conclusion:''} · run #${r.run_number}`;
+        if(s==='in_progress'||s==='queued'){
+          _pollHandle=setTimeout(()=>pollWorkflow(subject),10000);return;
+        }
+        if(s==='completed'){
+          await loadDataFresh();
+          toast('Multi-Agent hoàn tất và dữ liệu đã nạp lại.');
+          return;
+        }
+      }
+    }catch(e){if(el)el.textContent='Theo dõi: '+e.message;}
+    await new Promise(r=>setTimeout(r,10000));
+  }
+  if(el)el.textContent='Hết thời gian theo dõi; kiểm tra lại trạng thái GitHub Actions.';
+}
 async function loadDataFresh(){const r=await fetch('assets/generated-data.json?v='+Date.now());if(!r.ok)throw new Error('Không tải được generated-data.json');D=await r.json();mergeManual();initBankFilters();initQuizFilters();renderHome();}
 function initAgentPanel(){const report=LS.get('agent_report');if(report)$('#agentReportBox').textContent=JSON.stringify(report,null,2);$('#runAgentBtn').onclick=async()=>{const sid=$('#adminFilterSub')?.value||D.subjects[0]?.id;if(!sid||sid==='')return toast('Hãy chọn môn trước khi chạy.');try{await dispatchAgent(sid,false,'');toast('Đã kích hoạt Multi-Agent.');pollWorkflow(sid);}catch(e){toast('Không chạy được: '+e.message,8000)}};$('#pollAgentBtn').onclick=()=>pollWorkflow(D.subjects[0]?.id||'');}
 function exportSubjectBackup(){const sid=$('#adminFilterSub')?.value||$('#exFilterSub')?.value;if(!sid)return toast('Chọn môn trước.');const payload={version:6,subject:D.subjects.find(s=>s.id===sid),questions:D.questions.filter(q=>q.subject===sid),exported_at:new Date().toISOString()};const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}));a.download=`studyhub-${sid}-backup.json`;a.click();}
-async function restoreSubjectBackup(){const file=$('#restoreBackupFile').files[0];if(!file)return toast('Chọn file backup.');if(!confirm('Xác nhận lần 1: khôi phục backup và thay dữ liệu môn?'))return;if(!confirm('XÁC NHẬN LẦN 2: backup sẽ ghi đè dữ liệu môn hiện có?'))return;try{const payload=JSON.parse(await file.text());const sid=payload.subject?.id||payload.subject?.code;if(!sid)throw new Error('Backup thiếu subject id');await ghPutFile(`subjects/${sid}/questions.json`,JSON.stringify({version:6,subject:sid,questions:payload.questions||[]},null,2),null,`admin: restore ${sid}`);toast('Đã đẩy backup. Đang rebuild…');await dispatchAgent(sid,true,'');pollWorkflow(sid);}catch(e){toast('Restore lỗi: '+e.message,8000)}}
+async function restoreSubjectBackup(){
+  const file=$('#restoreBackupFile').files[0];
+  if(!file)return toast('Chọn file backup.');
+  if(!confirm('Xác nhận lần 1: khôi phục backup và thay dữ liệu môn?'))return;
+  if(!confirm('XÁC NHẬN LẦN 2: backup sẽ ghi đè dữ liệu môn hiện có?'))return;
+  try{
+    const payload=JSON.parse(await file.text());
+    const sid=payload.subject?.id||payload.subject?.code;
+    if(!sid)throw new Error('Backup thiếu subject id');
+    // Push questions.json from backup
+    await ghPutFile(`subjects/${sid}/questions.json`,
+      JSON.stringify({version:6,subject:sid,questions:payload.questions||[]},null,2),
+      null,`admin: restore ${sid}`);
+    // Also push missing-answers as empty to avoid stale data
+    await ghPutFile(`subjects/${sid}/missing-answers.json`,
+      JSON.stringify({subject:sid,count:0,questions:[]},null,2),
+      null,`admin: restore ${sid} - clear missing`);
+    toast('Đã đẩy backup. Đang rebuild dữ liệu…');
+    // Use rebuild action (re-build site data only, do not re-parse sources)
+    await dispatchAgent(sid,false,'','rebuild');
+    pollWorkflow(sid);
+  }catch(e){toast('Restore lỗi: '+e.message,8000);}
+}
 
 // ── Logs ──
 function addLog(msg){
@@ -1278,9 +1486,69 @@ function addLog(msg){
 }
 function renderLogs(){
   const logs=LS.get('logs')||[];
-  $('#logList').innerHTML=logs.length
+  const localHtml=logs.length
     ?logs.map(l=>`<div class="card card-sm" style="font-size:12px"><span style="color:var(--muted)">${l.ts}</span> — ${esc(l.msg)}</div>`).join('')
-    :'<div class="card" style="color:var(--muted)">Chưa có nhật ký.</div>';
+    :'';
+  $('#logList').innerHTML=`
+    <div style="display:flex;gap:8px;margin-bottom:10px;align-items:center">
+      <b style="font-size:13px">Nhật ký cục bộ</b>
+      <button class="btn-ghost" id="fetchGhLogs" style="font-size:11px;padding:4px 9px">↓ Tải log GitHub</button>
+    </div>
+    <div id="localLogEntries">${localHtml||'<div style="color:var(--muted);font-size:12px">Chưa có.</div>'}</div>
+    <div id="ghLogEntries" style="margin-top:14px"></div>`;
+  $('#fetchGhLogs')?.addEventListener('click',async()=>{
+    if(!APP.adminLoggedIn){toast('Cần đăng nhập Admin.');return;}
+    const info=repoInfo();if(!info)return toast('Không xác định được repo.');
+    const btn=$('#fetchGhLogs');btn.textContent='⏳ Đang tải…';btn.disabled=true;
+    try{
+      const j=await ghJson(`/repos/${info.owner}/${info.repo}/contents/logs`);
+      const files=Array.isArray(j)?j.filter(f=>f.name.endsWith('.json')).slice(0,10):[];
+      if(!files.length){$('#ghLogEntries').innerHTML='<div style="color:var(--muted);font-size:12px">Chưa có log trên GitHub.</div>';return;}
+      const entries=await Promise.all(files.map(async f=>{
+        try{
+          const r=await ghJson(f.url);
+          const data=JSON.parse(atob(r.content.replace(/\n/g,'')));
+          return `<div class="card card-sm" style="font-size:12px">
+            <span style="color:var(--muted)">${esc(f.name)}</span> —
+            ${data.log?esc(data.log):JSON.stringify(data).slice(0,120)}</div>`;
+        }catch{return '';}
+      }));
+      $(`#ghLogEntries`).innerHTML=`<b style="font-size:13px">Log GitHub Actions (${files.length} file)</b>`+entries.join('');
+    }catch(e){toast('Lỗi tải log: '+e.message,6000);}
+    finally{btn.textContent='↓ Tải log GitHub';btn.disabled=false;}
+  });
+}
+
+// ── Delete subject directly from web ──
+async function deleteSubjectFromWeb(sid){
+  const sub=D.subjects.find(s=>s.id===sid);
+  if(!sub)return;
+  if(!confirm(`Xác nhận lần 1: Xóa toàn bộ dữ liệu môn "${sub.name}"?`))return;
+  if(!confirm(`XÁC NHẬN LẦN 2: Thao tác này KHÔNG THỂ hoàn tác. Xóa môn "${sub.name}"?`))return;
+  if(!APP.adminLoggedIn){toast('Cần đăng nhập Admin.');return;}
+  const info=repoInfo();if(!info)return toast('Không xác định được repo.');
+  try{
+    // List all files in subjects/<sid>/ recursively then delete
+    const tree=await ghJson(`/repos/${info.owner}/${info.repo}/git/trees/HEAD?recursive=1`);
+    const prefix=`subjects/${sid}/`;
+    const toDelete=(tree.tree||[]).filter(f=>f.type==='blob'&&f.path.startsWith(prefix));
+    if(!toDelete.length){toast('Môn không có file nào trên repo.');return;}
+    toast(`Đang xóa ${toDelete.length} file…`);
+    for(const f of toDelete){
+      const fInfo=await ghJson(`/repos/${info.owner}/${info.repo}/contents/${f.path}`);
+      await fetch(`https://api.github.com/repos/${info.owner}/${info.repo}/contents/${f.path}`,{
+        method:'DELETE',
+        headers:{...ghHeaders(),'Content-Type':'application/json'},
+        body:JSON.stringify({message:`admin: delete subject ${sid}`,sha:fInfo.sha})
+      });
+    }
+    // Trigger rebuild
+    await dispatchAgent(sid,false,'','rebuild');
+    addLog(`Xóa môn ${sid}`);
+    toast(`Đã xóa môn ${sub.name}. Đang rebuild…`);
+    await loadDataFresh();
+    renderAdmin();
+  }catch(e){toast('Lỗi xóa môn: '+e.message,8000);}
 }
 
 // ── Web search for answers ──
@@ -1311,9 +1579,16 @@ async function searchAllAnswersWeb(){
   if(!confirm(`Tự tìm đáp án cho ${unv.length} câu chưa có? Quá trình có thể mất vài phút.`))return;
   try{
     if(!repoInfo())throw new Error('Web chưa chạy trên github.io');
-    await dispatchAgent(unv[0].subject||D.subjects[0]?.id||'',false,'','search','');
-    toast(`Đã gửi ${unv.length} câu chưa có đáp án cho GitHub Actions…`,12000);
-    await pollWorkflow(unv[0].subject||'');
+    // Dispatch per subject (each unverified subject gets its own run)
+    const sids=[...new Set(unv.map(q=>q.subject).filter(Boolean))];
+    if(!sids.length)sids.push(D.subjects[0]?.id||'');
+    for(let i=0;i<sids.length;i++){
+      await dispatchAgent(sids[i],false,'','search','');
+      if(i<sids.length-1)await new Promise(r=>setTimeout(r,1200)); // avoid dispatch flood
+    }
+    toast(`Đã gửi ${sids.length} môn (${unv.length} câu) cho GitHub Actions…`,12000);
+    // Poll the last dispatched subject
+    await pollWorkflow(sids[sids.length-1]);
     const remain=D.questions.filter(q=>!q.verified).length;
     toast(`Hoàn tất! Còn ${remain} câu chưa xác minh.`);
   }catch(e){toast('Lỗi tìm đáp án: '+e.message,8000);}
@@ -1343,11 +1618,22 @@ function bindEvents(){
     const okUser=uh==='ca62d5e073f52f3ceb83f72d4d70d4fcd8b1ed041cddfb02ccfbbe1f90134f05';
     const okPass=ph==='1042ec1d8a31c4418bdc91636418677861119a37e1224a084488500bc6bd0271';
     // These values are replaced on first initialization by the admin credential config below.
-    if(okUser&&okPass){APP.adminLoggedIn=true;sessionStorage.setItem('gh_token',token);renderAdmin();}
-    else $('#adminErr').textContent='Tài khoản, mật khẩu hoặc GitHub Token không đúng.';
+    if(okUser&&okPass){
+      APP.adminLoggedIn=true;
+      // Store token in-memory only (never in sessionStorage/localStorage)
+      APP._ghToken=token;
+      $('#githubToken').value=''; // clear field immediately
+      renderAdmin();
+    } else {
+      $('#adminErr').textContent='Tài khoản, mật khẩu hoặc GitHub Token không đúng.';
+    }
   };
-  const savedToken=sessionStorage.getItem('gh_token');if(savedToken&&$('#githubToken'))$('#githubToken').value=savedToken;
-  $('#adminLogout').onclick=()=>{APP.adminLoggedIn=false;sessionStorage.removeItem('gh_token');$('#githubToken').value='';renderAdmin();};
+  $('#adminLogout').onclick=()=>{
+    APP.adminLoggedIn=false;
+    APP._ghToken=null;
+    $('#githubToken').value='';
+    renderAdmin();
+  };
   $('#exportAnswers').onclick=()=>{
     const m=LS.get('manual')||{},us=LS.get('unsure')||{};
     const blob=new Blob([JSON.stringify({answers:m,unsure:us},null,2)],{type:'application/json'});

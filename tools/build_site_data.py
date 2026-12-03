@@ -9,6 +9,7 @@ ROOT = Path(sys.argv[1]) if len(sys.argv) > 1 else Path('.')
 OUT  = ROOT / 'assets' / 'generated-data.json'
 REPORT = ROOT / 'assets' / 'unverified-report.json'
 SUPPORTED = {'.pdf', '.docx', '.xlsx', '.xls', '.txt', '.md', '.json', '.csv'}
+DATA_VERSION = 6  # unified with agent pipeline
 
 NAME_MAP = {
     'triet':'Triết học Mác-Lênin','triet-hoc':'Triết học Mác-Lênin',
@@ -112,7 +113,7 @@ def apply_manual(questions, manual):
         if idx >= len(q['opts']):
             continue
         q['answer'] = a
-        q['verified'] = True          # manual means admin confirmed it
+        q['verified'] = True
         q['confidence'] = 1.0
         q['verification'] = {
             'status': 'MANUAL',
@@ -124,46 +125,82 @@ def apply_manual(questions, manual):
 
 def parse_xlsx(path):
     from openpyxl import load_workbook
-    wb=load_workbook(path,data_only=True); out=[]
+    wb = load_workbook(path, data_only=True)
+    out = []
     for ws in wb.worksheets:
-        rows=list(ws.iter_rows(values_only=True))
-        if not rows: continue
-        h=[str(x or '').strip().lower() for x in rows[0]]; idx={name:i for i,name in enumerate(h)}
-        qidx=next((idx[k] for k in ('question','câu hỏi','q') if k in idx),None)
-        if qidx is None: continue
-        for n,row in enumerate(rows[1:],2):
-            q=str(row[qidx] or '').strip()
-            if not q: continue
-            opts=[str(row[idx[k]] or '').strip() for k in ('a','b','c','d') if k in idx and str(row[idx[k]] or '').strip()]
-            item={'id':f'{path.stem}-{n}','q':q,'opts':opts,'chapter':str(row[idx.get('chapter',-1)] or 'Chưa xác định').strip() if idx.get('chapter',-1)>=0 else 'Chưa xác định','source':str(path),'line':n}
-            if 'answer' in idx and str(row[idx['answer']] or '').strip(): item['answer']=str(row[idx['answer']]).strip().lower()[:1]
-            if 'type' in idx:item['type']=str(row[idx['type']] or '').strip()
+        rows = list(ws.iter_rows(values_only=True))
+        if not rows:
+            continue
+        h = [str(x or '').strip().lower() for x in rows[0]]
+        idx = {name: i for i, name in enumerate(h)}
+        qidx = next((idx[k] for k in ('question', 'câu hỏi', 'q') if k in idx), None)
+        if qidx is None:
+            continue
+        for n, row in enumerate(rows[1:], 2):
+            q = str(row[qidx] or '').strip()
+            if not q:
+                continue
+            opts = [str(row[idx[k]] or '').strip()
+                    for k in ('a', 'b', 'c', 'd')
+                    if k in idx and str(row[idx[k]] or '').strip()]
+            ch_val = str(row[idx['chapter']] or 'Chưa xác định').strip() \
+                if 'chapter' in idx else 'Chưa xác định'
+            item = {
+                'id': f'{path.stem}-{n}',
+                'q': q, 'opts': opts,
+                'chapter': ch_val,
+                'source': str(path), 'line': n
+            }
+            if 'answer' in idx and str(row[idx['answer']] or '').strip():
+                item['answer'] = str(row[idx['answer']]).strip().lower()[:1]
+            if 'type' in idx:
+                item['type'] = str(row[idx['type']] or '').strip()
             if 'level' in idx:
-                try:item['level']=int(row[idx['level']])
-                except:pass
+                try:
+                    item['level'] = int(row[idx['level']])
+                except Exception:
+                    pass
+            if 'solution' in idx and str(row[idx.get('solution', -1)] or '').strip():
+                item['solution'] = str(row[idx['solution']]).strip()
             out.append(item)
     return out
 
+
 def parse_csv(path):
     import csv
-    with path.open('r',encoding='utf-8-sig',errors='ignore',newline='') as f: rows=list(csv.DictReader(f))
-    out=[]
-    for n,r in enumerate(rows,2):
-        low={str(k).strip().lower():v for k,v in r.items()}; q=str(low.get('question') or low.get('câu hỏi') or low.get('q') or '').strip()
-        if not q: continue
-        opts=[str(low.get(k) or '').strip() for k in ('a','b','c','d') if str(low.get(k) or '').strip()]
-        item={'id':f'{path.stem}-{n}','q':q,'opts':opts,'chapter':str(low.get('chapter') or low.get('chương') or 'Chưa xác định').strip(),'source':str(path),'line':n}
-        a=str(low.get('answer') or low.get('đáp án') or '').strip().lower()
-        if a:item['answer']=a[:1]
-        if low.get('type'):item['type']=str(low['type']).strip()
+    with path.open('r', encoding='utf-8-sig', errors='ignore', newline='') as f:
+        rows = list(csv.DictReader(f))
+    out = []
+    for n, r in enumerate(rows, 2):
+        low = {str(k).strip().lower(): v for k, v in r.items()}
+        q = str(low.get('question') or low.get('câu hỏi') or low.get('q') or '').strip()
+        if not q:
+            continue
+        opts = [str(low.get(k) or '').strip()
+                for k in ('a', 'b', 'c', 'd')
+                if str(low.get(k) or '').strip()]
+        item = {
+            'id': f'{path.stem}-{n}', 'q': q, 'opts': opts,
+            'chapter': str(low.get('chapter') or low.get('chương') or 'Chưa xác định').strip(),
+            'source': str(path), 'line': n
+        }
+        a = str(low.get('answer') or low.get('đáp án') or '').strip().lower()
+        if a:
+            item['answer'] = a[:1]
+        if low.get('type'):
+            item['type'] = str(low['type']).strip()
         if low.get('level'):
-            try:item['level']=int(low['level'])
-            except:pass
+            try:
+                item['level'] = int(low['level'])
+            except Exception:
+                pass
+        if low.get('solution'):
+            item['solution'] = str(low['solution']).strip()
         out.append(item)
     return out
 
+
 def main():
-    # Import parser after setting up path
     sys.path.insert(0, str(ROOT / 'tools'))
     try:
         from parser import parse_file
@@ -199,11 +236,18 @@ def main():
             print(f'  Parsing {f.relative_to(ROOT)}…', file=sys.stderr)
             try:
                 if use_rich_parser:
-                    parsed = parse_file(f) if f.suffix.lower() not in {'.xlsx','.xls','.csv'} else (parse_xlsx(f) if f.suffix.lower() in {'.xlsx','.xls'} else parse_csv(f))
+                    if f.suffix.lower() in {'.xlsx', '.xls'}:
+                        parsed = parse_xlsx(f)
+                    elif f.suffix.lower() == '.csv':
+                        parsed = parse_csv(f)
+                    else:
+                        parsed = parse_file(f)
                 else:
                     parsed = fallback_parse(f)
 
-                # Tag with subject and source
+                if not parsed:
+                    print(f'  WARN: {f.name} → 0 câu, kiểm tra format file', file=sys.stderr)
+
                 for q in parsed:
                     q['subject'] = d.name
                     q.setdefault('source', str(f.relative_to(ROOT).as_posix()))
@@ -241,7 +285,7 @@ def main():
     ]
 
     data = {
-        'version': 4,
+        'version': DATA_VERSION,
         'subjects': subjects,
         'questions': questions,
         'verification': {
@@ -255,7 +299,9 @@ def main():
 
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding='utf-8')
-    REPORT.write_text(json.dumps({'count': len(report), 'questions': report}, ensure_ascii=False, indent=2), encoding='utf-8')
+    REPORT.write_text(json.dumps(
+        {'count': len(report), 'questions': report},
+        ensure_ascii=False, indent=2), encoding='utf-8')
 
     v = data['verification']
     print(f'✓ Built {len(subjects)} môn / {len(questions)} câu '
@@ -277,13 +323,13 @@ def fallback_parse(path):
         text = path.read_text(encoding='utf-8', errors='ignore')
 
     qpat = re.compile(r'(?ims)^\s*[Cc]âu\s*(\d+)\s*[:\.]?\s*(.*?)(?=^\s*[Cc]âu\s*\d+\s*[:\.]?|\Z)')
-    opat = re.compile(r'(?ims)^\s*([A-Da-d])\s*[\.\)\:]\s*(.+?)(?=^\s*[A-Da-d]\s*[\.\)\:]\s*|\Z)')
+    opat = re.compile(r'(?ims)^\s*([A-Da-d])\s*[\.)\:]\s*(.+?)(?=^\s*[A-Da-d]\s*[\.)\:]\s*|\Z)')
     out = []
     for m in qpat.finditer(text):
         opts = opat.findall(m.group(2))
         if not opts:
             continue
-        first = re.search(r'(?im)^\s*[A-Da-d]\s*[\.\)\:]', m.group(2))
+        first = re.search(r'(?im)^\s*[A-Da-d]\s*[\.)\:]', m.group(2))
         q = re.sub(r'\s+', ' ', m.group(2)[:first.start()] if first else m.group(2)).strip()
         out.append({
             'id': f'{path.stem}-{m.group(1)}',
