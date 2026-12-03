@@ -1419,10 +1419,30 @@ function initAdminSources(){
 async function uploadSource(){const file=$('#sourceFile').files[0], subject=$('#sourceSubject').value.trim();if(!file||!subject)return toast('Cần nhập môn và chọn file.');const exists=D.subjects.some(s=>s.id===subject);if(exists){if(!confirm(`Môn ${subject} đã tồn tại. Xác nhận lần 1 để ghi đè toàn bộ dữ liệu môn cũ?`))return;if(!confirm(`XÁC NHẬN LẦN 2: Xóa toàn bộ dữ liệu cũ của ${subject} và thay bằng file mới?`))return;}try{const info=await ensureRepo();const shaBefore=LS.get('repo_sha');const shaNow=await checkRepoSha();if(shaBefore&&shaNow&&shaBefore!==shaNow)throw new Error('SHA conflict: GitHub đã thay đổi. Hãy F5/kiểm tra lại trước khi lưu.');const bytes=new Uint8Array(await file.arrayBuffer());await ghPutFile(`subjects/${subject}/sources/${file.name}`,bytes,null,`admin: upload ${subject}/${file.name}`);toast('Upload thành công. Đang kích hoạt Multi-Agent…');await dispatchAgent(subject,exists,file.name);pollWorkflow(subject);}catch(e){toast('Upload lỗi: '+e.message,8000);}}
 async function dispatchAgent(subject,overwrite=false,sourceFile='',action='process',qid=''){
   const info=await ensureRepo();
-  const wf=await gh(`/repos/${info.owner}/${info.repo}/actions/workflows/agents.yml`);
-  if(wf.status===404) throw new Error('Không tìm thấy .github/workflows/agents.yml trên repository này. Hãy kiểm tra bạn đã upload đúng source chưa.');
-  if(!wf.ok){const j=await wf.json().catch(()=>({}));throw new Error(j.message||`Không đọc được workflow (${wf.status})`)}
-  return ghJson(`/repos/${info.owner}/${info.repo}/actions/workflows/agents.yml/dispatches`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({ref:info.branch,inputs:{subject,action,overwrite:String(!!overwrite),source_file:sourceFile,qid:String(qid||'')}})});
+  const body=JSON.stringify({ref:info.branch,inputs:{subject,action,overwrite:String(!!overwrite),source_file:sourceFile,qid:String(qid||'')}});
+  const headers={...ghHeaders(),'Content-Type':'application/json'};
+
+  // GitHub indexes workflows by filename — try direct dispatch first (no pre-check needed)
+  const r=await fetch(`https://api.github.com/repos/${info.owner}/${info.repo}/actions/workflows/agents.yml/dispatches`,
+    {method:'POST',headers,body});
+
+  if(r.status===204)return; // success (no content)
+
+  // 404 = workflow file not found or not yet indexed by GitHub Actions
+  if(r.status===404){
+    // Try listing all workflows to give a helpful error
+    const list=await ghJson(`/repos/${info.owner}/${info.repo}/actions/workflows`).catch(()=>({workflows:[]}));
+    const names=(list.workflows||[]).map(w=>w.path).join(', ');
+    throw new Error(
+      `GitHub không tìm thấy workflow "agents.yml".\n` +
+      `• Đảm bảo file .github/workflows/agents.yml đã được push lên branch "${info.branch}".\n` +
+      `• GitHub cần ít nhất 1 lần commit workflow mới index được.\n` +
+      (names?`• Workflow hiện có trên repo: ${names}`:'• Repo chưa có workflow nào.')
+    );
+  }
+
+  const j=await r.json().catch(()=>({}));
+  throw new Error(j.message||`Dispatch thất bại (HTTP ${r.status})`);
 }
 async function findWorkflowRun(subject){const info=await ensureRepo();const j=await ghJson(`/repos/${info.owner}/${info.repo}/actions/runs?event=workflow_dispatch&per_page=10`);return j.workflow_runs.find(r=>r.name==='StudyHub Multi-Agent Automation'&&new Date(r.created_at)>new Date(Date.now()-5*60*1000));}
 let _pollHandle=null;
