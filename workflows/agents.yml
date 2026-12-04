@@ -1,0 +1,89 @@
+name: StudyHub Multi-Agent Automation
+on:
+  workflow_dispatch:
+    inputs:
+      subject:
+        description: 'Subject slug (e.g. NLS, Ly)'
+        required: true
+        type: string
+      action:
+        description: 'Action to run'
+        required: true
+        default: 'process'
+        type: choice
+        options: [process, search, rebuild, restore]
+      overwrite:
+        description: 'Overwrite existing subject data'
+        required: false
+        default: 'false'
+        type: boolean
+      source_file:
+        description: 'Source filename (required when overwrite=true)'
+        required: false
+        default: ''
+        type: string
+      qid:
+        description: 'Question ID for targeted answer search'
+        required: false
+        default: ''
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  agents:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Prepare overwrite (backup new file, wipe old subject data)
+        if: ${{ inputs.overwrite == true && inputs.source_file != '' }}
+        env:
+          SUBJECT: ${{ inputs.subject }}
+          SOURCE_FILE: ${{ inputs.source_file }}
+        run: |
+          set -e
+          mkdir -p /tmp/new-source
+          cp "subjects/$SUBJECT/sources/$SOURCE_FILE" "/tmp/new-source/$SOURCE_FILE"
+          rm -rf "subjects/$SUBJECT"
+          mkdir -p "subjects/$SUBJECT/sources"
+          cp "/tmp/new-source/$SOURCE_FILE" "subjects/$SUBJECT/sources/$SOURCE_FILE"
+
+      - name: Run agent pipeline (process)
+        if: ${{ inputs.action == 'process' }}
+        env:
+          SUBJECT: ${{ inputs.subject }}
+        run: python tools/agents/run_pipeline.py .
+
+      - name: Rebuild site data only
+        if: ${{ inputs.action == 'rebuild' || inputs.action == 'restore' }}
+        run: python tools/build_site_data.py .
+
+      - name: Search answers from public web
+        if: ${{ inputs.action == 'search' }}
+        timeout-minutes: 10
+        env:
+          QID: ${{ inputs.qid }}
+          SUBJECT: ${{ inputs.subject }}
+        run: |
+          python tools/search_answers.py . "$QID" "$SUBJECT"
+          python tools/build_site_data.py .
+
+      - name: Commit results
+        run: |
+          git config user.name  'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add subjects assets answers logs
+          git diff --cached --quiet || git commit -m "chore: agent ${{ inputs.action }} ${{ inputs.subject }} [skip ci]"
+          git push
