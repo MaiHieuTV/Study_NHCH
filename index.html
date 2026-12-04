@@ -1634,46 +1634,149 @@ async function deleteSubjectFromWeb(sid){
 }
 
 // ── Web search for answers ──
-async function searchSingleAnswer(qid){
-  const q=D.questions.find(x=>x.id===qid);if(!q)return;
-  const el=$(`#searching-${CSS.escape(qid)}`);if(el)el.classList.remove('hidden');
+// ── AI answer lookup (browser-side, no workflow needed) ──────────────────────
+// Dùng Claude API trực tiếp từ trình duyệt. API key được nhập 1 lần trong phiên
+// Admin và chỉ sống trong memory (APP._aiKey), không lưu ra storage.
+
+function getAiKey(){
+  if(APP._aiKey)return APP._aiKey;
+  const k=prompt('Nhập Anthropic API Key để tự tìm đáp án:\n(Chỉ dùng trong phiên này, không lưu lại)');
+  if(!k||!k.startsWith('sk-'))return null;
+  APP._aiKey=k.trim();
+  return APP._aiKey;
+}
+
+async function aiAnswer(q){
+  const key=getAiKey();
+  if(!key)throw new Error('Chưa có API Key.');
+
+  const letters=['A','B','C','D','E','F','G','H'];
+  const opts=(q.opts||[]).map((o,i)=>`${letters[i]}. ${o}`).join('\n');
+  const prompt=
+    `Bạn là trợ lý học tập. Chỉ trả lời bằng đúng 1 chữ cái (A/B/C/D) của đáp án đúng nhất.\n\n`+
+    `Câu hỏi: ${q.q}\n${opts}\n\nĐáp án:`;
+
+  const res=await fetch('https://api.anthropic.com/v1/messages',{
+    method:'POST',
+    headers:{
+      'Content-Type':'application/json',
+      'x-api-key':key,
+      'anthropic-version':'2023-06-01',
+      'anthropic-dangerous-direct-browser-access':'true'
+    },
+    body:JSON.stringify({
+      model:'claude-haiku-5-5',
+      max_tokens:10,
+      messages:[{role:'user',content:prompt}]
+    })
+  });
+
+  if(!res.ok){
+    const j=await res.json().catch(()=>({}));
+    if(res.status===401){APP._aiKey=null;} // reset bad key
+    throw new Error(j.error?.message||`AI API lỗi ${res.status}`);
+  }
+
+  const data=await res.json();
+  const text=(data.content?.[0]?.text||'').trim().toUpperCase();
+  const match=text.match(/^([A-H])/);
+  if(!match)throw new Error('AI không trả về đáp án hợp lệ: '+text);
+  return match[1].toLowerCase(); // 'a'/'b'/'c'/'d'
+}
+
+async function saveAnswerToGitHub(qid,answer){
+  // Save to manual-answers.json on GitHub so it persists across sessions
   try{
-    if(!repoInfo())throw new Error('Web chưa chạy trên github.io');
-    // Không gọi API AI trực tiếp từ trình duyệt: GitHub Pages có thể bị CORS
-    // và việc đặt API key ở client là không an toàn. GitHub Actions sẽ chạy
-    // bộ tìm kiếm ở server-side rồi commit kết quả vào answers/online-answers.json.
-    await dispatchAgent(q.subject||D.subjects[0]?.id||'',false,'','search',qid);
-    toast(`Đã gửi yêu cầu tìm đáp án câu ${qid}. GitHub Actions đang xử lý…`,12000);
-    await pollWorkflow(q.subject||'');
-    const fresh=D.questions.find(x=>x.id===qid);
-    if(fresh?.verified){
-      toast(`✓ Câu ${qid}: Đã tìm thấy đáp án ${String(fresh.answer).toUpperCase()}`);
-    }else{
-      toast(`⚠ Chưa tìm được đáp án chắc chắn cho câu ${qid}. Câu này sẽ nằm trong danh sách cần nhập thủ công.`);
+    const path='answers/manual-answers.json';
+    const existing=await ghFile(path).catch(()=>null);
+    let data={answers:{}};
+    if(existing?.content){
+      try{data=JSON.parse(atob(existing.content.replace(/\n/g,'')));}catch{}
     }
-  }catch(e){toast('Lỗi tìm đáp án: '+e.message,8000);}
-  finally{if(el)el.classList.add('hidden');}
+    if(!data.answers)data.answers={};
+    data.answers[qid]=answer;
+    await ghPutFile(path,JSON.stringify(data,null,2),existing?.sha||null,`admin: AI answer ${qid}=${answer}`);
+    return true;
+  }catch{return false;}
+}
+
+async function searchSingleAnswer(qid){
+  const q=D.questions.find(x=>x.id===qid);
+  if(!q)return;
+  const el=$(`#searching-${CSS.escape(qid)}`);
+  if(el)el.classList.remove('hidden');
+  try{
+    const answer=await aiAnswer(q);
+    const letter=answer.toUpperCase();
+
+    // Apply locally immediately
+    const manual=LS.get('manual')||{};
+    manual[qid]=answer;
+    LS.set('manual',manual);
+    mergeManual();
+    renderManualList();
+
+    // Try to persist to GitHub (non-blocking)
+    const saved=APP.adminLoggedIn?await saveAnswerToGitHub(qid,answer):false;
+
+    toast(`✓ Câu ${qid}: AI đề xuất đáp án ${letter}${saved?' — đã lưu GitHub':' — đã lưu local (cần token để lưu GitHub)'}`,8000);
+  }catch(e){
+    toast('Lỗi tìm đáp án: '+e.message,8000);
+  }finally{
+    if(el)el.classList.add('hidden');
+  }
 }
 
 async function searchAllAnswersWeb(){
-  const unv=D.questions.filter(q=>!q.verified);
+  const unv=D.questions.filter(q=>!q.verified&&!q.answer);
   if(!unv.length){toast('Tất cả câu đã có đáp án!');return;}
-  if(!confirm(`Tự tìm đáp án cho ${unv.length} câu chưa có? Quá trình có thể mất vài phút.`))return;
-  try{
-    if(!repoInfo())throw new Error('Web chưa chạy trên github.io');
-    // Dispatch per subject (each unverified subject gets its own run)
-    const sids=[...new Set(unv.map(q=>q.subject).filter(Boolean))];
-    if(!sids.length)sids.push(D.subjects[0]?.id||'');
-    for(let i=0;i<sids.length;i++){
-      await dispatchAgent(sids[i],false,'','search','');
-      if(i<sids.length-1)await new Promise(r=>setTimeout(r,1200)); // avoid dispatch flood
+
+  const key=getAiKey();
+  if(!key)return;
+
+  if(!confirm(`AI sẽ tự tìm đáp án cho ${unv.length} câu chưa có. Tiếp tục?`))return;
+
+  // Show progress bar in toast area
+  const toastEl=$('#toast');
+  const showProg=msg=>{if(toastEl){toastEl.textContent=msg;toastEl.style.display='block';}};
+  showProg(`Đang xử lý 0 / ${unv.length} câu…`);
+  const manual=LS.get('manual')||{};
+  let done=0,failed=0;
+
+  for(const q of unv){
+    try{
+      const answer=await aiAnswer(q);
+      manual[q.id]=answer;
+      done++;
+    }catch(e){
+      failed++;
+      if(String(e.message).includes('401')){APP._aiKey=null;break;}
     }
-    toast(`Đã gửi ${sids.length} môn (${unv.length} câu) cho GitHub Actions…`,12000);
-    // Poll the last dispatched subject
-    await pollWorkflow(sids[sids.length-1]);
-    const remain=D.questions.filter(q=>!q.verified).length;
-    toast(`Hoàn tất! Còn ${remain} câu chưa xác minh.`);
-  }catch(e){toast('Lỗi tìm đáp án: '+e.message,8000);}
+    showProg(`Đang xử lý ${done+failed} / ${unv.length} câu… (${done} thành công)`);
+    await new Promise(r=>setTimeout(r,300));
+  }
+
+  LS.set('manual',manual);
+  mergeManual();
+  renderManualList();
+
+  // Try save all to GitHub at once
+  if(APP.adminLoggedIn&&done>0){
+    try{
+      const path='answers/manual-answers.json';
+      const existing=await ghFile(path).catch(()=>null);
+      let data={answers:{}};
+      if(existing?.content){try{data=JSON.parse(atob(existing.content.replace(/\n/g,'')));}catch{}}
+      if(!data.answers)data.answers={};
+      Object.assign(data.answers,manual);
+      await ghPutFile(path,JSON.stringify(data,null,2),existing?.sha||null,`admin: AI batch answers (${done} câu)`);
+      toast(`✓ Hoàn tất! ${done} đáp án mới — đã lưu GitHub. ${failed?failed+' câu lỗi.':''}`,8000);
+    }catch{
+      toast(`✓ ${done} đáp án mới — lưu local (GitHub lỗi, kiểm tra token). ${failed?failed+' câu lỗi.':''}`,8000);
+    }
+  }else{
+    toast(`✓ ${done} đáp án mới lưu local. ${failed?failed+' câu lỗi.':''}${!APP.adminLoggedIn?' Đăng nhập Admin để lưu GitHub.':''}`,8000);
+  }
 }
 
 // ═══════════════ EVENTS ═══════════════
