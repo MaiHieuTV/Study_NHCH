@@ -1428,7 +1428,52 @@ function initAdminSources(){
   };
   checkRepoSha();
 }
-async function uploadSource(){const file=$('#sourceFile').files[0], subject=$('#sourceSubject').value.trim();if(!file||!subject)return toast('Cần nhập môn và chọn file.');const exists=D.subjects.some(s=>s.id===subject);if(exists){if(!confirm(`Môn ${subject} đã tồn tại. Xác nhận lần 1 để ghi đè toàn bộ dữ liệu môn cũ?`))return;if(!confirm(`XÁC NHẬN LẦN 2: Xóa toàn bộ dữ liệu cũ của ${subject} và thay bằng file mới?`))return;}try{const info=await ensureRepo();const shaBefore=LS.get('repo_sha');const shaNow=await checkRepoSha();if(shaBefore&&shaNow&&shaBefore!==shaNow)throw new Error('SHA conflict: GitHub đã thay đổi. Hãy F5/kiểm tra lại trước khi lưu.');const bytes=new Uint8Array(await file.arrayBuffer());await ghPutFile(`subjects/${subject}/sources/${file.name}`,bytes,null,`admin: upload ${subject}/${file.name}`);toast('Upload thành công. Đang kích hoạt Multi-Agent…');await dispatchAgent(subject,exists,file.name);pollWorkflow(subject);}catch(e){toast('Upload lỗi: '+e.message,8000);}}
+async function uploadSource(){
+  const file=$('#sourceFile').files[0], subject=$('#sourceSubject').value.trim();
+  if(!file||!subject)return toast('Cần nhập môn và chọn file.');
+  const exists=D.subjects.some(s=>s.id===subject);
+  if(exists){
+    if(!confirm(`Môn ${subject} đã tồn tại. Xác nhận lần 1 để ghi đè toàn bộ dữ liệu môn cũ?`))return;
+    if(!confirm(`XÁC NHẬN LẦN 2: Xóa toàn bộ dữ liệu cũ của ${subject} và thay bằng file mới?`))return;
+  }
+  try{
+    const info=await ensureRepo();
+    const shaBefore=LS.get('repo_sha');
+    const shaNow=await checkRepoSha();
+    if(shaBefore&&shaNow&&shaBefore!==shaNow)
+      throw new Error('SHA conflict: GitHub đã thay đổi. Hãy F5/kiểm tra lại trước khi lưu.');
+
+    // Step 1: push file — this always works regardless of workflow state
+    const bytes=new Uint8Array(await file.arrayBuffer());
+    await ghPutFile(`subjects/${subject}/sources/${file.name}`,bytes,null,`admin: upload ${subject}`);
+    toast('✓ Upload file thành công. Đang kích hoạt tự động hóa…');
+
+    // Step 2: dispatch agent — may fail if workflow not yet on repo
+    try{
+      await dispatchAgent(subject,exists,file.name);
+      pollWorkflow(subject);
+    }catch(dispatchErr){
+      // File đã upload OK — chỉ dispatch bị lỗi, hướng dẫn rõ cách fix
+      const isWorkflowMissing=String(dispatchErr.message).includes('agents.yml');
+      if(isWorkflowMissing){
+        toast(
+          '✓ File đã upload. ⚠ Chưa tự động hóa được vì chưa có workflow.\n'+
+          'Push file .github/workflows/agents.yml lên repo rồi chạy lại.',
+          12000
+        );
+        // Show inline guidance in repoState
+        const st=$('#repoState');
+        if(st)st.innerHTML=
+          `<span style="color:#fbbf24">⚠ File đã lên GitHub thành công.<br>`+
+          `Để tự động hóa hoạt động, hãy push file sau lên repo:<br>`+
+          `<code>.github/workflows/agents.yml</code><br>`+
+          `(có trong bộ file v9 đã cung cấp)</span>`;
+      }else{
+        toast('✓ File đã upload. Lỗi kích hoạt: '+dispatchErr.message, 10000);
+      }
+    }
+  }catch(e){toast('Upload lỗi: '+e.message,8000);}
+}
 async function dispatchAgent(subject,overwrite=false,sourceFile='',action='process',qid=''){
   const info=await ensureRepo();
   const h=ghHeaders();
